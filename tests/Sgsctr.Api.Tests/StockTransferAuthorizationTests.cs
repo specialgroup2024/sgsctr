@@ -4,8 +4,10 @@ using System.Security.Claims;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -33,6 +35,7 @@ public sealed class PharmacyApiFixture : IAsyncLifetime
     private WebApplicationFactory<Program>? _factory;
 
     public HttpClient CreateClient() => _factory!.CreateClient();
+    public IServiceProvider Services => _factory!.Services;
 
     public static HttpClient AsAdministrator(HttpClient client)
     {
@@ -126,6 +129,35 @@ public sealed class StockTransferHttpTests : IClassFixture<PharmacyApiFixture>
     private readonly PharmacyApiFixture _fixture;
 
     public StockTransferHttpTests(PharmacyApiFixture fixture) => _fixture = fixture;
+
+    [Fact]
+    public void IdentityCredentialEndpoints_AreAnonymous_WhileProtectedEndpoints_AreNot()
+    {
+        var endpoints = _fixture.Services.GetRequiredService<EndpointDataSource>()
+            .Endpoints.OfType<RouteEndpoint>().ToArray();
+
+        foreach (var path in new[]
+        {
+            "/api/v1/auth/login",
+            "/api/v1/auth/register",
+            "/api/v1/auth/refresh",
+            "/api/v1/auth/confirmEmail",
+            "/api/v1/auth/resendConfirmationEmail",
+            "/api/v1/auth/forgotPassword",
+            "/api/v1/auth/resetPassword"
+        })
+        {
+            var endpoint = endpoints.Single(e => e.RoutePattern.RawText == path);
+            Assert.Contains(endpoint.Metadata, m => m is AllowAnonymousAttribute);
+        }
+
+        var me = endpoints.Single(e => e.RoutePattern.RawText == "/api/v1/auth/me");
+        Assert.DoesNotContain(me.Metadata, m => m is AllowAnonymousAttribute);
+
+        var manage = endpoints.Where(e => e.RoutePattern.RawText == "/api/v1/auth/manage/info").ToArray();
+        Assert.NotEmpty(manage);
+        Assert.All(manage, e => Assert.DoesNotContain(e.Metadata, m => m is AllowAnonymousAttribute));
+    }
 
     [Fact]
     public async Task Anonymous_ListTransfers_IsRejected()

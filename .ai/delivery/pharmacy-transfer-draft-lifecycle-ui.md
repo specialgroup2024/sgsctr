@@ -88,10 +88,20 @@ project-documentation checks, or the skill copies are restructured. The checkers
 
 While wiring the browser check it was found that `.github/workflows/dotnet-foundation.yml` at HEAD did **not parse as YAML**: the BuildKit/`Start API` step had been truncated and an entire diagnostic job was duplicated, so GitHub Actions could not have scheduled this workflow. The file was repaired back to two valid jobs (`build-and-smoke-test`, `appdbcontext-model-parity-diagnostic`) with the runtime steps intact, then the transfer smoke step was added. YAML parsing was validated locally; the first real CI run remains to be observed.
 
+## CI evidence and authentication fix (2026-12-02)
+
+- PR **#122** (`Restore CI workflow and scope documentation checks (Q67)`) triggered the repaired workflow. Run `46894399879`: **Documentation integrity passed**, **Web quality passed**, .NET tests/build passed, and the new workflow started the compose stack successfully. The run then failed at the **pre-existing** `rtl-smoke.mjs` step because the sign-in page returned `invalid_credentials`.
+- Root cause: when `Authentication:Enabled=true`, the application-wide fallback policy also applied to the Identity API's own credential endpoints (`/login`, `/register`, `/refresh`, password reset/confirmation). They had no `AllowAnonymous` metadata, so `POST /api/v1/auth/login` itself returned **401 with `WWW-Authenticate: Bearer`**. The seeded administrator existed; authentication was simply blocked. This is a pre-existing defect that would make any authentication-enabled deployment unusable; local Development had authentication disabled, which masked it.
+- Fix in `Program.cs`: a group convention marks the seven credential endpoints anonymous; `/api/v1/auth/me` and `/api/v1/auth/manage/*` remain protected by the fallback policy.
+- Added a regression test asserting the anonymous/protected metadata split. Suite now passes **172/172**.
+- Verified locally against a rebuilt auth-enabled stack: login returns `200` with a Bearer token; `/auth/me` is `401` anonymous and `200` with the token; anonymous transfer reads are `401`. `web/transfer-smoke.mjs` passed with authentication enabled (including localized sign-in) and with authentication disabled.
+- The CI rerun on the fix is pending; no pass is claimed until observed.
+
 ## Residual risks
 
-- The HTTP tests replace the real Identity bearer scheme with a test scheme, so Identity login and
-  token issuance remain untested; the location-scoped permission model is still unapproved.
+- The HTTP fixture still substitutes a test authentication scheme; real Identity login is covered by
+  the CI RTL/transfer browser runs and the local auth-enabled verification above, not by the API fixture.
+- The location-scoped permission model is still unapproved (Q22/Q64).
 - Reject/approve concurrency and idempotency remain unimplemented (AT-14/AT-15) and were not touched;
   only draft edits use the new version token.
 - The draft edit test covers create → edit → stale edit → submit → edit-after-submit; it does not cover

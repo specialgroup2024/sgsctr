@@ -118,3 +118,11 @@ Append-only record of material repository/governance state changes. Detailed evi
 - Wired it into `.github/workflows/dotnet-foundation.yml` with screenshot artifact upload; it passed against the local rebuilt stack.
 - Found and repaired pre-existing corruption in that workflow: HEAD content was invalid YAML (truncated BuildKit/Start step and a duplicated `appdbcontext-model-parity-diagnostic` job), so Actions could not schedule it. The file now validates as two jobs with all runtime steps intact. First real CI run remains unobserved.
 - No application behavior changed by the workflow repair.
+
+## 2026-12-02 — CI run reveals and fixes authentication-enabled login blocker
+
+- PR #122 triggered the repaired workflow; documentation and web-quality jobs passed, the new stack step succeeded, and the run failed in the pre-existing RTL sign-in step.
+- Root cause: the app-wide fallback policy also covered the Identity API credential endpoints, so `/api/v1/auth/login` returned 401 whenever `Authentication:Enabled=true`. Local Development runs with authentication disabled, which masked the defect.
+- Fixed by marking the seven credential endpoints anonymous via a route-group convention; `/auth/me` and `/auth/manage/*` remain protected.
+- Added a metadata regression test (172/172 pass). Verified locally with an auth-enabled stack: login 200 + Bearer, anonymous `/me` 401, authenticated `/me` 200, anonymous transfers 401; browser smoke passed with authentication enabled and disabled.
+- CI rerun on this fix is pending.

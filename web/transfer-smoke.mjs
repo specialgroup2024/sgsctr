@@ -47,11 +47,12 @@ async function ensureSignedIn(page) {
   await page.goto(`${base}/pharmacies/inventory`, { waitUntil: "networkidle", timeout: 60000 });
   if (!new URL(page.url()).pathname.startsWith("/login")) return;
   if (!email || !password) throw new Error("The web app requires authentication but no credentials were supplied.");
-  await page.getByLabel("Email address").fill(email);
-  await page.getByLabel("Password").fill(password);
+  // The sign-in page is localized, so accept either locale's labels.
+  await page.getByLabel(/Email address|البريد الإلكتروني/).fill(email);
+  await page.getByLabel(/Password|كلمة المرور/).fill(password);
   await Promise.all([
     page.waitForURL(url => url.pathname === "/", { timeout: 20000 }),
-    page.getByRole("button", { name: "Sign in" }).click()
+    page.getByRole("button", { name: /Sign in|تسجيل الدخول/ }).click()
   ]);
   await page.goto(`${base}/pharmacies/inventory`, { waitUntil: "networkidle", timeout: 60000 });
 }
