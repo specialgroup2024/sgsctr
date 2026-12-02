@@ -29,7 +29,8 @@
    → 403, and Administrator → 200 with a paged payload.
 7. **Multi-line drafts.** The composer now supports 1-50 line editors (product, unit, quantity, lot,
    expiry) instead of a single fixed line; the API already accepted up to 100 lines.
-8. **Draft editing with optimistic concurrency.** `PUT /{id}` replaces a Draft's locations, reason and
+8. **Committed browser smoke test.** `web/transfer-smoke.mjs` seeds its own Draft product/unit, drives create → edit → detail, checks EN/AR/RTL layout and overflow, and is wired into `.github/workflows/dotnet-foundation.yml` after the RTL checks with screenshot evidence upload. It works with authentication enabled (seeded admin credentials) or disabled.
+9. **Draft editing with optimistic concurrency.** `PUT /{id}` replaces a Draft's locations, reason and
    lines only while it is still Draft and the supplied `version` matches. The server increments
    `Version` (new concurrency-token column, additive migration `20261202123434_StockTransferRequestVersion`),
    audits `StockTransferRequestUpdated`, and returns 409 for stale or post-submission edits.
@@ -67,6 +68,7 @@
 | `python3 scripts/ai_context_index.py --check` | Passed after regeneration |
 | `python3 scripts/check_markdown_line_limit.py` | **Fails** on vendored `.agents/skills/**` and untracked `.opencode/**` Markdown added by `7883222` |
 | `python3 scripts/check_markdown_links.py` | **Fails** on 4 anchors inside `.agents/skills/**/references/shared/*.md` |
+| `cd web && node transfer-smoke.mjs` (local rebuilt stack) | Passed: create → edit → detail, AR/RTL, no overflow |
 | Playwright (Chromium 140) against the rebuilt stack | Passed: EN desktop create → edit → detail; AR/RTL desktop; EN mobile; no overflow, no console errors |
 
 The two Markdown failures are pre-existing at baseline `7883222`, not introduced by this increment.
@@ -81,6 +83,10 @@ project-documentation checks, or the skill copies are restructured. The checkers
 - Database assertions after the run: newest `StockTransferRequests` row `Draft` with `Version = 2`; `StockMovements` linked to transfer requests = 0; audit actions `StockTransferRequestCreated` and `StockTransferRequestUpdated` present.
 - The verification seeded local Development catalogue/unit and draft transfer rows; they are Development-only records, not fixtures or production data.
 - This is one Development observation, not staging/production deployment evidence. No merge or release occurred.
+
+## CI workflow repair
+
+While wiring the browser check it was found that `.github/workflows/dotnet-foundation.yml` at HEAD did **not parse as YAML**: the BuildKit/`Start API` step had been truncated and an entire diagnostic job was duplicated, so GitHub Actions could not have scheduled this workflow. The file was repaired back to two valid jobs (`build-and-smoke-test`, `appdbcontext-model-parity-diagnostic`) with the runtime steps intact, then the transfer smoke step was added. YAML parsing was validated locally; the first real CI run remains to be observed.
 
 ## Residual risks
 

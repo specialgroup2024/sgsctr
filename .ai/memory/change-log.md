@@ -111,3 +111,10 @@ Append-only record of material repository/governance state changes. Detailed evi
 - Added regression tests: a 260-line `.agents` file and a broken `.agents` link are skipped, while a long or broken `.ai` document still fails.
 - Recorded the decision in `AGENTS.md`, the integrity policy, repository policy decisions and Q67; regenerated the context index. Both documentation checks pass; the index still inventories all tracked Markdown.
 - No skill file was edited, deleted or re-tracked. CI is expected to go green on the next documentation run; that run is not yet observed.
+
+## 2026-12-02 — Committed transfer browser smoke test and CI workflow repair
+
+- Added `web/transfer-smoke.mjs`: self-seeding Playwright check for the transfer workspace (create, edit, detail, EN/AR/RTL, overflow) that works with authentication enabled or disabled.
+- Wired it into `.github/workflows/dotnet-foundation.yml` with screenshot artifact upload; it passed against the local rebuilt stack.
+- Found and repaired pre-existing corruption in that workflow: HEAD content was invalid YAML (truncated BuildKit/Start step and a duplicated `appdbcontext-model-parity-diagnostic` job), so Actions could not schedule it. The file now validates as two jobs with all runtime steps intact. First real CI run remains unobserved.
+- No application behavior changed by the workflow repair.
