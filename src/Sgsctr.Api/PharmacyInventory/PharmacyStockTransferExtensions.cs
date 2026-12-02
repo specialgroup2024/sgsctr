@@ -13,20 +13,22 @@ public static class PharmacyStockTransferExtensions
         var authenticationEnabled = app.Configuration.GetValue<bool>("Authentication:Enabled", true);
         var localWrites = app.Environment.IsDevelopment() && !authenticationEnabled;
         var manager = new AuthorizationPolicyBuilder()
-            .RequireAssertion(context => localWrites || context.User.IsInRole("Administrator"))
+            .RequireAssertion(context => StockTransferAccessRules.HasAccess(localWrites, context.User.IsInRole("Administrator")))
             .Build();
 
         api.MapGet("/", async (
             string? sourceLocationId,
             string? destinationLocationId,
             string? status,
-            int page,
-            int pageSize,
+            int? page,
+            int? pageSize,
             AppDbContext db,
             CancellationToken ct) =>
         {
-            if (page < 1) page = 1;
-            if (pageSize < 1 || pageSize > 200) pageSize = 50;
+            // Nullable query parameters keep the list endpoint callable without paging
+            // arguments; non-nullable ints made them required and returned HTTP 400.
+            var pageNumber = page is > 0 ? page.Value : 1;
+            var size = pageSize is > 0 and <= 200 ? pageSize.Value : 50;
 
             var query = db.StockTransferRequests.AsNoTracking();
 
@@ -40,18 +42,18 @@ public static class PharmacyStockTransferExtensions
             var total = await query.LongCountAsync(ct);
             var items = await query
                 .OrderByDescending(x => x.RequestedAtUtc)
-                .Skip((page - 1) * pageSize)
-                .Take(pageSize)
+                .Skip((pageNumber - 1) * size)
+                .Take(size)
                 .Select(x => new TransferResponse(
                     x.Id, x.SourceLocationId, x.SourceLocation.Code, x.SourceLocation.Name,
                     x.DestinationLocationId, x.DestinationLocation.Code, x.DestinationLocation.Name,
                     x.Status, x.Reason, x.RequestedBySubject, x.ApprovedBySubject,
                     x.RequestedAtUtc, x.ApprovedAtUtc, x.UpdatedBySubject, x.UpdatedAtUtc,
-                    x.Lines.Count))
+                    x.Version, x.Lines.Count))
                 .ToListAsync(ct);
 
-            return Results.Ok(new { total, page, pageSize, items });
-        });
+            return Results.Ok(new { total, page = pageNumber, pageSize = size, items });
+        }).RequireAuthorization(manager);
 
         api.MapGet("/{id:guid}", async (Guid id, AppDbContext db, CancellationToken ct) =>
         {
@@ -62,60 +64,20 @@ public static class PharmacyStockTransferExtensions
                     x.DestinationLocationId, x.DestinationLocation.Code, x.DestinationLocation.Name,
                     x.Status, x.Reason, x.RequestedBySubject, x.ApprovedBySubject,
                     x.RequestedAtUtc, x.ApprovedAtUtc, x.UpdatedBySubject, x.UpdatedAtUtc,
+                    x.Version,
                     x.Lines.Select(line => new TransferLineResponse(
                         line.Id, line.ProductId, line.Product.DisplayName,
                         line.UnitId, line.Unit.Code, line.Quantity,
                         line.LotNumber, line.ExpiryDate)).ToList()))
                 .SingleOrDefaultAsync(ct);
             return row is null ? Results.NotFound() : Results.Ok(row);
-        });
+        }).RequireAuthorization(manager);
 
         api.MapPost("/", async (
             TransferInput input, ClaimsPrincipal user, AppDbContext db, HttpContext http, CancellationToken ct) =>
         {
-            if (!StockTransferRequestRules.AreLocationsDistinct(input.SourceLocationId, input.DestinationLocationId))
-                return Results.ValidationProblem(new Dictionary<string, string[]>
-                {
-                    ["destinationLocationId"] = ["Destination location must differ from the source location."]
-                });
-            if (!StockTransferRequestRules.IsValidReason(input.Reason))
-                return Results.ValidationProblem(new Dictionary<string, string[]>
-                {
-                    ["reason"] = ["Reason must be 500 characters or fewer."]
-                });
-            if (input.Lines is null || input.Lines.Count is < 1 or > 100 ||
-                input.Lines.Any(line => !StockTransferRequestRules.IsValidQuantity(line.Quantity) ||
-                                        !StockTransferRequestRules.IsValidLotNumber(line.LotNumber)))
-                return Results.ValidationProblem(new Dictionary<string, string[]>
-                {
-                    ["lines"] = ["Provide 1-100 lines with positive quantities and lot numbers of 64 characters or fewer."]
-                });
-
-            var sourceLocation = await db.OrganizationLocations.SingleOrDefaultAsync(x =>
-                x.Id == input.SourceLocationId && x.IsActive && x.SectorCode == "PHARMACIES", ct);
-            if (sourceLocation is null) return Results.ValidationProblem(new Dictionary<string, string[]>
-            {
-                ["sourceLocationId"] = ["Choose an active source location registered to the Pharmacies sector."]
-            });
-            var destinationLocation = await db.OrganizationLocations.SingleOrDefaultAsync(x =>
-                x.Id == input.DestinationLocationId && x.IsActive && x.SectorCode == "PHARMACIES", ct);
-            if (destinationLocation is null) return Results.ValidationProblem(new Dictionary<string, string[]>
-            {
-                ["destinationLocationId"] = ["Choose an active destination location registered to the Pharmacies sector."]
-            });
-
-            var productIds = input.Lines.Select(x => x.ProductId).Distinct().ToArray();
-            var unitIds = input.Lines.Select(x => x.UnitId).Distinct().ToArray();
-            if (await db.CatalogueProducts.CountAsync(x => productIds.Contains(x.Id), ct) != productIds.Length)
-                return Results.ValidationProblem(new Dictionary<string, string[]>
-                {
-                    ["productId"] = ["Every line must reference an existing catalogue product."]
-                });
-            if (await db.UnitsOfMeasure.CountAsync(x => unitIds.Contains(x.Id), ct) != unitIds.Length)
-                return Results.ValidationProblem(new Dictionary<string, string[]>
-                {
-                    ["unitId"] = ["Every line must reference an existing unit of measure."]
-                });
+            var validation = await ValidateDraftInputAsync(input, db, ct);
+            if (validation is not null) return Results.ValidationProblem(validation);
 
             var actor = user.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? user.FindFirst("sub")?.Value ?? "local-development";
             var now = DateTimeOffset.UtcNow;
@@ -123,14 +85,15 @@ public static class PharmacyStockTransferExtensions
             var request = new StockTransferRequest
             {
                 Id = Guid.NewGuid(),
-                SourceLocationId = sourceLocation.Id,
-                DestinationLocationId = destinationLocation.Id,
+                SourceLocationId = input.SourceLocationId,
+                DestinationLocationId = input.DestinationLocationId,
                 Status = "Draft",
                 Reason = string.IsNullOrWhiteSpace(input.Reason) ? null : input.Reason.Trim(),
                 RequestedBySubject = actor,
                 RequestedAtUtc = now,
                 UpdatedBySubject = actor,
                 UpdatedAtUtc = now,
+                Version = 1,
                 Lines = input.Lines.Select(line => new StockTransferRequestLine
                 {
                     Id = Guid.NewGuid(),
@@ -153,10 +116,70 @@ public static class PharmacyStockTransferExtensions
                     status = request.Status,
                     sourceLocationId = request.SourceLocationId,
                     destinationLocationId = request.DestinationLocationId,
+                    version = request.Version,
                     lineCount = request.Lines.Count,
                     stockPosted = false,
                     message = "Draft transfer request created. No stock balance or movement was affected."
                 });
+        }).RequireAuthorization(manager);
+
+        api.MapPut("/{id:guid}", async (
+            Guid id, TransferUpdateInput input, ClaimsPrincipal user, AppDbContext db, HttpContext http, CancellationToken ct) =>
+        {
+            var request = await db.StockTransferRequests.Include(x => x.Lines)
+                .SingleOrDefaultAsync(x => x.Id == id, ct);
+            if (request is null) return Results.NotFound();
+            if (request.Status != "Draft")
+                return Results.Conflict(new { error = "Only Draft transfer requests can be edited." });
+            if (input.Version != request.Version)
+                return Results.Conflict(new { error = "The transfer request changed. Reload it before editing." });
+
+            var validation = await ValidateDraftInputAsync(
+                new TransferInput(input.SourceLocationId, input.DestinationLocationId, input.Reason, input.Lines), db, ct);
+            if (validation is not null) return Results.ValidationProblem(validation);
+
+            var actor = user.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? user.FindFirst("sub")?.Value ?? "local-development";
+            var now = DateTimeOffset.UtcNow;
+
+            request.SourceLocationId = input.SourceLocationId;
+            request.DestinationLocationId = input.DestinationLocationId;
+            request.Reason = string.IsNullOrWhiteSpace(input.Reason) ? null : input.Reason.Trim();
+            request.UpdatedBySubject = actor;
+            request.UpdatedAtUtc = now;
+            request.Version++;
+
+            db.StockTransferRequestLines.RemoveRange(request.Lines);
+            foreach (var line in input.Lines)
+                db.StockTransferRequestLines.Add(new StockTransferRequestLine
+                {
+                    Id = Guid.NewGuid(),
+                    StockTransferRequestId = request.Id,
+                    ProductId = line.ProductId,
+                    UnitId = line.UnitId,
+                    Quantity = line.Quantity,
+                    LotNumber = string.IsNullOrWhiteSpace(line.LotNumber) ? null : line.LotNumber.Trim(),
+                    ExpiryDate = line.ExpiryDate
+                });
+
+            db.CatalogueAuditEvents.Add(Audit(actor, "StockTransferRequestUpdated", request.Id, request.Reason, http.TraceIdentifier, now));
+            try
+            {
+                await db.SaveChangesAsync(ct);
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                return Results.Conflict(new { error = "The transfer request changed. Reload it before editing." });
+            }
+
+            return Results.Ok(new
+            {
+                id = request.Id,
+                status = request.Status,
+                version = request.Version,
+                lineCount = input.Lines.Count,
+                stockPosted = false,
+                message = "Draft transfer request updated. No stock balance or movement was affected."
+            });
         }).RequireAuthorization(manager);
 
         api.MapPost("/{id:guid}/submit", async (
@@ -309,6 +332,58 @@ public static class PharmacyStockTransferExtensions
         return app;
     }
 
+    private static async Task<Dictionary<string, string[]>?> ValidateDraftInputAsync(
+        TransferInput input, AppDbContext db, CancellationToken ct)
+    {
+        if (!StockTransferRequestRules.AreLocationsDistinct(input.SourceLocationId, input.DestinationLocationId))
+            return new Dictionary<string, string[]>
+            {
+                ["destinationLocationId"] = ["Destination location must differ from the source location."]
+            };
+        if (!StockTransferRequestRules.IsValidReason(input.Reason))
+            return new Dictionary<string, string[]>
+            {
+                ["reason"] = ["Reason must be 500 characters or fewer."]
+            };
+        if (input.Lines is null || input.Lines.Count is < 1 or > 100 ||
+            input.Lines.Any(line => !StockTransferRequestRules.IsValidQuantity(line.Quantity) ||
+                                    !StockTransferRequestRules.IsValidLotNumber(line.LotNumber)))
+            return new Dictionary<string, string[]>
+            {
+                ["lines"] = ["Provide 1-100 lines with positive quantities and lot numbers of 64 characters or fewer."]
+            };
+
+        var sourceExists = await db.OrganizationLocations.AnyAsync(x =>
+            x.Id == input.SourceLocationId && x.IsActive && x.SectorCode == "PHARMACIES", ct);
+        if (!sourceExists)
+            return new Dictionary<string, string[]>
+            {
+                ["sourceLocationId"] = ["Choose an active source location registered to the Pharmacies sector."]
+            };
+        var destinationExists = await db.OrganizationLocations.AnyAsync(x =>
+            x.Id == input.DestinationLocationId && x.IsActive && x.SectorCode == "PHARMACIES", ct);
+        if (!destinationExists)
+            return new Dictionary<string, string[]>
+            {
+                ["destinationLocationId"] = ["Choose an active destination location registered to the Pharmacies sector."]
+            };
+
+        var productIds = input.Lines.Select(x => x.ProductId).Distinct().ToArray();
+        var unitIds = input.Lines.Select(x => x.UnitId).Distinct().ToArray();
+        if (await db.CatalogueProducts.CountAsync(x => productIds.Contains(x.Id), ct) != productIds.Length)
+            return new Dictionary<string, string[]>
+            {
+                ["productId"] = ["Every line must reference an existing catalogue product."]
+            };
+        if (await db.UnitsOfMeasure.CountAsync(x => unitIds.Contains(x.Id), ct) != unitIds.Length)
+            return new Dictionary<string, string[]>
+            {
+                ["unitId"] = ["Every line must reference an existing unit of measure."]
+            };
+
+        return null;
+    }
+
     private static async Task<IResult> TransitionAsync(
         Guid id, ClaimsPrincipal user, AppDbContext db, HttpContext http, CancellationToken ct,
         Func<string, bool> requiredStatusCheck, string nextStatus, string auditAction, bool enforceSeparationOfDuties)
@@ -354,6 +429,9 @@ public static class PharmacyStockTransferExtensions
     public sealed record TransferInput(
         Guid SourceLocationId, Guid DestinationLocationId, string? Reason, List<TransferLineInput> Lines);
 
+    public sealed record TransferUpdateInput(
+        Guid SourceLocationId, Guid DestinationLocationId, string? Reason, List<TransferLineInput> Lines, int Version);
+
     public sealed record TransferLineInput(Guid ProductId, Guid UnitId, decimal Quantity, string? LotNumber, DateOnly? ExpiryDate);
 
     public sealed record RejectInput(string Reason);
@@ -363,14 +441,14 @@ public static class PharmacyStockTransferExtensions
         Guid DestinationLocationId, string DestinationLocationCode, string DestinationLocationName,
         string Status, string? Reason, string RequestedBySubject, string? ApprovedBySubject,
         DateTimeOffset RequestedAtUtc, DateTimeOffset? ApprovedAtUtc, string UpdatedBySubject, DateTimeOffset UpdatedAtUtc,
-        int LineCount);
+        int Version, int LineCount);
 
     public sealed record TransferDetailResponse(
         Guid Id, Guid SourceLocationId, string SourceLocationCode, string SourceLocationName,
         Guid DestinationLocationId, string DestinationLocationCode, string DestinationLocationName,
         string Status, string? Reason, string RequestedBySubject, string? ApprovedBySubject,
         DateTimeOffset RequestedAtUtc, DateTimeOffset? ApprovedAtUtc, string UpdatedBySubject, DateTimeOffset UpdatedAtUtc,
-        List<TransferLineResponse> Lines);
+        int Version, List<TransferLineResponse> Lines);
 
     public sealed record TransferLineResponse(
         Guid Id, Guid ProductId, string ProductName, Guid UnitId, string UnitCode,

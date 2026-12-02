@@ -412,3 +412,4 @@ public sealed record OrganizationLocationResponse(
 
 public sealed record CreateUserInput(string Email, string Password);
 
+public partial class Program { }

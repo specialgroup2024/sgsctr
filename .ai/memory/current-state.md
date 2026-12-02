@@ -170,4 +170,14 @@ The owner confirms the three branches may transfer medicines and supplies direct
 - Technical acceptance is **BLOCKED** pending a functioning GitHub Actions runner or an owner-run local checkout that executes all required commands and records results. This environment cannot clone the private repository because outbound GitHub DNS/network access is unavailable.
 - No business, pharmacy, regulatory, legal, quality, accounting, security/privacy or production-release approval status was changed. The central approval register remains authoritative; pending gates remain pending.
 
+## 2026-12-02 — Transfer draft lifecycle UI and read hardening
+
+- Branch `feat/pharmacy-transfer-draft-lifecycle-ui` from master `7883222`; not merged or deployed.
+- Transfer list/detail reads now require the same Administrator policy as transfer commands and receipt-draft reads. Previously any authenticated account could list every transfer. Read access remains fail-closed without per-location scoping until Q22/Q64 are approved.
+- The Stock Transfers workspace lists and filters requests, shows line detail, and exposes only the existing submit/send-for-approval/approve/reject/cancel transitions. Drafts now support 1-50 line composition and pre-submission editing guarded by a `Version` concurrency token (additive migration `20261202123434_StockTransferRequestVersion`); stale or post-submission edits return 409. Approval still creates Draft `StockMovement` rows only; there is no dispatch, receipt, custody, valuation, GL or balance effect. Q53 remains open.
+- Removed the duplicate `Select unit` translation key that made `tsc --noEmit` fail on master after commit `521e1d8`; added EN/AR strings for the new lifecycle UI.
+- The list endpoint's non-nullable `int page, int pageSize` parameters made paging mandatory and returned HTTP 400 for the UI request; they are now optional with page 1 / 50 defaults. Found by a new HTTP test.
+- Verification in this tree: Release build 0 errors; 171/171 tests passed, including 4 HTTP tests (anonymous 401, non-Administrator 403, Administrator 200, and create → edit → stale-edit 409 → submit → edit-after-submit 409) hosted through `Microsoft.AspNetCore.Mvc.Testing` 10.0.4 and a disposable PostgreSQL 18 container; web typecheck and production build passed; i18n and AI-governance checks passed; context index regenerated. The HTTP fixture substitutes a test authentication scheme, so Identity login/token issuance is not covered. The Markdown line-limit and link checks fail on the vendored `.agents/skills/**` (and untracked `.opencode/**`) corpus added by `7883222`; that is pre-existing and needs an owner scope decision. No browser run against a live stack was performed.
+- Evidence: [Pharmacy transfer draft lifecycle UI](../delivery/pharmacy-transfer-draft-lifecycle-ui.md).
+
 
