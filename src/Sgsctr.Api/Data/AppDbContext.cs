@@ -437,6 +437,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
         transferRequest.Property(x => x.RequestedBySubject).HasMaxLength(256).IsRequired();
         transferRequest.Property(x => x.ApprovedBySubject).HasMaxLength(256);
         transferRequest.Property(x => x.UpdatedBySubject).HasMaxLength(256).IsRequired();
+        transferRequest.Property(x => x.Version).IsConcurrencyToken();
         transferRequest.HasOne(x => x.SourceLocation)
             .WithMany()
             .HasForeignKey(x => x.SourceLocationId)

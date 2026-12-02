@@ -87,3 +87,12 @@ Append-only record of material repository/governance state changes. Detailed evi
 - New tests verify the transfer list endpoint denies anonymous (401) and non-Administrator (403) callers and serves an Administrator (200).
 - The test exposed a real defect: non-nullable `int page, int pageSize` made both query parameters mandatory, so the UI request returned HTTP 400. Parameters are now nullable with page 1 / 50 defaults.
 - Suite now passes 170/170. Identity bearer login is not exercised by the fixture and remains untested.
+
+## 2026-12-02 — Multi-line transfer drafts and versioned draft editing
+
+- Added `StockTransferRequest.Version` as an optimistic-concurrency token with additive migration `20261202123434_StockTransferRequestVersion` (existing rows default to 1); `has-pending-model-changes` reports no drift.
+- Added `PUT /api/v1/pharmacy/inventory/stock-transfers/{id}`: Draft-only, version-checked replacement of locations, reason and lines; returns 409 for stale or post-submission edits, audits `StockTransferRequestUpdated` and keeps stock effects at zero.
+- Extracted shared create/update validation into `ValidateDraftInputAsync`; list/detail responses now include `version`.
+- BFF supports PUT on the detail route; the UI composes 1-50 lines and can edit Drafts, with EN/AR strings and a transfer-specific line grid.
+- Tests: create → edit (version 1→2, two lines) → stale edit 409 → submit → edit-after-submit 409. Suite passes 171/171; web typecheck, production build and i18n checks pass.
+- EF model parity rechecked. No posting, dispatch, receipt or valuation behavior changed.

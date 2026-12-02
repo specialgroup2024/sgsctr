@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SESSION_COOKIE, apiBaseUrl, cookieOptions, readSession, refreshSession, seal } from "@/lib/auth";
 
-export type StockTransferMethod = "GET" | "POST";
+export type StockTransferMethod = "GET" | "POST" | "PUT";
 export type StockTransferAction = "submit" | "send-for-approval" | "approve" | "reject" | "cancel";
 
 const TRANSFER_ACTIONS: readonly StockTransferAction[] = ["submit", "send-for-approval", "approve", "reject", "cancel"];
@@ -16,7 +16,7 @@ function sameOrigin(request: NextRequest) {
 }
 
 export async function proxyStockTransfers(request: NextRequest, method: StockTransferMethod, path = "/") {
-  if (method === "POST" && !sameOrigin(request))
+  if (method !== "GET" && !sameOrigin(request))
     return NextResponse.json({ error: "Cross-origin request rejected." }, { status: 403 });
   const session = await readSession();
   if (!session) return NextResponse.json({ error: "Authentication required." }, { status: 401 });
@@ -27,7 +27,7 @@ export async function proxyStockTransfers(request: NextRequest, method: StockTra
     return response;
   }
   let body: unknown;
-  if (method === "POST") {
+  if (method !== "GET") {
     body = await request.json().catch(() => null);
     if (!body) return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
@@ -37,9 +37,9 @@ export async function proxyStockTransfers(request: NextRequest, method: StockTra
       method,
       headers: {
         authorization: `Bearer ${valid.accessToken}`,
-        ...(method === "POST" ? { "content-type": "application/json" } : {})
+        ...(method !== "GET" ? { "content-type": "application/json" } : {})
       },
-      ...(method === "POST" ? { body: JSON.stringify(body) } : {}),
+      ...(method !== "GET" ? { body: JSON.stringify(body) } : {}),
       cache: "no-store",
       signal: AbortSignal.timeout(8000)
     });

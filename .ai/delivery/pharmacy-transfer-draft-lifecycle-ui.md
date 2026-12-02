@@ -27,6 +27,12 @@
    a Testcontainers PostgreSQL 18 fixture that hosts the real API, applies migrations and uses a
    deterministic test authentication scheme. Tests assert anonymous → 401, authenticated non-Administrator
    → 403, and Administrator → 200 with a paged payload.
+7. **Multi-line drafts.** The composer now supports 1-50 line editors (product, unit, quantity, lot,
+   expiry) instead of a single fixed line; the API already accepted up to 100 lines.
+8. **Draft editing with optimistic concurrency.** `PUT /{id}` replaces a Draft's locations, reason and
+   lines only while it is still Draft and the supplied `version` matches. The server increments
+   `Version` (new concurrency-token column, additive migration `20261202123434_StockTransferRequestVersion`),
+   audits `StockTransferRequestUpdated`, and returns 409 for stale or post-submission edits.
 
 ## What this does not do
 
@@ -53,7 +59,7 @@
 | Command | Result |
 |---|---|
 | `dotnet build Sgsctr.slnx --configuration Release` | Passed, 0 errors, 2 pre-existing warnings |
-| `dotnet test Sgsctr.slnx --configuration Release` | Passed 170/170 (3 access-rule + 3 HTTP authorization tests) |
+| `dotnet test Sgsctr.slnx --configuration Release` | Passed 171/171 (3 access-rule + 4 HTTP tests, including draft edit/concurrency) |
 | `cd web && npm run typecheck` | Passed (was failing on master) |
 | `cd web && npm run build` | Passed; new API routes emitted |
 | `cd web && node ../scripts/check-i18n.mjs` | Passed |
@@ -71,6 +77,9 @@ project-documentation checks, or the skill copies are restructured. The checkers
 - The HTTP tests replace the real Identity bearer scheme with a test scheme, so Identity login and
   token issuance remain untested; the location-scoped permission model is still unapproved.
 - Browser/RTL behavior of the compiled UI was not exercised (no running API/PostgreSQL stack).
-- Reject/approve concurrency and idempotency remain unimplemented (AT-14/AT-15) and were not touched.
+- Reject/approve concurrency and idempotency remain unimplemented (AT-14/AT-15) and were not touched;
+  only draft edits use the new version token.
+- The draft edit test covers create → edit → stale edit → submit → edit-after-submit; it does not cover
+  two concurrent edits racing on the same version (the database constraint is exercised indirectly).
 - The action buttons assume the logged-in user is the Administrator; a non-Administrator sees the
   fail-closed message instead of a location-scoped subset.

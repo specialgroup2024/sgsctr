@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Http.Json;
 using System.Security.Claims;
 using System.Text.Encodings.Web;
 using System.Text.Json;
@@ -70,9 +71,9 @@ public sealed class PharmacyApiFixture : IAsyncLifetime
             builder.UseSetting("DataProtection:KeysDirectory", keysDirectory);
             builder.ConfigureTestServices(services =>
             {
-                services.AddAuthentication(TestAuthenticationHandler.Scheme)
+                services.AddAuthentication(TestAuthenticationHandler.SchemeName)
                     .AddScheme<AuthenticationSchemeOptions, TestAuthenticationHandler>(
-                        TestAuthenticationHandler.Scheme, _ => { });
+                        TestAuthenticationHandler.SchemeName, _ => { });
             });
         });
 
@@ -94,7 +95,7 @@ public sealed class PharmacyApiFixture : IAsyncLifetime
 /// </summary>
 public sealed class TestAuthenticationHandler : AuthenticationHandler<AuthenticationSchemeOptions>
 {
-    public const string Scheme = "SgsctrTest";
+    public const string SchemeName = "SgsctrTest";
 
     public TestAuthenticationHandler(
         IOptionsMonitor<AuthenticationSchemeOptions> options,
@@ -115,16 +116,16 @@ public sealed class TestAuthenticationHandler : AuthenticationHandler<Authentica
             new Claim(ClaimTypes.Name, "test-subject"),
             new Claim(ClaimTypes.Role, role.ToString())
         };
-        var principal = new ClaimsPrincipal(new ClaimsIdentity(claims, Scheme));
-        return Task.FromResult(AuthenticateResult.Success(new AuthenticationTicket(principal, Scheme)));
+        var principal = new ClaimsPrincipal(new ClaimsIdentity(claims, SchemeName));
+        return Task.FromResult(AuthenticateResult.Success(new AuthenticationTicket(principal, SchemeName)));
     }
 }
 
-public sealed class StockTransferAuthorizationTests : IClassFixture<PharmacyApiFixture>
+public sealed class StockTransferHttpTests : IClassFixture<PharmacyApiFixture>
 {
     private readonly PharmacyApiFixture _fixture;
 
-    public StockTransferAuthorizationTests(PharmacyApiFixture fixture) => _fixture = fixture;
+    public StockTransferHttpTests(PharmacyApiFixture fixture) => _fixture = fixture;
 
     [Fact]
     public async Task Anonymous_ListTransfers_IsRejected()
@@ -157,6 +158,108 @@ public sealed class StockTransferAuthorizationTests : IClassFixture<PharmacyApiF
         using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         Assert.True(body.RootElement.TryGetProperty("items", out var items));
         Assert.Equal(JsonValueKind.Array, items.ValueKind);
-        Assert.Empty(items.EnumerateArray());
     }
+
+    [Fact]
+    public async Task DraftTransfer_CanBeCreatedAndEdited_WithOptimisticConcurrency()
+    {
+        using var client = PharmacyApiFixture.AsAdministrator(_fixture.CreateClient());
+        var (sourceId, destinationId) = await GetPharmacyLocationsAsync(client);
+        var (productA, unitA) = await CreateReferenceDataAsync(client, "A");
+        var (productB, unitB) = await CreateReferenceDataAsync(client, "B");
+
+        using var created = await client.PostAsJsonAsync("/api/v1/pharmacy/inventory/stock-transfers", new
+        {
+            sourceLocationId = sourceId,
+            destinationLocationId = destinationId,
+            reason = "Test replenishment",
+            lines = new object[]
+            {
+                new { productId = productA, unitId = unitA, quantity = 5m, lotNumber = "L-1", expiryDate = (string?)null }
+            }
+        });
+        Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        using var createdBody = JsonDocument.Parse(await created.Content.ReadAsStringAsync());
+        var id = createdBody.RootElement.GetProperty("id").GetGuid();
+        Assert.Equal(1, createdBody.RootElement.GetProperty("version").GetInt32());
+
+        using var updated = await client.PutAsJsonAsync($"/api/v1/pharmacy/inventory/stock-transfers/{id}", new
+        {
+            sourceLocationId = sourceId,
+            destinationLocationId = destinationId,
+            reason = "Test replenishment revised",
+            version = 1,
+            lines = new object[]
+            {
+                new { productId = productA, unitId = unitA, quantity = 7m, lotNumber = "L-1", expiryDate = (string?)null },
+                new { productId = productB, unitId = unitB, quantity = 2m, lotNumber = (string?)null, expiryDate = (string?)null }
+            }
+        });
+        var updatedText = await updated.Content.ReadAsStringAsync();
+        Assert.True(updated.StatusCode == HttpStatusCode.OK, $"update={(int)updated.StatusCode} body={updatedText}");
+        using var updatedBody = JsonDocument.Parse(updatedText);
+        Assert.Equal(2, updatedBody.RootElement.GetProperty("version").GetInt32());
+        Assert.Equal(2, updatedBody.RootElement.GetProperty("lineCount").GetInt32());
+
+        using var stale = await client.PutAsJsonAsync($"/api/v1/pharmacy/inventory/stock-transfers/{id}", new
+        {
+            sourceLocationId = sourceId,
+            destinationLocationId = destinationId,
+            reason = "Stale edit",
+            version = 1,
+            lines = new object[]
+            {
+                new { productId = productA, unitId = unitA, quantity = 1m, lotNumber = (string?)null, expiryDate = (string?)null }
+            }
+        });
+        Assert.Equal(HttpStatusCode.Conflict, stale.StatusCode);
+
+        using var submitted = await client.PostAsync($"/api/v1/pharmacy/inventory/stock-transfers/{id}/submit", null);
+        Assert.Equal(HttpStatusCode.OK, submitted.StatusCode);
+
+        using var editAfterSubmit = await client.PutAsJsonAsync($"/api/v1/pharmacy/inventory/stock-transfers/{id}", new
+        {
+            sourceLocationId = sourceId,
+            destinationLocationId = destinationId,
+            reason = "Late edit",
+            version = 2,
+            lines = new object[]
+            {
+                new { productId = productA, unitId = unitA, quantity = 1m, lotNumber = (string?)null, expiryDate = (string?)null }
+            }
+        });
+        Assert.Equal(HttpStatusCode.Conflict, editAfterSubmit.StatusCode);
+    }
+
+    private static async Task<(Guid SourceId, Guid DestinationId)> GetPharmacyLocationsAsync(HttpClient client)
+    {
+        var organization = await client.GetFromJsonAsync<OrganizationResponse>("/api/v1/organization");
+        var active = organization!.Locations
+            .Where(x => x.SectorCode == "PHARMACIES" && x.IsActive)
+            .ToArray();
+        Assert.True(active.Length >= 2, "The seeded pharmacy location register must expose at least two active sites.");
+        return (active[0].Id, active[1].Id);
+    }
+
+    private static async Task<(Guid ProductId, Guid UnitId)> CreateReferenceDataAsync(HttpClient client, string suffix)
+    {
+        using var product = await client.PostAsJsonAsync("/api/v1/pharmacy/catalogue/products",
+            new { displayName = $"Transfer test product {suffix}-{Guid.NewGuid():N}" });
+        Assert.Equal(HttpStatusCode.Created, product.StatusCode);
+        var productBody = await product.Content.ReadFromJsonAsync<ProductResponse>();
+        Assert.NotNull(productBody);
+
+        using var unit = await client.PostAsJsonAsync("/api/v1/pharmacy/catalogue/units",
+            new { code = $"TU{suffix}{Guid.NewGuid():N}"[..10], name = $"Test unit {suffix}" });
+        Assert.Equal(HttpStatusCode.Created, unit.StatusCode);
+        var unitBody = await unit.Content.ReadFromJsonAsync<UnitResponse>();
+        Assert.NotNull(unitBody);
+
+        return (productBody!.Id, unitBody!.Id);
+    }
+
+    private sealed record OrganizationResponse(List<LocationResponse> Locations);
+    private sealed record LocationResponse(Guid Id, string Code, string Name, string SectorCode, string LocationType, string? Notes, string RecordStatus, bool IsActive, DateTimeOffset UpdatedAtUtc);
+    private sealed record ProductResponse(Guid Id, string DisplayName, string Status, int Version, DateTimeOffset CreatedAtUtc, DateTimeOffset UpdatedAtUtc);
+    private sealed record UnitResponse(Guid Id, string Code, string Name, string? Symbol);
 }

@@ -10,3 +10,9 @@ export async function GET(request: NextRequest, context: { params: Promise<{ id:
   if (!TRANSFER_ID.test(id)) return NextResponse.json({ error: "Invalid transfer id." }, { status: 400 });
   return proxyStockTransfers(request, "GET", `/${encodeURIComponent(id)}`);
 }
+
+export async function PUT(request: NextRequest, context: { params: Promise<{ id: string }> }) {
+  const { id } = await context.params;
+  if (!TRANSFER_ID.test(id)) return NextResponse.json({ error: "Invalid transfer id." }, { status: 400 });
+  return proxyStockTransfers(request, "PUT", `/${encodeURIComponent(id)}`);
+}

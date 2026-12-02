@@ -19,6 +19,9 @@ public sealed class StockTransferRequest
     public DateTimeOffset UpdatedAtUtc { get; set; }
     public string UpdatedBySubject { get; set; } = string.Empty;
 
+    /// <summary>Optimistic concurrency token for draft edits; incremented on every update.</summary>
+    public int Version { get; set; } = 1;
+
     public OrganizationLocation SourceLocation { get; set; } = null!;
     public OrganizationLocation DestinationLocation { get; set; } = null!;
     public ICollection<StockTransferRequestLine> Lines { get; set; } = new List<StockTransferRequestLine>();
