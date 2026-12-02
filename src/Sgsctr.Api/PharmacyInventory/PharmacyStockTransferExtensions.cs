@@ -20,13 +20,15 @@ public static class PharmacyStockTransferExtensions
             string? sourceLocationId,
             string? destinationLocationId,
             string? status,
-            int page,
-            int pageSize,
+            int? page,
+            int? pageSize,
             AppDbContext db,
             CancellationToken ct) =>
         {
-            if (page < 1) page = 1;
-            if (pageSize < 1 || pageSize > 200) pageSize = 50;
+            // Nullable query parameters keep the list endpoint callable without paging
+            // arguments; non-nullable ints made them required and returned HTTP 400.
+            var pageNumber = page is > 0 ? page.Value : 1;
+            var size = pageSize is > 0 and <= 200 ? pageSize.Value : 50;
 
             var query = db.StockTransferRequests.AsNoTracking();
 
@@ -40,8 +42,8 @@ public static class PharmacyStockTransferExtensions
             var total = await query.LongCountAsync(ct);
             var items = await query
                 .OrderByDescending(x => x.RequestedAtUtc)
-                .Skip((page - 1) * pageSize)
-                .Take(pageSize)
+                .Skip((pageNumber - 1) * size)
+                .Take(size)
                 .Select(x => new TransferResponse(
                     x.Id, x.SourceLocationId, x.SourceLocation.Code, x.SourceLocation.Name,
                     x.DestinationLocationId, x.DestinationLocation.Code, x.DestinationLocation.Name,
@@ -50,7 +52,7 @@ public static class PharmacyStockTransferExtensions
                     x.Lines.Count))
                 .ToListAsync(ct);
 
-            return Results.Ok(new { total, page, pageSize, items });
+            return Results.Ok(new { total, page = pageNumber, pageSize = size, items });
         }).RequireAuthorization(manager);
 
         api.MapGet("/{id:guid}", async (Guid id, AppDbContext db, CancellationToken ct) =>

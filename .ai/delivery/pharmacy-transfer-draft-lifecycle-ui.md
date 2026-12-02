@@ -20,6 +20,13 @@
    reason. Every action result reports that no stock was posted.
 4. **TypeScript fix.** Removed the duplicate `Select unit` catalogue key that failed `tsc --noEmit`
    on master after commit `521e1d8`.
+5. **Paging defect fix.** The list endpoint declared non-nullable `int page, int pageSize`, which made
+   both query parameters mandatory and returned HTTP 400 for the UI's request (`?pageSize=50` without
+   `page`). They are now nullable and default to page 1 / 50. This was found by the new HTTP test.
+6. **End-to-end authorization tests.** Added `Microsoft.AspNetCore.Mvc.Testing` 10.0.4 (test-only) with
+   a Testcontainers PostgreSQL 18 fixture that hosts the real API, applies migrations and uses a
+   deterministic test authentication scheme. Tests assert anonymous → 401, authenticated non-Administrator
+   → 403, and Administrator → 200 with a paged payload.
 
 ## What this does not do
 
@@ -46,7 +53,7 @@
 | Command | Result |
 |---|---|
 | `dotnet build Sgsctr.slnx --configuration Release` | Passed, 0 errors, 2 pre-existing warnings |
-| `dotnet test Sgsctr.slnx --configuration Release` | Passed 167/167 (3 new access-rule tests) |
+| `dotnet test Sgsctr.slnx --configuration Release` | Passed 170/170 (3 access-rule + 3 HTTP authorization tests) |
 | `cd web && npm run typecheck` | Passed (was failing on master) |
 | `cd web && npm run build` | Passed; new API routes emitted |
 | `cd web && node ../scripts/check-i18n.mjs` | Passed |
@@ -61,8 +68,8 @@ project-documentation checks, or the skill copies are restructured. The checkers
 
 ## Residual risks
 
-- No automated test executes the new HTTP authorization policy end-to-end; the rule function is unit
-  tested, and the endpoint wiring is verified by build + code inspection only.
+- The HTTP tests replace the real Identity bearer scheme with a test scheme, so Identity login and
+  token issuance remain untested; the location-scoped permission model is still unapproved.
 - Browser/RTL behavior of the compiled UI was not exercised (no running API/PostgreSQL stack).
 - Reject/approve concurrency and idempotency remain unimplemented (AT-14/AT-15) and were not touched.
 - The action buttons assume the logged-in user is the Administrator; a non-Administrator sees the

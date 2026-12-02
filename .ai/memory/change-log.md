@@ -80,3 +80,10 @@ Append-only record of material repository/governance state changes. Detailed evi
 - Verification: Release build 0 errors; 167/167 tests; web typecheck and production build passed; i18n and AI governance passed; context index regenerated.
 - Pre-existing documentation-check failures were observed, not introduced: `.agents/skills/**` (committed in `7883222`) exceeds the Markdown line limit and has 4 unresolved anchors; `scripts/check_markdown_line_limit.py` also scans untracked `.opencode/**`. No checker was weakened; an owner scope decision is required.
 - Evidence: [Pharmacy transfer draft lifecycle UI](../delivery/pharmacy-transfer-draft-lifecycle-ui.md).
+
+## 2026-12-02 — HTTP authorization tests and transfer paging fix
+
+- Added test-only `Microsoft.AspNetCore.Mvc.Testing` 10.0.4, a `public partial class Program` marker, and a Testcontainers-hosted HTTP fixture with a deterministic test authentication scheme.
+- New tests verify the transfer list endpoint denies anonymous (401) and non-Administrator (403) callers and serves an Administrator (200).
+- The test exposed a real defect: non-nullable `int page, int pageSize` made both query parameters mandatory, so the UI request returned HTTP 400. Parameters are now nullable with page 1 / 50 defaults.
+- Suite now passes 170/170. Identity bearer login is not exercised by the fixture and remains untested.
