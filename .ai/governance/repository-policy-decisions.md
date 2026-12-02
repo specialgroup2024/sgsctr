@@ -25,3 +25,11 @@ This record distinguishes defects that can be fixed technically from choices tha
 - The Markdown approval register already uses structured tables and a defined status vocabulary; it remains the authoritative human-readable record.
 - It is not yet a formally versioned machine-readable approval contract. Do not introduce a second status store or infer approval from application test records.
 - A future schema/API projection must preserve authority, scope, evidence, conditions, approver role/identity verification and the distinction between owner, professional, security and release gates. It requires technical/security review and owner authorization before becoming authoritative.
+
+## Documentation-check scope for agent-host tooling (2026-12-02)
+
+- Commit `7883222` added a vendored agent-skill corpus (48 tracked Markdown files under `.agents/`, mirrored into other host folders). It is not SGSCTR documentation and is not an authorized agent instruction source.
+- The corpus caused the documentation-integrity workflow to fail: 34 tracked files exceeded the 200-line limit and four `references/shared/*.md` anchors did not resolve. A local untracked `.opencode/` mirror and the gitignored `nuget-seed/` cache also polluted local runs.
+- Owner direction on Q67: scope the line-limit and local-link checks to maintained project documentation. The checks now skip top-level dot-directories other than `.ai/` and `.github/`, plus `skills/` and `data/`; the line limit also skips `nuget-seed/`.
+- This is a scope correction, not a weakening of project documentation checks: regression tests require a long or broken `.ai/` document to still fail. The generated index continues to record every tracked Markdown file.
+- No skill file was edited, deleted or re-tracked. The corpus remains available to host tooling.

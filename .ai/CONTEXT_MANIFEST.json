@@ -820,8 +820,8 @@
     {
       "path": ".ai/governance/ai-context-index-and-integrity.md",
       "category": "governance",
-      "git_blob_sha": "f1454c5e52982651261712fad7e1160bda3cef3d",
-      "size_bytes": 4071,
+      "git_blob_sha": "d4ef0dcd0e643d33cf51ddc11d2dbc84d72f27c9",
+      "size_bytes": 4881,
       "content_state": "populated"
     },
     {
@@ -932,8 +932,8 @@
     {
       "path": ".ai/governance/repository-policy-decisions.md",
       "category": "governance",
-      "git_blob_sha": "3144c24e0b12f1a4498856444802af9c8ce7dfc5",
-      "size_bytes": 2592,
+      "git_blob_sha": "f074e2803e1df3e8debad7af2c48dfcf0eb1e0c4",
+      "size_bytes": 3722,
       "content_state": "populated"
     },
     {
@@ -967,15 +967,15 @@
     {
       "path": ".ai/memory/change-log.md",
       "category": "memory",
-      "git_blob_sha": "53081b59be062719a2437fb199a394a122d7303c",
-      "size_bytes": 14685,
+      "git_blob_sha": "d1bf9132331eaf9303ad607ca6fc49e77af64936",
+      "size_bytes": 15523,
       "content_state": "populated"
     },
     {
       "path": ".ai/memory/current-state.md",
       "category": "memory",
-      "git_blob_sha": "6961582b9203f6de9b5a15152630154690d481cb",
-      "size_bytes": 36642,
+      "git_blob_sha": "54d670bf9c2160078d971578b424f916646b92bf",
+      "size_bytes": 36801,
       "content_state": "populated"
     },
     {
@@ -995,8 +995,8 @@
     {
       "path": ".ai/memory/open-questions.md",
       "category": "memory",
-      "git_blob_sha": "820ffdc16c138bb53f780e317490723aa3cfc21e",
-      "size_bytes": 27704,
+      "git_blob_sha": "3256e268d90ab0cacac112921407f5b2ec2ac131",
+      "size_bytes": 27764,
       "content_state": "populated"
     },
     {
@@ -1275,8 +1275,8 @@
     {
       "path": "AGENTS.md",
       "category": "repository-entry",
-      "git_blob_sha": "dbad6ff783e965bff268a3af0bb8c44658259b57",
-      "size_bytes": 2994,
+      "git_blob_sha": "50844e73e18aef10b262574b3e848f32c690c4da",
+      "size_bytes": 3315,
       "content_state": "populated"
     },
     {

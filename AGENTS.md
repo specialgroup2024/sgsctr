@@ -31,7 +31,7 @@ This file is intentionally limited to repository mechanics. Universal behavior/a
   python scripts/ai_context_index.py
   python scripts/ai_context_index.py --check
 - Run Markdown line-limit and relative-link checks. Never claim a check passed unless executed.
-- Keep maintained project Markdown below 200 lines; target 180 or fewer. Split focused docs and link them. The owner-designated read-only legacy evidence corpus `futher_md/` and generated navigation file `.ai/index.md` are exempt: preserve legacy source files unchanged, and exclude these two paths from the authored-document line-limit check. The generated index remains subject to `python scripts/ai_context_index.py --check`.
+- Keep maintained project Markdown below 200 lines; target 180 or fewer. Split focused docs and link them. The owner-designated read-only legacy evidence corpus `futher_md/` and generated navigation file `.ai/index.md` are exempt: preserve legacy source files unchanged, and exclude these two paths from the authored-document line-limit check. The generated index remains subject to `python scripts/ai_context_index.py --check`. Agent-host skill/tooling mirror directories (dot-prefixed host folders such as `.agents/`, plus `skills/` and `data/`) are vendored tooling, not project documentation, and are excluded from the line-limit and local-link checks. The gitignored local `nuget-seed/` package cache is also excluded from the line-limit check.
 - Update current-state/open-questions/project-facts only when evidence requires it; do not duplicate one-off chat summaries.
 
 ## Release

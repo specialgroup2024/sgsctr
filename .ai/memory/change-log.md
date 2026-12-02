@@ -104,3 +104,10 @@ Append-only record of material repository/governance state changes. Detailed evi
 - Playwright (Chromium 140) exercised `/pharmacies/inventory` → Stock transfers in EN desktop, AR/RTL desktop and EN 390px mobile: draft create, edit to version 2, detail panel; no console errors, no horizontal overflow.
 - Database assertions: latest request `Draft`/`Version 2`; 0 `StockMovements` linked to transfer requests; `StockTransferRequestCreated` and `StockTransferRequestUpdated` audit rows present.
 - Development-only seeded catalogue/unit/draft records remain in the local database. No merge, release or production deployment occurred.
+
+## 2026-12-02 — Q67 closed: documentation checks scoped to project documentation
+
+- Owner direction executed: the line-limit and local-link checkers now skip vendored agent-host tooling — top-level dot-directories other than `.ai/` and `.github/`, plus `skills/` and `data/`; the line limit also skips the gitignored `nuget-seed/` cache.
+- Added regression tests: a 260-line `.agents` file and a broken `.agents` link are skipped, while a long or broken `.ai` document still fails.
+- Recorded the decision in `AGENTS.md`, the integrity policy, repository policy decisions and Q67; regenerated the context index. Both documentation checks pass; the index still inventories all tracked Markdown.
+- No skill file was edited, deleted or re-tracked. CI is expected to go green on the next documentation run; that run is not yet observed.

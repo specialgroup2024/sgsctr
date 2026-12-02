@@ -108,5 +108,29 @@ class AiContextIntegrityTests(unittest.TestCase):
         result = self.command("check_markdown_line_limit.py", str(self.root))
         self.assertIn("line-count check passed", result.stdout)
 
+    def test_line_limit_skips_agent_tooling_corpus(self):
+        tooling = self.root / ".agents" / "skills" / "vendor.md"
+        tooling.parent.mkdir(parents=True, exist_ok=True)
+        tooling.write_text("# Vendor\n" + "vendor documentation\n" * 260, encoding="utf-8")
+        result = self.command("check_markdown_line_limit.py", str(self.root))
+        self.assertIn("line-count check passed", result.stdout)
+
+    def test_link_checker_skips_agent_tooling_corpus_but_still_checks_project_docs(self):
+        tooling = self.root / ".agents" / "skills" / "vendor.md"
+        tooling.parent.mkdir(parents=True, exist_ok=True)
+        tooling.write_text("# Vendor\n\n[Broken tooling link](missing-tooling.md)\n", encoding="utf-8")
+        run(["git", "add", "."], self.root)
+        run(["git", "commit", "-qm", "vendor corpus"], self.root)
+        result = self.command("check_markdown_links.py")
+        self.assertIn("Markdown link check passed", result.stdout)
+
+        guide = self.root / ".ai" / "guide.md"
+        guide.write_text(guide.read_text(encoding="utf-8") + "\n[Broken project link](missing-project.md)\n", encoding="utf-8")
+        run(["git", "add", "."], self.root)
+        run(["git", "commit", "-qm", "project link"], self.root)
+        result = self.command("check_markdown_links.py", expected=1)
+        self.assertIn(".ai/guide.md: unresolved local target", result.stdout)
+        self.assertNotIn(".agents", result.stdout)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
