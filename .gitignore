@@ -24,3 +24,8 @@ Thumbs.db
 # Offline NuGet seed (created by scripts/nuget-offline.sh, not committed)
 nuget-seed/
 nuget-seed.tar.gz
+
+# Node/web build artefacts
+**/node_modules/
+**/.next/
+*.tsbuildinfo

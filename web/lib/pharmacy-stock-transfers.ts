@@ -1,12 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SESSION_COOKIE, apiBaseUrl, cookieOptions, readSession, refreshSession, seal } from "@/lib/auth";
 
+export type StockTransferMethod = "GET" | "POST";
+export type StockTransferAction = "submit" | "send-for-approval" | "approve" | "reject" | "cancel";
+
+const TRANSFER_ACTIONS: readonly StockTransferAction[] = ["submit", "send-for-approval", "approve", "reject", "cancel"];
+
+export function isStockTransferAction(value: string): value is StockTransferAction {
+  return (TRANSFER_ACTIONS as readonly string[]).includes(value);
+}
+
 function sameOrigin(request: NextRequest) {
   const origin = request.headers.get("origin");
   return origin === (process.env.WEB_BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 }
 
-export async function proxyStockTransfers(request: NextRequest, method: "GET" | "POST") {
+export async function proxyStockTransfers(request: NextRequest, method: StockTransferMethod, path = "/") {
   if (method === "POST" && !sameOrigin(request))
     return NextResponse.json({ error: "Cross-origin request rejected." }, { status: 403 });
   const session = await readSession();
@@ -24,7 +33,7 @@ export async function proxyStockTransfers(request: NextRequest, method: "GET" | 
   }
   let upstream: Response;
   try {
-    upstream = await fetch(`${apiBaseUrl}/api/v1/pharmacy/inventory/stock-transfers/`, {
+    upstream = await fetch(`${apiBaseUrl}/api/v1/pharmacy/inventory/stock-transfers${path}`, {
       method,
       headers: {
         authorization: `Bearer ${valid.accessToken}`,

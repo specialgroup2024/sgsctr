@@ -1,0 +1,69 @@
+# Pharmacy transfer draft lifecycle UI
+
+- Status: implemented increment; technical evidence recorded below. **Not** a transfer-lifecycle policy approval, security acceptance or release.
+- Date: 2026-12-02
+- Branch: `feat/pharmacy-transfer-draft-lifecycle-ui` (not merged, not deployed).
+- Baseline: master `7883222`; prior increment `fbebfec` (draft-only create UI).
+- Related gates: Q53 (transfer lifecycle/custody policy) and Q22/Q64 (role and location permission matrix) remain **open**.
+
+## Scope delivered
+
+1. **Deny-by-default read authorization.** Transfer list and detail reads now require the same
+   Administrator policy already applied to receipt-draft reads and transfer commands. Previously any
+   authenticated account could list every transfer (source/destination, actors, quantities), which was
+   broader than the write policy and inconsistent with the receipt-draft API.
+2. **BFF read/command routes.** Added same-origin, session-refreshing proxies for list (filters
+   passthrough), detail, and an allowlisted action route (`submit`, `send-for-approval`, `approve`,
+   `reject`, `cancel`). UUID and action values are validated before the upstream path is built.
+3. **Draft lifecycle UI.** The Stock Transfers tab now lists requests with status filtering, shows line
+   detail, and exposes only the transitions the existing API already implements. Rejection requires a
+   reason. Every action result reports that no stock was posted.
+4. **TypeScript fix.** Removed the duplicate `Select unit` catalogue key that failed `tsc --noEmit`
+   on master after commit `521e1d8`.
+
+## What this does not do
+
+- No dispatch, receipt, in-transit, custody, discrepancy, return, valuation or GL posting.
+- Approval still creates **Draft** `StockMovement` rows only (existing server behavior); no balance changes.
+- No per-user/location-scoped read model. Read access is Administrator-only until an owner-approved
+  permission matrix exists; therefore the history is not exposed to branch users yet.
+- No new transfer statuses, limits, separation-of-duties policy or approval thresholds beyond the
+  server rules already merged in INV-04.
+- No migration or schema change.
+
+## Evidence inspected
+
+- `src/Sgsctr.Api/PharmacyInventory/PharmacyStockTransferExtensions.cs` (routes, manager policy,
+  draft movement creation, draft-only response messages).
+- `src/Sgsctr.Api/PharmacyInventory/PharmacyReceiptDraftExtensions.cs` (Administrator-gated reads used
+  as the consistency baseline).
+- `.ai/architecture/pharmacy-transfer-api-contract.md` ("apply row-level filtering", deny by default).
+- `.ai/quality/pharmacy-stock-transfer-acceptance.md` (AT-10 unauthorized location, AT-11 SoD).
+- `web/app/pharmacies/inventory/ReceivingDraftManager.tsx` and existing BFF helpers for conventions.
+
+## Verification executed (2026-12-02, this working tree)
+
+| Command | Result |
+|---|---|
+| `dotnet build Sgsctr.slnx --configuration Release` | Passed, 0 errors, 2 pre-existing warnings |
+| `dotnet test Sgsctr.slnx --configuration Release` | Passed 167/167 (3 new access-rule tests) |
+| `cd web && npm run typecheck` | Passed (was failing on master) |
+| `cd web && npm run build` | Passed; new API routes emitted |
+| `cd web && node ../scripts/check-i18n.mjs` | Passed |
+| `python3 scripts/check_ai_governance.py` | Passed |
+| `python3 scripts/ai_context_index.py --check` | Passed after regeneration |
+| `python3 scripts/check_markdown_line_limit.py` | **Fails** on vendored `.agents/skills/**` and untracked `.opencode/**` Markdown added by `7883222` |
+| `python3 scripts/check_markdown_links.py` | **Fails** on 4 anchors inside `.agents/skills/**/references/shared/*.md` |
+
+The two Markdown failures are pre-existing at baseline `7883222`, not introduced by this increment.
+They need an owner decision: either the agent-tooling corpora are declared out of scope for
+project-documentation checks, or the skill copies are restructured. The checkers were not weakened.
+
+## Residual risks
+
+- No automated test executes the new HTTP authorization policy end-to-end; the rule function is unit
+  tested, and the endpoint wiring is verified by build + code inspection only.
+- Browser/RTL behavior of the compiled UI was not exercised (no running API/PostgreSQL stack).
+- Reject/approve concurrency and idempotency remain unimplemented (AT-14/AT-15) and were not touched.
+- The action buttons assume the logged-in user is the Administrator; a non-Administrator sees the
+  fail-closed message instead of a location-scoped subset.

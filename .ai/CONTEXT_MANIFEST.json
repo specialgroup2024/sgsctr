@@ -2,9 +2,345 @@
   "schema_version": 1,
   "purpose": "Navigation and content-integrity metadata; not an authority or approval register.",
   "generation": "python scripts/ai_context_index.py",
-  "tracked_markdown_count": 163,
+  "tracked_markdown_count": 212,
   "empty_markdown_count": 0,
   "entries": [
+    {
+      "path": ".agents/skills/accessibility-engineering/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "6ac467875c614a3354a4df1afa432ab02d4bc705",
+      "size_bytes": 7846,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/accessibility-engineering/references/shared/accessibility-checklist.md",
+      "category": ".agents",
+      "git_blob_sha": "48f15da2526662bf14c3f0703c2920b5b0e40ce5",
+      "size_bytes": 5569,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/api-and-interface-design/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "ce58d72ed0ee6568400f36564c94becfaeede717",
+      "size_bytes": 14938,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/browser-testing-with-devtools/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "ca0044e859e5637c33250dbba1fc1a24540b7ad3",
+      "size_bytes": 14640,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/ci-cd-and-automation/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "eab42601b1d0d780cdf3b998e11c48773b75a436",
+      "size_bytes": 11677,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/code-review-and-quality/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "1c5ab78da82fc6965c0b57b295560327b19c6098",
+      "size_bytes": 21650,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/code-review-and-quality/references/shared/performance-checklist.md",
+      "category": ".agents",
+      "git_blob_sha": "81f754909440211c3a925a770abccf2da6d1d0fc",
+      "size_bytes": 13292,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/code-review-and-quality/references/shared/security-checklist.md",
+      "category": ".agents",
+      "git_blob_sha": "dbad3cc327ae035b64c762560ff779fae226ae48",
+      "size_bytes": 14993,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/code-simplification/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "c4f794aa3fc63ea041989b30be7a3887c79c53ed",
+      "size_bytes": 13719,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/constraint-driven-development/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "20cef20c0938923fe784c77c625f9f9256d665fe",
+      "size_bytes": 22205,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/constraint-driven-development/references/floor-guard.md",
+      "category": ".agents",
+      "git_blob_sha": "431bd6e848ced077336801d1bd954f32447ef59b",
+      "size_bytes": 11508,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/context-engineering/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "abdfe2732255de944db13d0312a1634a425c7c5d",
+      "size_bytes": 15514,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/debugging-and-error-recovery/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "a078674507959e787e0bc031aaf65fa919382375",
+      "size_bytes": 11169,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/deprecation-and-migration/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "8789d4e0eba0f65b35da842430b345d4c76877e9",
+      "size_bytes": 12839,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/documentation-and-adrs/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "019bf43d1845051775f83b4d894ee090365091b0",
+      "size_bytes": 12594,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/doubt-driven-development/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "482bb4253ad86e1abdc2a55ee759b7139aaf35da",
+      "size_bytes": 16755,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/doubt-driven-development/references/shared/orchestration-patterns.md",
+      "category": ".agents",
+      "git_blob_sha": "09cddd31d52a95be1d9bca814547d184b9945e44",
+      "size_bytes": 18201,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/frontend-ui-engineering/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "cdb6a19a02b75761dc535a16b3b741fb4bd2d1fb",
+      "size_bytes": 12573,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/frontend-ui-engineering/references/shared/accessibility-checklist.md",
+      "category": ".agents",
+      "git_blob_sha": "48f15da2526662bf14c3f0703c2920b5b0e40ce5",
+      "size_bytes": 5569,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/git-workflow-and-versioning/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "0cf257bcc172a0b508f5696352c8b4fa516c65b6",
+      "size_bytes": 14403,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/idea-refine/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "e2a2be0bead74b2916979bfddde38eff24a67ba6",
+      "size_bytes": 9404,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/idea-refine/examples.md",
+      "category": ".agents",
+      "git_blob_sha": "a797d22c69cb248d718713633f42d4ee7a4d01d7",
+      "size_bytes": 20284,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/idea-refine/frameworks.md",
+      "category": ".agents",
+      "git_blob_sha": "0e7fc8fe203bd6aabfba0f79cb6fa98c76d92e28",
+      "size_bytes": 5404,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/idea-refine/refinement-criteria.md",
+      "category": ".agents",
+      "git_blob_sha": "53e79c725b7aa0a4a39389056bd71b1689aa8740",
+      "size_bytes": 5738,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/incremental-implementation/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "141010b667e6771779c1cc50a1b7d3b39ad300a3",
+      "size_bytes": 9630,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/incremental-implementation/references/shared/definition-of-done.md",
+      "category": ".agents",
+      "git_blob_sha": "35e39f9e15f6dd0ff4725a6e5cbce7f2aa69064a",
+      "size_bytes": 3798,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/interview-me/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "200f9186ffa234708aa5deec1946c6dfcb7a7335",
+      "size_bytes": 15080,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/observability-and-instrumentation/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "7cfd593d226bf66bdd557a2f248e6f95780d618e",
+      "size_bytes": 13949,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/observability-and-instrumentation/references/shared/observability-checklist.md",
+      "category": ".agents",
+      "git_blob_sha": "ad40d7aa3fca5d2091fa45be234c14aee22c3588",
+      "size_bytes": 5129,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/performance-optimization/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "3059f41a1ebd30e09bb67c0a6ab38bf09ad2e32d",
+      "size_bytes": 16785,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/performance-optimization/references/optimization-patterns.md",
+      "category": ".agents",
+      "git_blob_sha": "253a88544de596b1506e37bfed9825909b3c2d4c",
+      "size_bytes": 9694,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/performance-optimization/references/shared/performance-checklist.md",
+      "category": ".agents",
+      "git_blob_sha": "81f754909440211c3a925a770abccf2da6d1d0fc",
+      "size_bytes": 13292,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/planning-and-task-breakdown/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "a30ecd63ffb7009dc9b4187918fc8838c5697354",
+      "size_bytes": 10678,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/planning-and-task-breakdown/references/shared/definition-of-done.md",
+      "category": ".agents",
+      "git_blob_sha": "35e39f9e15f6dd0ff4725a6e5cbce7f2aa69064a",
+      "size_bytes": 3798,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/security-and-hardening/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "03e427de05f2780d7b4618542be9ed1c03ea84a9",
+      "size_bytes": 17595,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/security-and-hardening/references/hardening-patterns.md",
+      "category": ".agents",
+      "git_blob_sha": "9449688ca4887e76ac7d2e0bd076b0a01bc1dd26",
+      "size_bytes": 14097,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/security-and-hardening/references/shared/security-checklist.md",
+      "category": ".agents",
+      "git_blob_sha": "dbad3cc327ae035b64c762560ff779fae226ae48",
+      "size_bytes": 14993,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/shipping-and-launch/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "0c277c1c70d9c98ddf461bb6f052c453d9c70dc7",
+      "size_bytes": 11544,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/shipping-and-launch/references/shared/accessibility-checklist.md",
+      "category": ".agents",
+      "git_blob_sha": "48f15da2526662bf14c3f0703c2920b5b0e40ce5",
+      "size_bytes": 5569,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/shipping-and-launch/references/shared/definition-of-done.md",
+      "category": ".agents",
+      "git_blob_sha": "35e39f9e15f6dd0ff4725a6e5cbce7f2aa69064a",
+      "size_bytes": 3798,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/shipping-and-launch/references/shared/performance-checklist.md",
+      "category": ".agents",
+      "git_blob_sha": "81f754909440211c3a925a770abccf2da6d1d0fc",
+      "size_bytes": 13292,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/shipping-and-launch/references/shared/security-checklist.md",
+      "category": ".agents",
+      "git_blob_sha": "dbad3cc327ae035b64c762560ff779fae226ae48",
+      "size_bytes": 14993,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/source-driven-development/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "fb94d0f36e2d4c53e6b507dd763d105b2e958623",
+      "size_bytes": 10104,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/spec-driven-development/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "b96b9f757adcff8c71ab9da3bce638791763a8fa",
+      "size_bytes": 17003,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/test-driven-development/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "aa28050a4533a06fdd02e50102649705878e0b24",
+      "size_bytes": 16985,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/test-driven-development/references/shared/testing-patterns.md",
+      "category": ".agents",
+      "git_blob_sha": "86abe519a60566535ec2b3092bf6a04a0f6722f7",
+      "size_bytes": 7543,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/using-agent-skills/SKILL.md",
+      "category": ".agents",
+      "git_blob_sha": "30e644445003bb0a73cd38965ca8f11166333734",
+      "size_bytes": 10647,
+      "content_state": "populated"
+    },
+    {
+      "path": ".agents/skills/using-agent-skills/references/shared/definition-of-done.md",
+      "category": ".agents",
+      "git_blob_sha": "35e39f9e15f6dd0ff4725a6e5cbce7f2aa69064a",
+      "size_bytes": 3798,
+      "content_state": "populated"
+    },
     {
       "path": ".ai/README.md",
       "category": "ai-entry",
@@ -304,6 +640,13 @@
       "category": "delivery",
       "git_blob_sha": "912ec795e2660b7fe1a615312c11384f991378c8",
       "size_bytes": 4528,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/delivery/pharmacy-transfer-draft-lifecycle-ui.md",
+      "category": "delivery",
+      "git_blob_sha": "f31fd083a072a0a005a470de2fcdf3ae140f8a8e",
+      "size_bytes": 4512,
       "content_state": "populated"
     },
     {
@@ -624,15 +967,15 @@
     {
       "path": ".ai/memory/change-log.md",
       "category": "memory",
-      "git_blob_sha": "8418327a40dd9c4fc9e4a18cebe0bc2b76cfd0ab",
-      "size_bytes": 10518,
+      "git_blob_sha": "53fa54c715039349db6607530b281c4aac219949",
+      "size_bytes": 11941,
       "content_state": "populated"
     },
     {
       "path": ".ai/memory/current-state.md",
       "category": "memory",
-      "git_blob_sha": "1d45b60dc7d9be94282d8015801ad8d38e903f20",
-      "size_bytes": 33845,
+      "git_blob_sha": "badac519387b8909a4e4798ccb1d9666313bacc1",
+      "size_bytes": 35326,
       "content_state": "populated"
     },
     {

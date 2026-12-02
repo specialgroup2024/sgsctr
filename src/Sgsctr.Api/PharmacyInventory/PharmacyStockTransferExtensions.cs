@@ -13,7 +13,7 @@ public static class PharmacyStockTransferExtensions
         var authenticationEnabled = app.Configuration.GetValue<bool>("Authentication:Enabled", true);
         var localWrites = app.Environment.IsDevelopment() && !authenticationEnabled;
         var manager = new AuthorizationPolicyBuilder()
-            .RequireAssertion(context => localWrites || context.User.IsInRole("Administrator"))
+            .RequireAssertion(context => StockTransferAccessRules.HasAccess(localWrites, context.User.IsInRole("Administrator")))
             .Build();
 
         api.MapGet("/", async (
@@ -51,7 +51,7 @@ public static class PharmacyStockTransferExtensions
                 .ToListAsync(ct);
 
             return Results.Ok(new { total, page, pageSize, items });
-        });
+        }).RequireAuthorization(manager);
 
         api.MapGet("/{id:guid}", async (Guid id, AppDbContext db, CancellationToken ct) =>
         {
@@ -68,7 +68,7 @@ public static class PharmacyStockTransferExtensions
                         line.LotNumber, line.ExpiryDate)).ToList()))
                 .SingleOrDefaultAsync(ct);
             return row is null ? Results.NotFound() : Results.Ok(row);
-        });
+        }).RequireAuthorization(manager);
 
         api.MapPost("/", async (
             TransferInput input, ClaimsPrincipal user, AppDbContext db, HttpContext http, CancellationToken ct) =>

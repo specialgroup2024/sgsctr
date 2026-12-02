@@ -70,3 +70,13 @@ Append-only record of material repository/governance state changes. Detailed evi
 - No application business code, schema, migration, financial policy, posting behavior or production configuration changed; a CI workflow-only change removes the VM-specific `network: host` build entitlement from the ephemeral GitHub-hosted runner workspace.
 - PR #108 CI evidence: documentation integrity passed; Release build passed; 164/164 tests passed; both EF pending-model-change checks passed. Compose smoke startup initially failed before container creation because BuildKit denied `network.host`; a CI-only default-network workaround was committed, but the rerun remains unverified. No local VM runtime test was run.
 - Work branch: `feat/future25-semantic-reconciliation-phase0-2026-11-26`.
+
+## 2026-12-02 — Transfer draft lifecycle UI, read hardening and web typecheck fix
+
+- Fixed the duplicate `Select unit` key in `web/lib/i18n/messages.ts` that made `tsc --noEmit` (and thus web CI) fail on master after commit `521e1d8`.
+- Restricted pharmacy stock-transfer list/detail reads to the existing Administrator policy, matching receipt-draft reads; added `StockTransferAccessRules` and 3 unit tests. Read scoping by location remains pending Q22/Q64.
+- Added BFF list/detail/action proxies (allowlisted actions, UUID validation, same-origin POST) and extended the Stock Transfers workspace with status filtering, line detail and the existing draft lifecycle transitions. Approval remains draft-movement only; no stock effect.
+- Added EN/AR strings for the new UI and ignored `node_modules`/`.next`/`*.tsbuildinfo` in `.gitignore`.
+- Verification: Release build 0 errors; 167/167 tests; web typecheck and production build passed; i18n and AI governance passed; context index regenerated.
+- Pre-existing documentation-check failures were observed, not introduced: `.agents/skills/**` (committed in `7883222`) exceeds the Markdown line limit and has 4 unresolved anchors; `scripts/check_markdown_line_limit.py` also scans untracked `.opencode/**`. No checker was weakened; an owner scope decision is required.
+- Evidence: [Pharmacy transfer draft lifecycle UI](../delivery/pharmacy-transfer-draft-lifecycle-ui.md).
