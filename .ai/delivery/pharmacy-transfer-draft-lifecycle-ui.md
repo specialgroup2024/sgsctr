@@ -2,7 +2,7 @@
 
 - Status: implemented increment; technical evidence recorded below. **Not** a transfer-lifecycle policy approval, security acceptance or release.
 - Date: 2026-12-02
-- Branch: `feat/pharmacy-transfer-draft-lifecycle-ui` (not merged, not deployed).
+- Branch: `feat/pharmacy-transfer-draft-lifecycle-ui` (not merged; rebuilt only into the local Development compose stack for verification).
 - Baseline: master `7883222`; prior increment `fbebfec` (draft-only create UI).
 - Related gates: Q53 (transfer lifecycle/custody policy) and Q22/Q64 (role and location permission matrix) remain **open**.
 
@@ -67,16 +67,25 @@
 | `python3 scripts/ai_context_index.py --check` | Passed after regeneration |
 | `python3 scripts/check_markdown_line_limit.py` | **Fails** on vendored `.agents/skills/**` and untracked `.opencode/**` Markdown added by `7883222` |
 | `python3 scripts/check_markdown_links.py` | **Fails** on 4 anchors inside `.agents/skills/**/references/shared/*.md` |
+| Playwright (Chromium 140) against the rebuilt stack | Passed: EN desktop create → edit → detail; AR/RTL desktop; EN mobile; no overflow, no console errors |
 
 The two Markdown failures are pre-existing at baseline `7883222`, not introduced by this increment.
 They need an owner decision: either the agent-tooling corpora are declared out of scope for
 project-documentation checks, or the skill copies are restructured. The checkers were not weakened.
 
+## Runtime verification (local Development, 2026-12-02)
+
+- Rebuilt `sgsctr-api` and `sgsctr-web` from this branch and recreated the compose services; the PostgreSQL 18 data volume was retained.
+- API startup applied `20261202123434_StockTransferRequestVersion`; `__EFMigrationsHistory` contains 19 rows and `/health/ready` reported healthy before web start.
+- Playwright drove `http://localhost:3000/pharmacies/inventory` → Stock transfers: created a draft, edited it to quantity 3 (version 1→2), opened details, and checked AR/RTL and 390px viewports. No console errors; no horizontal overflow.
+- Database assertions after the run: newest `StockTransferRequests` row `Draft` with `Version = 2`; `StockMovements` linked to transfer requests = 0; audit actions `StockTransferRequestCreated` and `StockTransferRequestUpdated` present.
+- The verification seeded local Development catalogue/unit and draft transfer rows; they are Development-only records, not fixtures or production data.
+- This is one Development observation, not staging/production deployment evidence. No merge or release occurred.
+
 ## Residual risks
 
 - The HTTP tests replace the real Identity bearer scheme with a test scheme, so Identity login and
   token issuance remain untested; the location-scoped permission model is still unapproved.
-- Browser/RTL behavior of the compiled UI was not exercised (no running API/PostgreSQL stack).
 - Reject/approve concurrency and idempotency remain unimplemented (AT-14/AT-15) and were not touched;
   only draft edits use the new version token.
 - The draft edit test covers create → edit → stale edit → submit → edit-after-submit; it does not cover

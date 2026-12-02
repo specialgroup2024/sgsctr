@@ -96,3 +96,11 @@ Append-only record of material repository/governance state changes. Detailed evi
 - BFF supports PUT on the detail route; the UI composes 1-50 lines and can edit Drafts, with EN/AR strings and a transfer-specific line grid.
 - Tests: create → edit (version 1→2, two lines) → stale edit 409 → submit → edit-after-submit 409. Suite passes 171/171; web typecheck, production build and i18n checks pass.
 - EF model parity rechecked. No posting, dispatch, receipt or valuation behavior changed.
+
+## 2026-12-02 — Local Development runtime verification of the transfer workspace
+
+- Rebuilt `sgsctr-api`/`sgsctr-web` from `feat/pharmacy-transfer-draft-lifecycle-ui` and recreated the compose services over the existing PostgreSQL 18 volume.
+- Startup applied migration `20261202123434_StockTransferRequestVersion`; `__EFMigrationsHistory` now has 19 rows; API `/health/ready` healthy before web.
+- Playwright (Chromium 140) exercised `/pharmacies/inventory` → Stock transfers in EN desktop, AR/RTL desktop and EN 390px mobile: draft create, edit to version 2, detail panel; no console errors, no horizontal overflow.
+- Database assertions: latest request `Draft`/`Version 2`; 0 `StockMovements` linked to transfer requests; `StockTransferRequestCreated` and `StockTransferRequestUpdated` audit rows present.
+- Development-only seeded catalogue/unit/draft records remain in the local database. No merge, release or production deployment occurred.
