@@ -40,6 +40,16 @@ A navigation page may summarize where to look but must not duplicate the full po
 - A passing link check proves only that the supported local link forms resolve in the checked Git tree.
 - Empty Markdown files are reported as placeholders. They are not automatically populated or deleted; an owner/domain decision and evidence are needed to determine whether each is still required.
 
+## Check scope and agent-tooling exclusions
+
+The line-limit and local-link checks apply to maintained SGSCTR documentation, not to vendored agent-host tooling. Following owner direction on Q67 (2026-12-02), the checks skip:
+
+- any top-level dot-directory except `.ai/` and `.github/` (for example `.agents/`, `.opencode/` and the host mirror folders);
+- the top-level `skills/` and `data/` skill mirrors;
+- the gitignored local `nuget-seed/` package cache (line limit only).
+
+The generated context index still records every Git-tracked Markdown file, including tooling, because it is an integrity inventory rather than a documentation-quality gate. Regression tests in `scripts/test_ai_context_integrity.py` prove that tooling violations are skipped while a long or broken project document is still rejected.
+
 ## Initial repository observations
 
 The baseline Git tree at commit `8b01a7ef2b55d994af8168a3376e76407ea2283f` contains 130 tracked Markdown files, including 109 under `.ai/`. Six `.ai/` Markdown files are empty placeholders:

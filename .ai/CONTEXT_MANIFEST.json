@@ -645,8 +645,8 @@
     {
       "path": ".ai/delivery/pharmacy-transfer-draft-lifecycle-ui.md",
       "category": "delivery",
-      "git_blob_sha": "3187b173ca25ef06b98ad7a663a851e76d0e0751",
-      "size_bytes": 6083,
+      "git_blob_sha": "24e9fcb8d9ae7205d33904e5d0bf1860d3498273",
+      "size_bytes": 10126,
       "content_state": "populated"
     },
     {
@@ -820,8 +820,8 @@
     {
       "path": ".ai/governance/ai-context-index-and-integrity.md",
       "category": "governance",
-      "git_blob_sha": "f1454c5e52982651261712fad7e1160bda3cef3d",
-      "size_bytes": 4071,
+      "git_blob_sha": "d4ef0dcd0e643d33cf51ddc11d2dbc84d72f27c9",
+      "size_bytes": 4881,
       "content_state": "populated"
     },
     {
@@ -932,8 +932,8 @@
     {
       "path": ".ai/governance/repository-policy-decisions.md",
       "category": "governance",
-      "git_blob_sha": "3144c24e0b12f1a4498856444802af9c8ce7dfc5",
-      "size_bytes": 2592,
+      "git_blob_sha": "f074e2803e1df3e8debad7af2c48dfcf0eb1e0c4",
+      "size_bytes": 3722,
       "content_state": "populated"
     },
     {
@@ -967,15 +967,15 @@
     {
       "path": ".ai/memory/change-log.md",
       "category": "memory",
-      "git_blob_sha": "df4d752ea09fc627fc4a8f64905f35e9afc05696",
-      "size_bytes": 13733,
+      "git_blob_sha": "23b70e24a08b337c7c99e8bc9b45de0202c38a31",
+      "size_bytes": 17237,
       "content_state": "populated"
     },
     {
       "path": ".ai/memory/current-state.md",
       "category": "memory",
-      "git_blob_sha": "059dec923ff683bea52f2cc20b5431c45c37ea4f",
-      "size_bytes": 36090,
+      "git_blob_sha": "0f9b3a53a925b8b4ff4d71095d3da74c7c857126",
+      "size_bytes": 37602,
       "content_state": "populated"
     },
     {
@@ -995,8 +995,8 @@
     {
       "path": ".ai/memory/open-questions.md",
       "category": "memory",
-      "git_blob_sha": "820ffdc16c138bb53f780e317490723aa3cfc21e",
-      "size_bytes": 27704,
+      "git_blob_sha": "3256e268d90ab0cacac112921407f5b2ec2ac131",
+      "size_bytes": 27764,
       "content_state": "populated"
     },
     {
@@ -1275,8 +1275,8 @@
     {
       "path": "AGENTS.md",
       "category": "repository-entry",
-      "git_blob_sha": "dbad6ff783e965bff268a3af0bb8c44658259b57",
-      "size_bytes": 2994,
+      "git_blob_sha": "50844e73e18aef10b262574b3e848f32c690c4da",
+      "size_bytes": 3315,
       "content_state": "populated"
     },
     {

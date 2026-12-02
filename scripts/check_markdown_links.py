@@ -13,6 +13,16 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+# Agent-host skill/tooling mirrors are vendored assets, not SGSCTR documentation.
+TOOLING_ROOT_PATHS = {"skills", "data"}
+PROJECT_DOT_ROOTS = {".ai", ".github"}
+
+
+def is_agent_tooling(path: Path) -> bool:
+    top = path.relative_to(ROOT).parts[0]
+    if top in TOOLING_ROOT_PATHS:
+        return True
+    return top.startswith(".") and top not in PROJECT_DOT_ROOTS
 FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
 INLINE = re.compile(r"""!?(?:\[[^\]]*\])\(\s*(<[^>]*>|[^\s)]+)(?:\s+["'][^"']*["'])?\s*\)""")
 DEFINITION = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(<[^>]*>|\S+)", re.MULTILINE)
@@ -57,7 +67,7 @@ def anchors(text: str) -> set[str]:
 def main() -> int:
     all_files = tracked_files()
     known = {p.resolve() for p in all_files}
-    files = [p for p in all_files if p.suffix.lower() == ".md"]
+    files = [p for p in all_files if p.suffix.lower() == ".md" and not is_agent_tooling(p)]
     errors, checked, external = [], 0, 0
     content_cache = {p: p.read_text(encoding="utf-8") for p in files}
     anchor_cache = {p: anchors(strip_fences(t)) for p, t in content_cache.items()}

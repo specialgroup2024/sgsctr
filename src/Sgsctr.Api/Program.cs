@@ -162,7 +162,26 @@ app.MapPharmacySupplierAssuranceEndpoints();
 app.MapGovernanceApprovalEndpoints();
 app.MapGovernanceTestReadinessEndpoints();
 
+// The Identity API's credential endpoints must remain anonymous even when the
+// application-wide fallback policy requires authentication. Without this, enabling
+// Authentication:Enabled blocks /login itself and no administrator can sign in.
+var anonymousIdentityPaths = new[]
+{
+    "/api/v1/auth/register",
+    "/api/v1/auth/login",
+    "/api/v1/auth/refresh",
+    "/api/v1/auth/confirmEmail",
+    "/api/v1/auth/resendConfirmationEmail",
+    "/api/v1/auth/forgotPassword",
+    "/api/v1/auth/resetPassword"
+};
 var authRoutes = app.MapGroup("/api/v1/auth");
+((IEndpointConventionBuilder)authRoutes).Add(builder =>
+{
+    if (builder is RouteEndpointBuilder route && route.RoutePattern.RawText is { } pattern &&
+        anonymousIdentityPaths.Contains(pattern))
+        builder.Metadata.Add(new AllowAnonymousAttribute());
+});
 authRoutes.MapIdentityApi<IdentityUser>();
 authRoutes.MapGet("/me", (ClaimsPrincipal user) => Results.Ok(new
 {

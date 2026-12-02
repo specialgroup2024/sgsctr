@@ -5,8 +5,20 @@ LIMIT = 200
 EXCLUDED = {".git", "node_modules", "bin", "obj", ".venv", "venv"}
 # Owner-designated read-only legacy evidence is not maintained SGSCTR documentation.
 # Keep its original source documents intact; enforce the line limit on project-authored docs.
-EXCLUDED_ROOT_PATHS = {"futher_md"}
+# futher_md is read-only legacy evidence; nuget-seed is a gitignored local package cache.
+EXCLUDED_ROOT_PATHS = {"futher_md", "nuget-seed"}
 EXCLUDED_PATHS = {".ai/index.md"}
+# Agent-host skill/tooling mirrors are vendored assets, not SGSCTR documentation.
+# Exclude the mirror roots (and the local .opencode workspace) from authored-doc limits.
+TOOLING_ROOT_PATHS = {"skills", "data"}
+PROJECT_DOT_ROOTS = {".ai", ".github"}
+
+
+def is_agent_tooling(relative: Path) -> bool:
+    top = relative.parts[0]
+    if top in TOOLING_ROOT_PATHS:
+        return True
+    return top.startswith(".") and top not in PROJECT_DOT_ROOTS
 
 
 def check_markdown(root: Path, limit: int = LIMIT) -> list[str]:
@@ -17,6 +29,8 @@ def check_markdown(root: Path, limit: int = LIMIT) -> list[str]:
         if not relative.parts:
             continue
         if relative.parts[0] in EXCLUDED_ROOT_PATHS or relative.as_posix() in EXCLUDED_PATHS:
+            continue
+        if is_agent_tooling(relative):
             continue
         if any(part in EXCLUDED for part in relative.parts):
             continue

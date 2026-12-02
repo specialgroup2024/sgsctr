@@ -96,3 +96,33 @@ Append-only record of material repository/governance state changes. Detailed evi
 - BFF supports PUT on the detail route; the UI composes 1-50 lines and can edit Drafts, with EN/AR strings and a transfer-specific line grid.
 - Tests: create → edit (version 1→2, two lines) → stale edit 409 → submit → edit-after-submit 409. Suite passes 171/171; web typecheck, production build and i18n checks pass.
 - EF model parity rechecked. No posting, dispatch, receipt or valuation behavior changed.
+
+## 2026-12-02 — Local Development runtime verification of the transfer workspace
+
+- Rebuilt `sgsctr-api`/`sgsctr-web` from `feat/pharmacy-transfer-draft-lifecycle-ui` and recreated the compose services over the existing PostgreSQL 18 volume.
+- Startup applied migration `20261202123434_StockTransferRequestVersion`; `__EFMigrationsHistory` now has 19 rows; API `/health/ready` healthy before web.
+- Playwright (Chromium 140) exercised `/pharmacies/inventory` → Stock transfers in EN desktop, AR/RTL desktop and EN 390px mobile: draft create, edit to version 2, detail panel; no console errors, no horizontal overflow.
+- Database assertions: latest request `Draft`/`Version 2`; 0 `StockMovements` linked to transfer requests; `StockTransferRequestCreated` and `StockTransferRequestUpdated` audit rows present.
+- Development-only seeded catalogue/unit/draft records remain in the local database. No merge, release or production deployment occurred.
+
+## 2026-12-02 — Q67 closed: documentation checks scoped to project documentation
+
+- Owner direction executed: the line-limit and local-link checkers now skip vendored agent-host tooling — top-level dot-directories other than `.ai/` and `.github/`, plus `skills/` and `data/`; the line limit also skips the gitignored `nuget-seed/` cache.
+- Added regression tests: a 260-line `.agents` file and a broken `.agents` link are skipped, while a long or broken `.ai` document still fails.
+- Recorded the decision in `AGENTS.md`, the integrity policy, repository policy decisions and Q67; regenerated the context index. Both documentation checks pass; the index still inventories all tracked Markdown.
+- No skill file was edited, deleted or re-tracked. CI is expected to go green on the next documentation run; that run is not yet observed.
+
+## 2026-12-02 — Committed transfer browser smoke test and CI workflow repair
+
+- Added `web/transfer-smoke.mjs`: self-seeding Playwright check for the transfer workspace (create, edit, detail, EN/AR/RTL, overflow) that works with authentication enabled or disabled.
+- Wired it into `.github/workflows/dotnet-foundation.yml` with screenshot artifact upload; it passed against the local rebuilt stack.
+- Found and repaired pre-existing corruption in that workflow: HEAD content was invalid YAML (truncated BuildKit/Start step and a duplicated `appdbcontext-model-parity-diagnostic` job), so Actions could not schedule it. The file now validates as two jobs with all runtime steps intact. First real CI run remains unobserved.
+- No application behavior changed by the workflow repair.
+
+## 2026-12-02 — CI run reveals and fixes authentication-enabled login blocker
+
+- PR #122 triggered the repaired workflow; documentation and web-quality jobs passed, the new stack step succeeded, and the run failed in the pre-existing RTL sign-in step.
+- Root cause: the app-wide fallback policy also covered the Identity API credential endpoints, so `/api/v1/auth/login` returned 401 whenever `Authentication:Enabled=true`. Local Development runs with authentication disabled, which masked the defect.
+- Fixed by marking the seven credential endpoints anonymous via a route-group convention; `/auth/me` and `/auth/manage/*` remain protected.
+- Added a metadata regression test (172/172 pass). Verified locally with an auth-enabled stack: login 200 + Bearer, anonymous `/me` 401, authenticated `/me` 200, anonymous transfers 401; browser smoke passed with authentication enabled and disabled.
+- CI rerun on this fix is pending.
