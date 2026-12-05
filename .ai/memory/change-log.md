@@ -182,3 +182,13 @@ Append-only record of material repository/governance state changes. Detailed evi
 - Added the library index to the existing `engineering_methods` profile; updated `.ai/README.md`, `.ai/governance/ai-agent-source-authority.md`, `.ai/governance/skill-governance.md`, `AGENTS.md` and policy decisions.
 - Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (618 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed.
 - No application code, schema, migration, product rule or approval status changed.
+
+## 2026-12-05 — Vendored Graphify library (no plugin, no hooks)
+
+- Vendored `Graphify-Labs/graphify` at commit `32836e2b92d7e5e65f709f6d920e4c13af5e59f6` (plugin v0.9.126, `v8` default branch) under `.ai/skills/graphify/upstream/`: `skills/graphify/` only, 9 files, verbatim, plus `LICENSE`, `LICENSE-MIT` and `NOTICE`. Source, retrieval date, file count, tree hash and per-file checksums recorded in `PROVENANCE.md`.
+- Did not install the plugin: it registers `PreToolUse` (`Bash|Grep`, `Read|Glob`) and `SessionStart` hooks, declares an `uvx ... graphify-mcp` server, and writes `graphify-out/` into the scanned tree. No package was installed and no OpenCode or Claude configuration was changed.
+- Recorded that the skill's "graphify query first" routing override is inactive, that `add <url>`, multi-repo cloning and `--neo4j-push`/`--falkordb-push` need authorization, and that `graphify-out/` artifacts must not be committed.
+- Noted that upstream's `v1.0.0` tag is on `main`/`v1`/`v2` while the plugin manifest lives on `v8` at 0.9.126, so the pin follows the manifest branch.
+- Added the library index to the existing `engineering_methods` profile; updated `.ai/README.md`, `.ai/governance/ai-agent-source-authority.md`, `.ai/governance/skill-governance.md`, `AGENTS.md` and policy decisions.
+- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (642 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed.
+- No application code, schema, migration, product rule or approval status changed.

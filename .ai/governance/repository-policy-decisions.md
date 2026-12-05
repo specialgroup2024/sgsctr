@@ -64,3 +64,11 @@ This record distinguishes defects that can be fixed technically from choices tha
 - The repository already mirrors these skills as host tooling under `.agents/skills/` pinned at `e997ac5`; that mirror is not an authorized instruction source and was not re-synced. The `.ai` copy is the governed method reference.
 - The upstream `using-agent-skills` router is not an always-on dispatcher; task-profile selection stays in `.ai/agent-context.json` and `role-skill-routing.json`.
 - `constraint-driven-development` needs owner approval before creating `CONSTRAINTS.md` or editing quality thresholds; `git-workflow-and-versioning`, `shipping-and-launch` and `ci-cd-and-automation` must not push, merge, deploy or change CI without authorization; vendored scripts are not executed by default.
+
+## Vendored Graphify library (2026-12-05)
+
+- The owner requested `https://github.com/Graphify-Labs/graphify.git` (plugin `graphify` v0.9.126, pinned at `32836e2` on the `v8` default branch). The plugin is not prose only: it registers `PreToolUse` (`Bash|Grep`, `Read|Glob`) and `SessionStart` hooks, declares a `uvx --from graphifyy[sql,mcp]==0.9.126 graphify-mcp` server, and writes `graphify-out/` into the scanned working tree. That conflicts with `ai-agent-source-authority.md` and the no-unreviewed-external-side-effect rule.
+- Decision: vendor only `skills/graphify/` (9 files, verbatim) with `LICENSE`, `LICENSE-MIT` and `NOTICE`. Hooks, MCP manifest, the Python package, per-host mirrors, tools, tests and docs are not vendored. No package was installed and no OpenCode or Claude configuration was changed.
+- The skill's routing override (treat any codebase question as a graphify query first when a graph exists) is explicitly inactive; task routing stays in `.ai/agent-context.json` and `role-skill-routing.json`.
+- Recorded that `graphify add <url>`, multi-repo cloning, `--neo4j-push`/`--falkordb-push` and the optional Gemini keys are external effects requiring authorization, and that `graphify-out/` artifacts must not be committed as project evidence.
+- Upstream carries a `v1.0.0` tag on `main`/`v1`/`v2`, but the plugin manifest lives on `v8` at 0.9.126; the pin follows the manifest branch rather than the newest tag.

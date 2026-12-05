@@ -2,7 +2,7 @@
   "schema_version": 1,
   "purpose": "Navigation and content-integrity metadata; not an authority or approval register.",
   "generation": "python scripts/ai_context_index.py",
-  "tracked_markdown_count": 393,
+  "tracked_markdown_count": 404,
   "empty_markdown_count": 0,
   "entries": [
     {
@@ -344,8 +344,8 @@
     {
       "path": ".ai/README.md",
       "category": "ai-entry",
-      "git_blob_sha": "26eb3377c42a5ec4812b17b6ccc5c66860583e64",
-      "size_bytes": 6609,
+      "git_blob_sha": "3d182b4a91f1229fb368795619fb47f7db10d2db",
+      "size_bytes": 6820,
       "content_state": "populated"
     },
     {
@@ -813,8 +813,8 @@
     {
       "path": ".ai/governance/ai-agent-source-authority.md",
       "category": "governance",
-      "git_blob_sha": "318a6e81c0b87f55e05938182f04dcfba165991d",
-      "size_bytes": 11676,
+      "git_blob_sha": "aa308f8d9fddf1698ca7ff1a3ec3766e9157704c",
+      "size_bytes": 11742,
       "content_state": "populated"
     },
     {
@@ -932,15 +932,15 @@
     {
       "path": ".ai/governance/repository-policy-decisions.md",
       "category": "governance",
-      "git_blob_sha": "b26edfd89d41833d6693e802bfa2a09dad0da8c6",
-      "size_bytes": 8554,
+      "git_blob_sha": "3f85af045d680e95dd021c2b92640b49babd4b57",
+      "size_bytes": 9992,
       "content_state": "populated"
     },
     {
       "path": ".ai/governance/skill-governance.md",
       "category": "governance",
-      "git_blob_sha": "f1ff6358a41a8e1c675d4e7b7f8bc25a69df6432",
-      "size_bytes": 3570,
+      "git_blob_sha": "db7d74db3622492ae7680cd9509055172658a721",
+      "size_bytes": 3594,
       "content_state": "populated"
     },
     {
@@ -967,8 +967,8 @@
     {
       "path": ".ai/memory/change-log.md",
       "category": "memory",
-      "git_blob_sha": "7c4b84b5ab1be34b4b576e8cfca28cd169d9c233",
-      "size_bytes": 25362,
+      "git_blob_sha": "56fe42acbe8327e374e812c157198edbbbc9b0b4",
+      "size_bytes": 27015,
       "content_state": "populated"
     },
     {
@@ -1606,6 +1606,83 @@
       "category": "skills",
       "git_blob_sha": "8be284fb4e777693deb3a2f84a268640a9314005",
       "size_bytes": 3387,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/graphify/PROVENANCE.md",
+      "category": "skills",
+      "git_blob_sha": "826fbf02d63fb681895087dc73602620658ac051",
+      "size_bytes": 4463,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/graphify/README.md",
+      "category": "skills",
+      "git_blob_sha": "5c43a2a8423ab375f45ad09b0144e4923fc8b7b6",
+      "size_bytes": 6614,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/graphify/upstream/graphify/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "a06fddb7287b95e6f0eb673dfe347a7aecc3c2f4",
+      "size_bytes": 50920,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/graphify/upstream/graphify/references/add-watch.md",
+      "category": "skills",
+      "git_blob_sha": "349f8b409a30a2b53eacacdd390608b96a4d88a3",
+      "size_bytes": 2704,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/graphify/upstream/graphify/references/exports.md",
+      "category": "skills",
+      "git_blob_sha": "2c67cbffcb272b6e494226f1d0454d4fbca08dd1",
+      "size_bytes": 4789,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/graphify/upstream/graphify/references/extraction-spec.md",
+      "category": "skills",
+      "git_blob_sha": "c3a217f02f5862dfebda7b226029e9e344ed8fe0",
+      "size_bytes": 9705,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/graphify/upstream/graphify/references/github-and-merge.md",
+      "category": "skills",
+      "git_blob_sha": "a41ea06e17c1676483356a2a06504a1bfb0870e4",
+      "size_bytes": 2177,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/graphify/upstream/graphify/references/hooks.md",
+      "category": "skills",
+      "git_blob_sha": "fec29d3510841962f5ed41005a274358c0359d7d",
+      "size_bytes": 2109,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/graphify/upstream/graphify/references/query.md",
+      "category": "skills",
+      "git_blob_sha": "42521d28a63d6761f1614d9b9811c27e7a559f60",
+      "size_bytes": 14775,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/graphify/upstream/graphify/references/transcribe.md",
+      "category": "skills",
+      "git_blob_sha": "b967f8379998b890945706b3c95fef23b2ec402f",
+      "size_bytes": 3173,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/graphify/upstream/graphify/references/update.md",
+      "category": "skills",
+      "git_blob_sha": "3e7782f2c72d535311e3df5b56ecfba355c3724d",
+      "size_bytes": 12335,
       "content_state": "populated"
     },
     {
@@ -2542,8 +2619,8 @@
     {
       "path": "AGENTS.md",
       "category": "repository-entry",
-      "git_blob_sha": "961253baa5ec8c271488dd459927314d569fc4a1",
-      "size_bytes": 3815,
+      "git_blob_sha": "35a9a68765f4c3c3154aca57d60ea271db0ba089",
+      "size_bytes": 3841,
       "content_state": "populated"
     },
     {
