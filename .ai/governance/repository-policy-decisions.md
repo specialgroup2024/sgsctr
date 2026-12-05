@@ -72,3 +72,12 @@ This record distinguishes defects that can be fixed technically from choices tha
 - The skill's routing override (treat any codebase question as a graphify query first when a graph exists) is explicitly inactive; task routing stays in `.ai/agent-context.json` and `role-skill-routing.json`.
 - Recorded that `graphify add <url>`, multi-repo cloning, `--neo4j-push`/`--falkordb-push` and the optional Gemini keys are external effects requiring authorization, and that `graphify-out/` artifacts must not be committed as project evidence.
 - Upstream carries a `v1.0.0` tag on `main`/`v1`/`v2`, but the plugin manifest lives on `v8` at 0.9.126; the pin follows the manifest branch rather than the newest tag.
+
+## Vendored Understand Anything library (2026-12-05)
+
+- The owner requested `https://github.com/Egonex-AI/Understand-Anything.git` (plugin `understand-anything` v2.9.8, commit `b232f35` on `main`, 19 commits after tag `v2.9.8`). Its `install.sh` symlinks skills into `~/.agents/skills` and clones into `~/.understand-anything-plugin`, `hooks/hooks.json` runs `PostToolUse`/`SessionStart` Node scripts, and the skills require `pnpm install`/build and write `.ua/` into the scanned project.
+- Decision: vendor only `understand-anything-plugin/skills/` (9 skills, 70 files including their bundled reference and helper files) plus `LICENSE`. Hooks, installer, personas, packages, build manifests, per-host plugin manifests and docs are not vendored. No installer ran, no package was installed or built, and no OpenCode or Claude configuration was changed.
+- `--auto-update`, `$UA_DIR/config.json` and the stale-graph hooks are explicitly inactive; generated `.ua/`/`.understand-anything/` artifacts must not be committed as evidence.
+- `understand-figma` makes outbound `api.figma.com` calls with `FIGMA_TOKEN`; `understand-dashboard` starts a local server that prints an access token. Both need authorization and token hygiene (never log or commit the token).
+- `understand-knowledge` reads `CLAUDE.md`/`AGENTS.md` as input schema only; it must not rewrite or fork this repository's `AGENT.md`, `AGENTS.md` or `.ai/` guides. `.understandignore` generation is a configuration change needing review.
+- The plugin manifest version lags the commit; the pin records the tag distance so a later update does not assume the tag equals the commit.

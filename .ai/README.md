@@ -24,6 +24,7 @@ Generated [index](index.md) is navigation; [manifest](CONTEXT_MANIFEST.json) rec
 - [Vendored Ponytail method library](skills/ponytail/README.md): optional, upstream-verbatim minimal-change and review methods; hooks, commands and telemetry are not installed; loaded only by the `engineering_methods` profile.
 - [Vendored Addy Osmani agent-skills library](skills/addyosmani-agent-skills/README.md): optional, upstream-verbatim lifecycle engineering skills; the `.agents/` host mirror stays tooling-only; loaded only by the `engineering_methods` profile.
 - [Vendored Graphify library](skills/graphify/README.md): optional codebase-graph tool reference; not installed, no hooks, MCP server or `graphify-out/` writes; loaded only by the `engineering_methods` profile.
+- [Vendored Understand Anything library](skills/understand-anything/README.md): optional codebase knowledge-graph tool reference; not installed, no hooks, dashboard or `.ua/` writes; loaded only by the `engineering_methods` profile.
 - [Behavioral evaluations](evals/README.md): tests of actual agent behavior, not documentation presence alone.
 - [SG_WAP reconciliation](governance/source-reconciliation-sg-wap.md): evidence-backed compatibility matrix and explicit non-imports.
 - [Dynamic roles](governance/dynamic-role-selection.md): five stable responsibilities with task-selected specializations.

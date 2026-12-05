@@ -133,8 +133,7 @@ Append-only record of material repository/governance state changes. Detailed evi
 - Did not install the OpenCode/Claude plugin; its always-on bootstrap would inject external instructions and conflict with `.ai/governance/ai-agent-source-authority.md`. No OpenCode configuration was changed.
 - Added the `engineering_methods` profile and the governed index `.ai/skills/superpowers/README.md`; updated source-authority, skill-governance, `.ai/README.md`, `AGENT.md` and `AGENTS.md`.
 - Added a path-specific vendored-upstream exclusion to the line-limit and link checkers plus two regression tests; project `.ai` documents remain enforced.
-- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (472 local links, 10 external not fetched); `test_ai_context_integrity.py` 8/8 passed.
-- No application code, schema, migration, product rule or approval status changed.
+- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (472 local links, 10 external not fetched); `test_ai_context_integrity.py` 8/8 passed. No application code, schema, migration, product rule or approval status changed.
 
 ## 2026-12-05 — Vendored Matt Pocock skills library (no plugin)
 
@@ -142,8 +141,7 @@ Append-only record of material repository/governance state changes. Detailed evi
 - Did not install the plugin; its automatic skill discovery would inject external instructions and conflict with `.ai/governance/ai-agent-source-authority.md`. No OpenCode or Claude configuration was changed.
 - Added the library index to the existing `engineering_methods` profile; generalized the vendored-upstream rule in source-authority and skill-governance, and updated `.ai/README.md`, `AGENT.md` and `AGENTS.md` to `.ai/skills/*/upstream/`.
 - Generalized the line-limit and link-checker exclusion from the single `superpowers/upstream` path to any `.ai/skills/*/upstream/`, with two new mattpocock regression tests; project `.ai` documents remain enforced.
-- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed; `test_ai_context_integrity.py` 10/10 passed.
-- No application code, schema, migration, product rule or approval status changed.
+- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed; `test_ai_context_integrity.py` 10/10 passed. No application code, schema, migration, product rule or approval status changed.
 
 ## 2026-12-05 — Vendored Andrej Karpathy guidelines library (no plugin)
 
@@ -162,8 +160,7 @@ Append-only record of material repository/governance state changes. Detailed evi
 - Recorded that "ponytail mode", levels, flag files and session persistence are inactive, and that "smallest complete change" is subordinate to authorization, validation, security, audit logging, money precision, required error handling, tests and approvals.
 - Added the library index to the existing `engineering_methods` profile; updated `.ai/README.md`, `.ai/governance/ai-agent-source-authority.md`, `.ai/governance/skill-governance.md`, `AGENTS.md` and policy decisions.
 - `ponytail-gain` recorded as an upstream benchmark scoreboard, not SGSCTR evidence.
-- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (565 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed.
-- No application code, schema, migration, product rule or approval status changed.
+- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (565 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed. No application code, schema, migration, product rule or approval status changed.
 
 ## 2026-12-05 — Reverted vendored Andrej Karpathy library
 
@@ -178,17 +175,21 @@ Append-only record of material repository/governance state changes. Detailed evi
 - Vendored `addyosmani/agent-skills` at commit `57d90c8b288b6d87787e6451f24af6e095ef4488` (plugin v0.6.19) under `.ai/skills/addyosmani-agent-skills/upstream/`: all 26 skill directories, 55 files, verbatim. Source, retrieval date, file count, tree hash and per-skill checksums recorded in `PROVENANCE.md`.
 - Did not install the plugin; auto-exposing 26 skills plus commands and hooks would conflict with `.ai/governance/ai-agent-source-authority.md`. No OpenCode or Claude configuration was changed.
 - Vendored each skill's own `references/shared/` and `scripts/` copies; commands, hooks, personas, per-host mirrors, root `references/`, validator scripts, `evals/` and docs are not vendored.
-- Recorded that the pre-existing `.agents/skills/` mirror and `skills-lock.json` stay tooling-only at their older pin (`e997ac5`) and are not an authorized instruction source; the `.ai` copy is the governed reference.
-- Added the library index to the existing `engineering_methods` profile; updated `.ai/README.md`, `.ai/governance/ai-agent-source-authority.md`, `.ai/governance/skill-governance.md`, `AGENTS.md` and policy decisions.
-- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (618 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed.
-- No application code, schema, migration, product rule or approval status changed.
+- Recorded that the pre-existing `.agents/skills/` mirror and `skills-lock.json` stay tooling-only at their older pin (`e997ac5`) and are not an authorized instruction source; the `.ai` copy is the governed reference. The library index was added to `engineering_methods`, and `.ai/README.md`, source-authority, skill-governance, `AGENTS.md` and policy decisions were updated.
+- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (618 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed. No application code, schema, migration, product rule or approval status changed.
 
 ## 2026-12-05 — Vendored Graphify library (no plugin, no hooks)
 
 - Vendored `Graphify-Labs/graphify` at commit `32836e2b92d7e5e65f709f6d920e4c13af5e59f6` (plugin v0.9.126, `v8` default branch) under `.ai/skills/graphify/upstream/`: `skills/graphify/` only, 9 files, verbatim, plus `LICENSE`, `LICENSE-MIT` and `NOTICE`. Source, retrieval date, file count, tree hash and per-file checksums recorded in `PROVENANCE.md`.
 - Did not install the plugin: it registers `PreToolUse` (`Bash|Grep`, `Read|Glob`) and `SessionStart` hooks, declares an `uvx ... graphify-mcp` server, and writes `graphify-out/` into the scanned tree. No package was installed and no OpenCode or Claude configuration was changed.
 - Recorded that the skill's "graphify query first" routing override is inactive, that `add <url>`, multi-repo cloning and `--neo4j-push`/`--falkordb-push` need authorization, and that `graphify-out/` artifacts must not be committed.
-- Noted that upstream's `v1.0.0` tag is on `main`/`v1`/`v2` while the plugin manifest lives on `v8` at 0.9.126, so the pin follows the manifest branch.
-- Added the library index to the existing `engineering_methods` profile; updated `.ai/README.md`, `.ai/governance/ai-agent-source-authority.md`, `.ai/governance/skill-governance.md`, `AGENTS.md` and policy decisions.
-- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (642 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed.
-- No application code, schema, migration, product rule or approval status changed.
+- Noted that upstream's `v1.0.0` tag is on `main`/`v1`/`v2` while the plugin manifest lives on `v8` at 0.9.126, so the pin follows the manifest branch. The library index was added to `engineering_methods`, and `.ai/README.md`, source-authority, skill-governance, `AGENTS.md` and policy decisions were updated.
+- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (642 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed. No application code, schema, migration, product rule or approval status changed.
+
+## 2026-12-05 — Vendored Understand Anything library (no plugin, no hooks)
+
+- Vendored `Egonex-AI/Understand-Anything` at commit `b232f356446295e4eaa05b9b285e08ce5cd5e8a0` (plugin v2.9.8, 19 commits after tag `v2.9.8`) under `.ai/skills/understand-anything/upstream/`: all 9 skill directories, 70 files, verbatim, plus `LICENSE`. Source, tag distance, retrieval date, file count, tree hash and per-skill checksums recorded in `PROVENANCE.md`.
+- Did not install: `install.sh`/`install.ps1` symlink into host skill directories and clone into `~/.understand-anything-plugin`; `hooks/hooks.json` runs `PostToolUse`/`SessionStart` Node scripts; skills require `pnpm install`/build and write `.ua/`. No hook, package, build or host config change was made.
+- Recorded that `--auto-update` and the stale-graph hooks are inactive, that `.ua/`/`.understand-anything/` artifacts must not be committed, and that `understand-figma` (`FIGMA_TOKEN`, outbound `api.figma.com`) and `understand-dashboard` (local server plus printed token) need authorization and token hygiene.
+- Recorded that `understand-knowledge` may read `CLAUDE.md`/`AGENTS.md` as schema but must not rewrite the guide trio, and that `.understandignore` generation is a configuration change. The library index was added to `engineering_methods`, and `.ai/README.md`, source-authority, skill-governance, `AGENTS.md` and policy decisions were updated.
+- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (703 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed. No application code, schema, migration, product rule or approval status changed.
