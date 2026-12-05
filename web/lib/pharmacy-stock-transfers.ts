@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isSameOriginRequest } from "@/lib/request-origin";
 import { SESSION_COOKIE, apiBaseUrl, cookieOptions, readSession, refreshSession, seal } from "@/lib/auth";
 
 export type StockTransferMethod = "GET" | "POST" | "PUT";
@@ -10,13 +11,9 @@ export function isStockTransferAction(value: string): value is StockTransferActi
   return (TRANSFER_ACTIONS as readonly string[]).includes(value);
 }
 
-function sameOrigin(request: NextRequest) {
-  const origin = request.headers.get("origin");
-  return origin === (process.env.WEB_BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
-}
 
 export async function proxyStockTransfers(request: NextRequest, method: StockTransferMethod, path = "/") {
-  if (method !== "GET" && !sameOrigin(request))
+  if (method !== "GET" && !isSameOriginRequest(request))
     return NextResponse.json({ error: "Cross-origin request rejected." }, { status: 403 });
   const session = await readSession();
   if (!session) return NextResponse.json({ error: "Authentication required." }, { status: 401 });
