@@ -33,3 +33,10 @@ This record distinguishes defects that can be fixed technically from choices tha
 - Owner direction on Q67: scope the line-limit and local-link checks to maintained project documentation. The checks now skip top-level dot-directories other than `.ai/` and `.github/`, plus `skills/` and `data/`; the line limit also skips `nuget-seed/`.
 - This is a scope correction, not a weakening of project documentation checks: regression tests require a long or broken `.ai/` document to still fail. The generated index continues to record every tracked Markdown file.
 - No skill file was edited, deleted or re-tracked. The corpus remains available to host tooling.
+
+## Vendored Superpowers method library (2026-12-05)
+
+- The owner requested the `superpowers` plugin from `anthropics/claude-plugins-official`. Its OpenCode/Claude install path injects an always-on bootstrap into every session, which conflicts with `ai-agent-source-authority.md` (only `AGENT.md`, `AGENTS.md` and `.ai/` may instruct the agent).
+- Decision: vendor the upstream `obra/superpowers` v7.0.2 tree verbatim under `.ai/skills/superpowers/upstream/` (MIT, provenance and checksums recorded) and load it only through the `engineering_methods` profile. Do not install the plugin and do not change global OpenCode configuration.
+- A method cannot create business rules, approvals, permissions, data or release status; SGSCTR governance always wins.
+- The verbatim `upstream/` subtree is excluded from the authored-document line and link checks as vendored reference content. This is path-specific, not a general relaxing: the library index, provenance file and every other `.ai/` document remain checked, and regression tests assert both directions.

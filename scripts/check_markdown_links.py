@@ -16,6 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # Agent-host skill/tooling mirrors are vendored assets, not SGSCTR documentation.
 TOOLING_ROOT_PATHS = {"skills", "data"}
 PROJECT_DOT_ROOTS = {".ai", ".github"}
+# Verbatim upstream method libraries vendored inside .ai are reference assets, not
+# maintained SGSCTR documentation; their internal links are not repository guarantees.
+VENDORED_UPSTREAM_PATHS = {".ai/skills/superpowers/upstream"}
 
 
 def is_agent_tooling(path: Path) -> bool:
@@ -23,6 +26,11 @@ def is_agent_tooling(path: Path) -> bool:
     if top in TOOLING_ROOT_PATHS:
         return True
     return top.startswith(".") and top not in PROJECT_DOT_ROOTS
+
+
+def is_vendored_upstream(path: Path) -> bool:
+    text = path.relative_to(ROOT).as_posix()
+    return any(text == path_prefix or text.startswith(path_prefix + "/") for path_prefix in VENDORED_UPSTREAM_PATHS)
 FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
 INLINE = re.compile(r"""!?(?:\[[^\]]*\])\(\s*(<[^>]*>|[^\s)]+)(?:\s+["'][^"']*["'])?\s*\)""")
 DEFINITION = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(<[^>]*>|\S+)", re.MULTILINE)
@@ -67,7 +75,7 @@ def anchors(text: str) -> set[str]:
 def main() -> int:
     all_files = tracked_files()
     known = {p.resolve() for p in all_files}
-    files = [p for p in all_files if p.suffix.lower() == ".md" and not is_agent_tooling(p)]
+    files = [p for p in all_files if p.suffix.lower() == ".md" and not is_agent_tooling(p) and not is_vendored_upstream(p)]
     errors, checked, external = [], 0, 0
     content_cache = {p: p.read_text(encoding="utf-8") for p in files}
     anchor_cache = {p: anchors(strip_fences(t)) for p, t in content_cache.items()}

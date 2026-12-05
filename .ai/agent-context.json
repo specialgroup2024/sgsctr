@@ -170,6 +170,9 @@
       "governance/agent-safety-and-tool-boundaries.md",
       "evals/README.md",
       "evals/agentic-capabilities.md"
+    ],
+    "engineering_methods": [
+      "skills/superpowers/README.md"
     ]
   },
   "selection": {

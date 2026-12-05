@@ -2,7 +2,7 @@
   "schema_version": 1,
   "purpose": "Navigation and content-integrity metadata; not an authority or approval register.",
   "generation": "python scripts/ai_context_index.py",
-  "tracked_markdown_count": 212,
+  "tracked_markdown_count": 279,
   "empty_markdown_count": 0,
   "entries": [
     {
@@ -344,8 +344,8 @@
     {
       "path": ".ai/README.md",
       "category": "ai-entry",
-      "git_blob_sha": "e2ac01aa0efd207b3f0e34eea40e97baa04e8461",
-      "size_bytes": 5715,
+      "git_blob_sha": "1a2227ff2044d6e876f9b8d879daf36b1b16cf2a",
+      "size_bytes": 5915,
       "content_state": "populated"
     },
     {
@@ -813,8 +813,8 @@
     {
       "path": ".ai/governance/ai-agent-source-authority.md",
       "category": "governance",
-      "git_blob_sha": "53069e5f018d380ffeb8fa8a924798b9d7f00121",
-      "size_bytes": 10346,
+      "git_blob_sha": "36a214f96ebd47fb2a4711911b179ca6ba93fb5d",
+      "size_bytes": 11485,
       "content_state": "populated"
     },
     {
@@ -932,15 +932,15 @@
     {
       "path": ".ai/governance/repository-policy-decisions.md",
       "category": "governance",
-      "git_blob_sha": "f074e2803e1df3e8debad7af2c48dfcf0eb1e0c4",
-      "size_bytes": 3722,
+      "git_blob_sha": "1841fad7be734cfaac56821755485ffed5c8ab9c",
+      "size_bytes": 4778,
       "content_state": "populated"
     },
     {
       "path": ".ai/governance/skill-governance.md",
       "category": "governance",
-      "git_blob_sha": "1bf06c01120c01679f75b47ae03b71fd2181c45a",
-      "size_bytes": 2390,
+      "git_blob_sha": "e8ccb32cfad71b60c9aca99d9f3954a1dbb89bcc",
+      "size_bytes": 3464,
       "content_state": "populated"
     },
     {
@@ -967,8 +967,8 @@
     {
       "path": ".ai/memory/change-log.md",
       "category": "memory",
-      "git_blob_sha": "23b70e24a08b337c7c99e8bc9b45de0202c38a31",
-      "size_bytes": 17237,
+      "git_blob_sha": "f99f7e0d12cc6364d545cfcc50401473b4e0930c",
+      "size_bytes": 18485,
       "content_state": "populated"
     },
     {
@@ -1259,6 +1259,475 @@
       "content_state": "populated"
     },
     {
+      "path": ".ai/skills/superpowers/PROVENANCE.md",
+      "category": "skills",
+      "git_blob_sha": "414182f3befe0f24614788bf2c6d7723bf8f7c49",
+      "size_bytes": 3565,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/README.md",
+      "category": "skills",
+      "git_blob_sha": "3d929ab251bbb700c1d6a3a8b929578d258570c4",
+      "size_bytes": 5225,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/brainstorming/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "9eb0edc7fedf26e1d3e2f3f223e5bcc5058aed6a",
+      "size_bytes": 15190,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/brainstorming/builder-check-prompt.md",
+      "category": "skills",
+      "git_blob_sha": "136e9c1d516ee1852abc5e556e76ce1b085d3827",
+      "size_bytes": 881,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/brainstorming/visual-companion.md",
+      "category": "skills",
+      "git_blob_sha": "8dca065bd9adb9d4fa82a66acbb4176ea23259c6",
+      "size_bytes": 13413,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/diagnosing-superpowers/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "dda2692d528574c410b118a6de545d6afc7eb047",
+      "size_bytes": 6941,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/diagnosing-superpowers/prompts/analyst-common.md",
+      "category": "skills",
+      "git_blob_sha": "d7c4033065f1390b4bb681a5d81968cd2190867d",
+      "size_bytes": 1582,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/diagnosing-superpowers/prompts/cost-and-time.md",
+      "category": "skills",
+      "git_blob_sha": "fb9cc0a196e504d7dac46f4a6b5bfe059d34f7db",
+      "size_bytes": 1640,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/diagnosing-superpowers/prompts/plan-adherence.md",
+      "category": "skills",
+      "git_blob_sha": "aaaeac740e9fd65f587025d5e29df1f9a7681e34",
+      "size_bytes": 1637,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/diagnosing-superpowers/prompts/quality-evidence.md",
+      "category": "skills",
+      "git_blob_sha": "26ca5643dc940d67caaa6dcb1791b0473d3c999e",
+      "size_bytes": 1476,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/diagnosing-superpowers/prompts/repeated-work.md",
+      "category": "skills",
+      "git_blob_sha": "da2645a4164c8ac4e6ff894de37a3da3e7da061a",
+      "size_bytes": 1469,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/diagnosing-superpowers/prompts/request-conflicts.md",
+      "category": "skills",
+      "git_blob_sha": "4532236e754ae22e1f9f41a1ed6e6c462f04ac38",
+      "size_bytes": 1011,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/diagnosing-superpowers/prompts/scrub-audit.md",
+      "category": "skills",
+      "git_blob_sha": "12e8e6d39a5a62a3b6f8f0cfbc970ed8a0054a38",
+      "size_bytes": 1363,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/diagnosing-superpowers/prompts/scrub.md",
+      "category": "skills",
+      "git_blob_sha": "d4f8dd6429678ea960d9b10f9647d77644dbc121",
+      "size_bytes": 1471,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/diagnosing-superpowers/prompts/similar-session.md",
+      "category": "skills",
+      "git_blob_sha": "d012001d25ead6f885b229edf3cbd2f0f8ca8de9",
+      "size_bytes": 1711,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/diagnosing-superpowers/prompts/skill-timeline.md",
+      "category": "skills",
+      "git_blob_sha": "ecbe21d113d7d34bf3c9d18720f19d88d31cd070",
+      "size_bytes": 1646,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/diagnosing-superpowers/prompts/stumbles.md",
+      "category": "skills",
+      "git_blob_sha": "22b3705fc29dbe88c6a9a9639ce348b83b14712e",
+      "size_bytes": 1330,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/diagnosing-superpowers/references/context-safety.md",
+      "category": "skills",
+      "git_blob_sha": "be09ed84fb5c30b770f3700b723c64adbe4f09ae",
+      "size_bytes": 990,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/diagnosing-superpowers/references/github-issues.md",
+      "category": "skills",
+      "git_blob_sha": "de787f7b7c10566e0cbb0dc9fb060a0f4714b32a",
+      "size_bytes": 1636,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/diagnosing-superpowers/references/redaction-policy.md",
+      "category": "skills",
+      "git_blob_sha": "c80b6232abef32fa1868b70585203b6e623380d6",
+      "size_bytes": 2243,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/diagnosing-superpowers/references/session-discovery.md",
+      "category": "skills",
+      "git_blob_sha": "d069ff8b975e31997dd3196b53d95d261c6b24af",
+      "size_bytes": 1859,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/diagnosing-superpowers/templates/bundle-README.md",
+      "category": "skills",
+      "git_blob_sha": "c469b157b511c073abc787b102e5383637cb0cf2",
+      "size_bytes": 3672,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/diagnosing-superpowers/templates/case.md",
+      "category": "skills",
+      "git_blob_sha": "c1a182beefa64a5f92ff33074aa8b7246d33c205",
+      "size_bytes": 2983,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/diagnosing-superpowers/templates/issue.md",
+      "category": "skills",
+      "git_blob_sha": "dec8cfc25bcdf9d78c012f1459c3d332f79ba4f1",
+      "size_bytes": 2680,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/diagnosing-superpowers/templates/report.md",
+      "category": "skills",
+      "git_blob_sha": "1ab721204f1d92b27385828b06713dc0605ace7a",
+      "size_bytes": 2359,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/dispatching-parallel-agents/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "3fa091b348bbe0a18eaa0e17e9092c97f7005cbe",
+      "size_bytes": 6078,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/executing-plans/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "ea23196d745043eefb0287387112825d2ca99f05",
+      "size_bytes": 18364,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/finishing-a-development-branch/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "fa8aecaf8813f1b19d19996f7957d1b0121f2d9c",
+      "size_bytes": 7781,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/receiving-code-review/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "950da7b74bf6dbed6b8726d12ddadd65a9f5fda7",
+      "size_bytes": 6203,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/requesting-code-review/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "68d338a58ecdd8b77bfbb519b781ef223dbbb842",
+      "size_bytes": 2974,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/requesting-code-review/code-reviewer.md",
+      "category": "skills",
+      "git_blob_sha": "6d358b5d7d450c83cacbe450b7dbd4e673b694ad",
+      "size_bytes": 6449,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/subagent-driven-development/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "45195787cb3f5d141af203e2fdc12f158be14522",
+      "size_bytes": 19740,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/subagent-driven-development/implementer-prompt.md",
+      "category": "skills",
+      "git_blob_sha": "5c8ecd61fba036263bf88d0af24d47125780efa0",
+      "size_bytes": 6335,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/subagent-driven-development/re-review-prompt.md",
+      "category": "skills",
+      "git_blob_sha": "eb520dfe7fc1b3d027feef4d4bf5e4abc4c1624e",
+      "size_bytes": 4833,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/subagent-driven-development/references/batching.md",
+      "category": "skills",
+      "git_blob_sha": "6224e4ba255ed8359d608aaa4b8af785b6fdee70",
+      "size_bytes": 583,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/subagent-driven-development/references/cannot-verify.md",
+      "category": "skills",
+      "git_blob_sha": "e952f2d40c2646840f33f7856707f08828cbd46a",
+      "size_bytes": 513,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/subagent-driven-development/references/final-review.md",
+      "category": "skills",
+      "git_blob_sha": "cf035464bd8b585532b2c01b5a78226ac3ba39dd",
+      "size_bytes": 2576,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/subagent-driven-development/references/fix-loop.md",
+      "category": "skills",
+      "git_blob_sha": "34e4a48fe16b69171e09a436857bdd57260fff58",
+      "size_bytes": 4314,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/subagent-driven-development/references/handling-reports.md",
+      "category": "skills",
+      "git_blob_sha": "cf91cdcddde1e051bf2fc51329197af4063b9dbc",
+      "size_bytes": 1062,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/subagent-driven-development/references/preflight.md",
+      "category": "skills",
+      "git_blob_sha": "170164883949e00aace6297b600b2c5a72bc6d5a",
+      "size_bytes": 1353,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/subagent-driven-development/references/resuming.md",
+      "category": "skills",
+      "git_blob_sha": "409b826eb8c875c51dd3799add37fcaab43b69b3",
+      "size_bytes": 614,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/subagent-driven-development/task-reviewer-prompt.md",
+      "category": "skills",
+      "git_blob_sha": "4cf7860a45d386800fc3eaa6f346210146f3c397",
+      "size_bytes": 9175,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/systematic-debugging/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "62fc752aaef59a8bbed5d305f4cadc60f8ae07ed",
+      "size_bytes": 9530,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/systematic-debugging/condition-based-waiting.md",
+      "category": "skills",
+      "git_blob_sha": "70994f777c586f7d4c43033aac34c7cf0da6688b",
+      "size_bytes": 3516,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/systematic-debugging/defense-in-depth.md",
+      "category": "skills",
+      "git_blob_sha": "e2483354dc2b62478a2624e34ca18bc0efe887b2",
+      "size_bytes": 3650,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/systematic-debugging/root-cause-tracing.md",
+      "category": "skills",
+      "git_blob_sha": "0e72e8f9566b7ef85e814633d1feacad9d0c5868",
+      "size_bytes": 5321,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/test-driven-development/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "46838cc9e893c06259e3bdad0fc2425b36242f15",
+      "size_bytes": 9578,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/test-driven-development/writing-good-tests.md",
+      "category": "skills",
+      "git_blob_sha": "d3c4482fd30b4f9084bb61545fe73939a7502c28",
+      "size_bytes": 8268,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/using-git-worktrees/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "1381dacb3516b94382dd6ec736ede21ee8ede2b3",
+      "size_bytes": 6813,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/using-superpowers/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "069d578445805a28b8dacbf70cdf045e1673def0",
+      "size_bytes": 3192,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/using-superpowers/references/antigravity-tools.md",
+      "category": "skills",
+      "git_blob_sha": "2e1eac90534af6e1f27df4e18410be8a7b442448",
+      "size_bytes": 1495,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/using-superpowers/references/claude-code-tools.md",
+      "category": "skills",
+      "git_blob_sha": "550b8e456db58b549bfc2bfc6388dcf01b020a14",
+      "size_bytes": 1469,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/using-superpowers/references/codex-tools.md",
+      "category": "skills",
+      "git_blob_sha": "e4488fb224bb0fa0a33e9ac7dc961174e9f0c150",
+      "size_bytes": 4762,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/using-superpowers/references/gemini-tools.md",
+      "category": "skills",
+      "git_blob_sha": "b01b65238a50981aeed22ae52ee20f8b55d16b42",
+      "size_bytes": 4598,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/using-superpowers/references/hermes-tools.md",
+      "category": "skills",
+      "git_blob_sha": "0f1fa57bc1b495462e75c6ce11e798245a34987e",
+      "size_bytes": 1964,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/using-superpowers/references/muse-tools.md",
+      "category": "skills",
+      "git_blob_sha": "a87d6d83878518ba4f748be8dcd1ac9aad4b99e5",
+      "size_bytes": 1908,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/using-superpowers/references/pi-tools.md",
+      "category": "skills",
+      "git_blob_sha": "0c1f21713a45255ece4144fd2fee353e4ed4f90e",
+      "size_bytes": 1242,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/verification-before-completion/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "7d45333cc4a49c57a80df6c1fe2fa777a207afbc",
+      "size_bytes": 3646,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/writing-plans/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "4cf0275d88d67aa4ef09f4bbca9970ed6ff74a00",
+      "size_bytes": 10335,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/writing-skills/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "09d76b79dd4080fe4dcc9bfb3c54d05dbff8a563",
+      "size_bytes": 16738,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/writing-skills/references/CLAUDE_MD_TESTING.md",
+      "category": "skills",
+      "git_blob_sha": "47881fc85bd6c01b32b84d52ed9a0c73c8d6a089",
+      "size_bytes": 5423,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/writing-skills/references/anthropic-best-practices.md",
+      "category": "skills",
+      "git_blob_sha": "15ea9eae223d9081b602618849791c07a7758f3d",
+      "size_bytes": 46197,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/writing-skills/references/bulletproofing.md",
+      "category": "skills",
+      "git_blob_sha": "38e26fb39d6e7f21ad82f82d98800c1317ff741e",
+      "size_bytes": 2577,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/writing-skills/references/discovery.md",
+      "category": "skills",
+      "git_blob_sha": "fc3009d178f1de3f85de3b5625fa131c7f0bf616",
+      "size_bytes": 7616,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/writing-skills/references/flowcharts.md",
+      "category": "skills",
+      "git_blob_sha": "63f9bfae675585652e7c0052392c170e2f00c0a1",
+      "size_bytes": 1262,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/writing-skills/references/persuasion-principles.md",
+      "category": "skills",
+      "git_blob_sha": "9756416a59600b70ecca4044e0919ee7d4a37b21",
+      "size_bytes": 5901,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/superpowers/upstream/writing-skills/references/testing-skills-with-subagents.md",
+      "category": "skills",
+      "git_blob_sha": "e5bf682cb4099b220d3a2fa65d170f3b9e62af21",
+      "size_bytes": 12557,
+      "content_state": "populated"
+    },
+    {
       "path": ".github/copilot-instructions.md",
       "category": ".github",
       "git_blob_sha": "2ad193497cc42cce976584500a4bdd7694dbd0eb",
@@ -1268,15 +1737,15 @@
     {
       "path": "AGENT.md",
       "category": "repository-entry",
-      "git_blob_sha": "87870c3b13dff85ad738a1e250bc1b1c973ea6ca",
-      "size_bytes": 4340,
+      "git_blob_sha": "5431a094a7c969ad601ce75e93ee6e19222b536c",
+      "size_bytes": 4577,
       "content_state": "populated"
     },
     {
       "path": "AGENTS.md",
       "category": "repository-entry",
-      "git_blob_sha": "50844e73e18aef10b262574b3e848f32c690c4da",
-      "size_bytes": 3315,
+      "git_blob_sha": "61c133bf4c4e7a6e3460b65a499d1e234b8a3825",
+      "size_bytes": 3665,
       "content_state": "populated"
     },
     {
