@@ -132,5 +132,36 @@ class AiContextIntegrityTests(unittest.TestCase):
         self.assertIn(".ai/guide.md: unresolved local target", result.stdout)
         self.assertNotIn(".agents", result.stdout)
 
+    def test_line_limit_skips_vendored_superpowers_upstream_but_checks_its_index(self):
+        upstream = self.root / ".ai" / "skills" / "superpowers" / "upstream" / "skill.md"
+        upstream.parent.mkdir(parents=True, exist_ok=True)
+        upstream.write_text("# Upstream\n" + "vendored method\n" * 260, encoding="utf-8")
+        index = self.root / ".ai" / "skills" / "superpowers" / "README.md"
+        index.write_text("# Index\n" + "project documentation\n" * 220, encoding="utf-8")
+        result = self.command("check_markdown_line_limit.py", str(self.root), expected=1)
+        self.assertIn(".ai/skills/superpowers/README.md", result.stdout)
+        self.assertNotIn("upstream", result.stdout)
+
+        index.write_text("# Index\n" + "project documentation\n" * 100, encoding="utf-8")
+        result = self.command("check_markdown_line_limit.py", str(self.root))
+        self.assertIn("line-count check passed", result.stdout)
+
+    def test_link_checker_skips_vendored_superpowers_upstream_but_checks_its_index(self):
+        upstream = self.root / ".ai" / "skills" / "superpowers" / "upstream" / "skill.md"
+        upstream.parent.mkdir(parents=True, exist_ok=True)
+        upstream.write_text("# Upstream\n\n[Broken vendor link](missing-vendor.md)\n", encoding="utf-8")
+        run(["git", "add", "."], self.root)
+        run(["git", "commit", "-qm", "vendored upstream"], self.root)
+        result = self.command("check_markdown_links.py")
+        self.assertIn("Markdown link check passed", result.stdout)
+
+        index = self.root / ".ai" / "skills" / "superpowers" / "README.md"
+        index.write_text("# Index\n\n[Broken index link](missing-index.md)\n", encoding="utf-8")
+        run(["git", "add", "."], self.root)
+        run(["git", "commit", "-qm", "broken index"], self.root)
+        result = self.command("check_markdown_links.py", expected=1)
+        self.assertIn(".ai/skills/superpowers/README.md: unresolved local target", result.stdout)
+        self.assertNotIn("upstream", result.stdout)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

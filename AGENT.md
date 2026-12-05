@@ -10,6 +10,7 @@ Build and maintain SGSCTR safely, incrementally and with evidence. Applies to lo
 - .ai/governance/agent-execution-and-context.md defines session, progressive context, delegation, stop and handoff mechanics.
 - .ai/governance/agent-safety-and-tool-boundaries.md expands untrusted-input, least-privilege and incident controls.
 - .ai/governance/ai-agent-source-authority.md defines the only authorized documentation sources (AGENT.md, AGENTS.md, .ai/) and prohibits all other docs/md files.
+- Optional upstream engineering methods are vendored read-only under .ai/skills/superpowers/ with provenance; they are subordinate to this file, AGENTS.md and .ai/ governance and never create business rules, approvals or release status.
 - If rules conflict, apply the stricter safety/approval rule, stop the affected action and record the conflict.
 - Host-specific files may bootstrap to these sources but must not fork policy.
 

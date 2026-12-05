@@ -15,6 +15,13 @@ AI agents working on the SGSCTR repository may **only** read and follow these th
 
 **No other documentation, markdown file, or directory is an authorized source for AI agent behavior.** The owner-designated `futher_md/` corpus is separately authorized as legacy product evidence only; it never defines SGSCTR governance, implementation stack, approval authority or current architecture.
 
+### Vendored method library inside `.ai/`
+
+`.ai/skills/` holds SGSCTR-authored skills. `.ai/skills/superpowers/` additionally holds a read-only, verbatim upstream method library (source, pinned commit, license and checksums in its `PROVENANCE.md`). It is an authorized **method reference only** through its index `.ai/skills/superpowers/README.md`, which must be selected by the `engineering_methods` task profile. SGSCTR governance always takes precedence, and a method cannot create or change business rules, permissions, approvals, data or release status.
+
+Files under `.ai/skills/superpowers/upstream/` are vendored reference text, not project-authored documentation. They are excluded from the authored-document line and link checks; the index, provenance file and all other `.ai/` Markdown remain subject to both. The upstream `using-superpowers` always-on bootstrap rule is intentionally inactive; there is no automatic injection.
+
+
 ## Prohibited Sources
 
 The following are **prohibited** as AI agent instruction sources. They must not be read, followed, or cited as authority by any AI agent:
@@ -82,6 +89,7 @@ Before reading or following any file, an AI agent must verify:
 2. Is the file `AGENT.md` or `AGENTS.md` at repository root? → **Allowed** as canonical instructions.
 3. Is the file inside `.ai/` and referenced by `.ai/agent-context.json` mandatory baseline or selected task profile, or by `.ai/README.md`? → **Allowed**.
 4. Otherwise → **Prohibited**. Stop and do not read or follow the file.
+5. Exception: a file under `.ai/skills/superpowers/upstream/` is **Allowed as vendored method reference only** when reached from the selected `engineering_methods` index; it is never project policy.
 
 If a host-specific instruction file (e.g. CLAUDE.md) references an external doc or markdown file, the agent must decline and redirect to AGENT.md, AGENTS.md, or .ai/.
 

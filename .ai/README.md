@@ -19,6 +19,7 @@ Generated [index](index.md) is navigation; [manifest](CONTEXT_MANIFEST.json) rec
 - [Agent execution and context](governance/agent-execution-and-context.md): session protocol, progressive context, delegation, stop conditions and evidence-based handoff.
 - [Agent safety detail](governance/agent-safety-and-tool-boundaries.md): untrusted input, least privilege, safe tool use and incident response.
 - [Skill governance](governance/skill-governance.md): reusable-method selection, structure and maintenance.
+- [Vendored Superpowers method library](skills/superpowers/README.md): optional, upstream-verbatim engineering methods; subordinate to governance and loaded only by the `engineering_methods` profile.
 - [Behavioral evaluations](evals/README.md): tests of actual agent behavior, not documentation presence alone.
 - [SG_WAP reconciliation](governance/source-reconciliation-sg-wap.md): evidence-backed compatibility matrix and explicit non-imports.
 - [Dynamic roles](governance/dynamic-role-selection.md): five stable responsibilities with task-selected specializations.

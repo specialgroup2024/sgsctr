@@ -126,3 +126,12 @@ Append-only record of material repository/governance state changes. Detailed evi
 - Fixed by marking the seven credential endpoints anonymous via a route-group convention; `/auth/me` and `/auth/manage/*` remain protected.
 - Added a metadata regression test (172/172 pass). Verified locally with an auth-enabled stack: login 200 + Bearer, anonymous `/me` 401, authenticated `/me` 200, anonymous transfers 401; browser smoke passed with authentication enabled and disabled.
 - CI rerun on this fix is pending.
+
+## 2026-12-05 — Vendored Superpowers method library (no plugin)
+
+- Vendored `obra/superpowers` v7.0.2 at commit `22f0b463e7a5e579904dd6211a520321035526f7` verbatim under `.ai/skills/superpowers/upstream/`: 15 skill directories, 80 files, MIT. Source, retrieval date, file count, tree hash and per-skill checksums recorded in `PROVENANCE.md`.
+- Did not install the OpenCode/Claude plugin; its always-on bootstrap would inject external instructions and conflict with `.ai/governance/ai-agent-source-authority.md`. No OpenCode configuration was changed.
+- Added the `engineering_methods` profile and the governed index `.ai/skills/superpowers/README.md`; updated source-authority, skill-governance, `.ai/README.md`, `AGENT.md` and `AGENTS.md`.
+- Added a path-specific vendored-upstream exclusion to the line-limit and link checkers plus two regression tests; project `.ai` documents remain enforced.
+- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (472 local links, 10 external not fetched); `test_ai_context_integrity.py` 8/8 passed.
+- No application code, schema, migration, product rule or approval status changed.
