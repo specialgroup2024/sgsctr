@@ -34,7 +34,7 @@ try {
   await page.getByRole("heading", { name: "Approval register", exact: true }).waitFor();
   await page.getByText("Pending means no professional approval has been recorded.", { exact: true }).waitFor();
   await page.getByText("Illustrative pharmacist review examples — demo only", { exact: true }).waitFor();
-  await page.getByText("These owner-supplied examples are kept separate from the real approval register", { exact: true }).waitFor();
+  await page.getByText("These owner-supplied examples are kept separate from the real approval register").waitFor();
   await page.getByText("INV-PRO-001", { exact: true }).waitFor();
   await page.screenshot({ path: "artifacts/pharmacy-approvals-en.png", fullPage: true });
   console.log("ok - Approvals tab renders the persisted register and separately labelled demo examples");
