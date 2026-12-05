@@ -46,3 +46,23 @@ Every pharmacy workflow must be checked against the current Egypt pharmacy marke
 - A claim uses the agreement version effective for the transaction date.
 - A rejected claim remains traceable and does not silently become approved.
 - Patient responsibility remains separate from payer receivable and collection status.
+
+## Legacy Future 25 workflow evidence — discovery only
+
+The migration documents 10–12 describe a common desktop interaction pattern: application shell/menu, master-detail maintenance, document header and lines, shared command/save lifecycle, validation/security hooks, reports and bilingual variants. Treat this as [O]/[I] structural evidence, not a confirmed event sequence; P-code and DataWindow update rules remain [U].
+
+For Pharmacy reconstruction, map each candidate task independently:
+- Catalogue/master data: item identity, groups, units, packaging conversions, supplier references and locations.
+- Procurement: requisition/request, quotation/RFQ, purchase order and supplier terms.
+- Receiving: receipt header/lines, quantity/product checks, lot/expiry/quality evidence, quarantine and acceptance.
+- Inventory: issues, returns, transfers, counts, adjustments, expiry/recall and balance/valuation inquiry.
+- Dispensing/sales: distinguish retail/POS evidence from a regulated pharmacy dispensing workflow; do not infer clinical or patient workflow equivalence.
+- Claims/finance: distinguish payer agreement, claim, response, remittance, patient responsibility, collection, journal and management reporting.
+
+These are capability families to trace, not approved procedures. Build a traceability record from legacy artifact/build → user task → evidence confidence → Option B module → current SGSCTR code/data/UI → acceptance test → unresolved decision. Do not infer exact validation order, formulas, role rights, side effects or report outputs from names alone.
+
+## SGSCTR operational guardrails
+- Keep the four Option B modules independent in operational ownership, authorization, stock attribution and management reporting. Shared group infrastructure does not imply shared stock or supplier eligibility.
+- Keep catalogue/supplier/receipt/transfer drafts visibly non-operative where the current approval register or implementation says so. Draft save, submit, review, approval and posting are distinct states.
+- No receipt acceptance, batch release, dispatch, transfer receipt, stock balance effect, dispensing, claim submission, valuation or GL posting may be implied by a legacy workflow name or a draft UI.
+- Weighted-average costing remains the selected method; costing pool, timing, return basis, transfer valuation, precision and corrections remain accountant/pharmacy approval-gated.

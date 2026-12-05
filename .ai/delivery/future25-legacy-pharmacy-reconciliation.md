@@ -134,3 +134,16 @@ If migration is later approved:
 - [ ] Migration is separately approved, rehearsed and reconciled.
 
 **Current completion state:** the exact 12-file corpus is inventoried; all 321 tables, 5,068 columns and 475 FKs have first-pass dispositions; 22 workflow families are compared with current SGSCTR entities, migrations, API, UI and tests. See [full SGSCTR reconciliation](future25-full-sgsctr-reconciliation.md) and the linked per-table, per-column and per-relationship CSV registers. These dispositions are not semantic approval. Individual DataWindow/report lineage, runtime behavior, field transformations, professional decisions, migration and operational implementation remain open. This is not a claim that the legacy application has been rebuilt.
+
+## 2026-12-05 build and migration evidence addendum
+
+The newly added futher_md/migration/ package expands the source corpus beyond the original 12 root-level artifacts. It provides six-local-build reconciliation, a newest-per-module local reference set, a cross-build functional union, UI/workflow/domain reconstruction, PostgreSQL conversion drafts and a proposed runbook. The new futher_md/builds/ path returned no readable files in the repository inspection; do not claim that directory has been inventoried.
+
+Key distinctions:
+- The 122-module local unified set is not the confirmed deployed build. The sp5 and future_25 branches differ; production baseline remains owner/site confirmation.
+- The 2,164-row functional feature register is an SME scope-decision checklist, not implementation authorization.
+- The root recovered DDL (321 tables / 5,068 columns / 475 FKs) and migration snapshot (315 tables / 4,997 columns / 473 FKs) are separate artifacts requiring reconciliation.
+- Migration docs 10–12 provide static/inferred UI, workflow and domain evidence; runtime details remain unknown where P-code/DataWindow behavior is unavailable.
+- Live extraction remains blocked by missing authorized database credentials. Generated PostgreSQL/ETL/runbook artifacts remain non-executable against SGSCTR.
+
+No business/professional approval, operational capability, production baseline, source data access or migration authorization is created by this addendum.

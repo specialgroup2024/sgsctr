@@ -49,7 +49,12 @@
       "domain/accounting-rules.md",
       "skills/postgres-data/SKILL.md",
       "delivery/appdbcontext-model-parity.md",
-      "delivery/release-and-rollback.md"
+      "delivery/release-and-rollback.md",
+      "domain/future25-builds-and-migration.md",
+      "delivery/future25-full-sgsctr-reconciliation.md",
+      "delivery/future25-ui-workflow-data-traceability.md",
+      "governance/approval-register.md",
+      "delivery/testing-strategy.md"
     ],
     "web_ui": [
       "product/vision.md",
@@ -186,7 +191,14 @@
       "delivery/future25-full-sgsctr-reconciliation.md",
       "delivery/future25-ui-workflow-data-traceability.md",
       "governance/approval-register.md",
-      "skills/pharmacy-inventory/SKILL.md"
+      "skills/pharmacy-inventory/SKILL.md",
+      "domain/pharmacy-workflows.md",
+      "domain/accounting-rules.md",
+      "architecture/data-model.md",
+      "architecture/api-conventions.md",
+      "governance/egypt-requirements-register.md",
+      "delivery/testing-strategy.md",
+      "delivery/release-and-rollback.md"
     ]
   },
   "selection": {
