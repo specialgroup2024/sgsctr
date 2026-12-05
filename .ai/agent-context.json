@@ -179,6 +179,14 @@
       "skills/graphify/README.md",
       "skills/understand-anything/README.md",
       "skills/claude-mem/README.md"
+    ],
+    "legacy_pharmacy_rebuild": [
+      "domain/pharmacy-four-module-boundary-matrix.md",
+      "domain/future25-builds-and-migration.md",
+      "delivery/future25-full-sgsctr-reconciliation.md",
+      "delivery/future25-ui-workflow-data-traceability.md",
+      "governance/approval-register.md",
+      "skills/pharmacy-inventory/SKILL.md"
     ]
   },
   "selection": {
