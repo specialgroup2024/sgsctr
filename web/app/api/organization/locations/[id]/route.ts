@@ -1,14 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isSameOriginRequest } from "@/lib/request-origin";
 import { SESSION_COOKIE, apiBaseUrl, cookieOptions, readSession, refreshSession, seal } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
-function sameOrigin(request: NextRequest) {
-  return request.headers.get("origin") === (process.env.WEB_BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
-}
 
 async function proxy(request: NextRequest, id: string, method: "PUT" | "DELETE") {
-  if (!sameOrigin(request)) return NextResponse.json({ error: "Cross-origin request rejected." }, { status: 403 });
+  if (!isSameOriginRequest(request)) return NextResponse.json({ error: "Cross-origin request rejected." }, { status: 403 });
   const session = await readSession();
   if (!session) return NextResponse.json({ error: "Authentication required." }, { status: 401 });
   const valid = await refreshSession(session);

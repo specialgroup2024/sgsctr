@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SESSION_COOKIE, apiBaseUrl, cookieOptions, seal } from "@/lib/auth";
+import { isSameOriginRequest } from "@/lib/request-origin";
 export const dynamic = "force-dynamic";
 export async function POST(request: NextRequest) {
-  const base = (process.env.WEB_BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
-  if (request.headers.get("origin") !== base) return NextResponse.json({ error: "Cross-origin sign-in rejected." }, { status: 403 });
+  const base = request.nextUrl.origin;
+  if (!isSameOriginRequest(request)) return NextResponse.json({ error: "Cross-origin sign-in rejected." }, { status: 403 });
   const form = await request.formData(); const email = String(form.get("email") ?? "").trim(); const password = String(form.get("password") ?? "");
   if (!email || !password) return NextResponse.redirect(new URL("/login?error=missing_credentials", base), 303);
   try {
