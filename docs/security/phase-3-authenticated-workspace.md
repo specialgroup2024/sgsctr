@@ -21,7 +21,7 @@ Never use docker compose down -v, remove named volumes, or delete PostgreSQL dat
 2. Keep existing POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD and PGADMIN_DEFAULT_* values unchanged.
 3. Add BOOTSTRAP_ADMIN_EMAIL and a unique BOOTSTRAP_ADMIN_PASSWORD that meets the password policy (12+ characters, upper/lowercase, digit and symbol). First startup creates this account only if the email is not already present. Changing the variable later does not reset its password.
 4. Generate AUTH_SESSION_SECRET using openssl rand -base64 48.
-5. Set WEB_BASE_URL=http://localhost:3000 and COOKIE_SECURE=false for the local SSH-tunnel-only HTTP setup.
+5. Keep COOKIE_SECURE=false for the local SSH-tunnel-only HTTP setup. No WEB_BASE_URL is required for origin validation; set COOKIE_SECURE=true when using HTTPS.
 6. Keep ORGANIZATION_MANAGER_SUBJECTS empty until the owner approves a specific account.
 7. Back up PostgreSQL before applying the new migration. Use a verified backup and test restoration separately; never overwrite the only working database.
 
