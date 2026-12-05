@@ -15,7 +15,7 @@ PROJECT_DOT_ROOTS = {".ai", ".github"}
 # Verbatim upstream method libraries vendored inside .ai are reference assets, not
 # maintained SGSCTR documentation. The authored library index and every other .ai
 # Markdown file remain subject to the limit.
-VENDORED_UPSTREAM_PATHS = {".ai/skills/superpowers/upstream"}
+VENDORED_UPSTREAM_PARENT = (".ai", "skills")
 
 
 def is_agent_tooling(relative: Path) -> bool:
@@ -26,8 +26,8 @@ def is_agent_tooling(relative: Path) -> bool:
 
 
 def is_vendored_upstream(relative: Path) -> bool:
-    text = relative.as_posix()
-    return any(text == path or text.startswith(path + "/") for path in VENDORED_UPSTREAM_PATHS)
+    parts = relative.parts
+    return len(parts) >= 4 and parts[:2] == VENDORED_UPSTREAM_PARENT and parts[3] == "upstream"
 
 
 def check_markdown(root: Path, limit: int = LIMIT) -> list[str]:

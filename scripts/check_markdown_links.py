@@ -18,7 +18,7 @@ TOOLING_ROOT_PATHS = {"skills", "data"}
 PROJECT_DOT_ROOTS = {".ai", ".github"}
 # Verbatim upstream method libraries vendored inside .ai are reference assets, not
 # maintained SGSCTR documentation; their internal links are not repository guarantees.
-VENDORED_UPSTREAM_PATHS = {".ai/skills/superpowers/upstream"}
+VENDORED_UPSTREAM_PARENT = (".ai", "skills")
 
 
 def is_agent_tooling(path: Path) -> bool:
@@ -29,8 +29,8 @@ def is_agent_tooling(path: Path) -> bool:
 
 
 def is_vendored_upstream(path: Path) -> bool:
-    text = path.relative_to(ROOT).as_posix()
-    return any(text == path_prefix or text.startswith(path_prefix + "/") for path_prefix in VENDORED_UPSTREAM_PATHS)
+    parts = path.relative_to(ROOT).parts
+    return len(parts) >= 4 and parts[:2] == VENDORED_UPSTREAM_PARENT and parts[3] == "upstream"
 FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
 INLINE = re.compile(r"""!?(?:\[[^\]]*\])\(\s*(<[^>]*>|[^\s)]+)(?:\s+["'][^"']*["'])?\s*\)""")
 DEFINITION = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(<[^>]*>|\S+)", re.MULTILINE)

@@ -135,3 +135,12 @@ Append-only record of material repository/governance state changes. Detailed evi
 - Added a path-specific vendored-upstream exclusion to the line-limit and link checkers plus two regression tests; project `.ai` documents remain enforced.
 - Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (472 local links, 10 external not fetched); `test_ai_context_integrity.py` 8/8 passed.
 - No application code, schema, migration, product rule or approval status changed.
+
+## 2026-12-05 — Vendored Matt Pocock skills library (no plugin)
+
+- Vendored `mattpocock/skills` at commit `4536c43243015826ff5a107fa6379f3f2419ae6c` (plugin v1.3.2) under `.ai/skills/mattpocock-skills/upstream/`: the 27 promoted skills from `.claude-plugin/plugin.json` only (20 engineering, 7 productivity), 79 files, MIT. Source, retrieval date, file count, tree hash and per-skill checksums recorded in `PROVENANCE.md`.
+- Did not install the plugin; its automatic skill discovery would inject external instructions and conflict with `.ai/governance/ai-agent-source-authority.md`. No OpenCode or Claude configuration was changed.
+- Added the library index to the existing `engineering_methods` profile; generalized the vendored-upstream rule in source-authority and skill-governance, and updated `.ai/README.md`, `AGENT.md` and `AGENTS.md` to `.ai/skills/*/upstream/`.
+- Generalized the line-limit and link-checker exclusion from the single `superpowers/upstream` path to any `.ai/skills/*/upstream/`, with two new mattpocock regression tests; project `.ai` documents remain enforced.
+- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed; `test_ai_context_integrity.py` 10/10 passed.
+- No application code, schema, migration, product rule or approval status changed.

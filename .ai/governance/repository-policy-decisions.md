@@ -40,3 +40,11 @@ This record distinguishes defects that can be fixed technically from choices tha
 - Decision: vendor the upstream `obra/superpowers` v7.0.2 tree verbatim under `.ai/skills/superpowers/upstream/` (MIT, provenance and checksums recorded) and load it only through the `engineering_methods` profile. Do not install the plugin and do not change global OpenCode configuration.
 - A method cannot create business rules, approvals, permissions, data or release status; SGSCTR governance always wins.
 - The verbatim `upstream/` subtree is excluded from the authored-document line and link checks as vendored reference content. This is path-specific, not a general relaxing: the library index, provenance file and every other `.ai/` document remain checked, and regression tests assert both directions.
+
+## Vendored Matt Pocock skills library (2026-12-05)
+
+- The owner requested `https://github.com/mattpocock/skills.git` (plugin `mattpocock-skills` v1.3.2). Its host install auto-discovers every skill in each session, which conflicts with `ai-agent-source-authority.md`.
+- Decision: vendor only the 27 skills the upstream plugin actually ships (per `.claude-plugin/plugin.json`), verbatim under `.ai/skills/mattpocock-skills/upstream/`, with MIT license, provenance and per-skill checksums. The non-promoted `misc/`, `in-progress/` and `deprecated/` buckets are not vendored.
+- The library is selected by the same `engineering_methods` profile as `superpowers`; no OpenCode or Claude configuration was changed and no always-on injection exists.
+- Track-writing and tracker-configuring skills (`setup-matt-pocock-skills`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `pr`) remain non-operative until the owner authorizes the external side effect.
+- The `upstream/` exclusion in the line-limit and link checkers is generalized to any `.ai/skills/*/upstream/`; the library index, provenance file and every other `.ai/` document remain checked, with regression tests for both directions.

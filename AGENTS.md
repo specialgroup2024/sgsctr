@@ -20,7 +20,7 @@ This file is intentionally limited to repository mechanics. Universal behavior/a
 - Authorize every API request server-side; default deny.
 - Make retries idempotent. Never edit an applied migration; add a forward correction.
 - Keep secrets and sensitive data out of Git/logs.
-- Optional engineering methods are vendored verbatim at `.ai/skills/superpowers/upstream/` with provenance; load them only via the `engineering_methods` profile, never as project policy.
+- Optional engineering methods are vendored verbatim at `.ai/skills/*/upstream/` (currently `superpowers/` and `mattpocock-skills/`) with provenance; load them only via the `engineering_methods` profile, never as project policy.
 
 ## Verification
 - Add tests for changed behavior, failure paths, authorization and persistence.
@@ -32,7 +32,7 @@ This file is intentionally limited to repository mechanics. Universal behavior/a
   python scripts/ai_context_index.py
   python scripts/ai_context_index.py --check
 - Run Markdown line-limit and relative-link checks. Never claim a check passed unless executed.
-- Keep maintained project Markdown below 200 lines; target 180 or fewer. Split focused docs and link them. The owner-designated read-only legacy evidence corpus `futher_md/` and generated navigation file `.ai/index.md` are exempt: preserve legacy source files unchanged, and exclude these two paths from the authored-document line-limit check. The generated index remains subject to `python scripts/ai_context_index.py --check`. Agent-host skill/tooling mirror directories (dot-prefixed host folders such as `.agents/`, plus `skills/` and `data/`) are vendored tooling, not project documentation, and are excluded from the line-limit and local-link checks. The vendored verbatim upstream subtree `.ai/skills/superpowers/upstream/` is likewise excluded as reference content; its index and provenance file remain checked. The gitignored local `nuget-seed/` package cache is also excluded from the line-limit check.
+- Keep maintained project Markdown below 200 lines; target 180 or fewer. Split focused docs and link them. The owner-designated read-only legacy evidence corpus `futher_md/` and generated navigation file `.ai/index.md` are exempt: preserve legacy source files unchanged, and exclude these two paths from the authored-document line-limit check. The generated index remains subject to `python scripts/ai_context_index.py --check`. Agent-host skill/tooling mirror directories (dot-prefixed host folders such as `.agents/`, plus `skills/` and `data/`) are vendored tooling, not project documentation, and are excluded from the line-limit and local-link checks. The vendored verbatim upstream subtrees under `.ai/skills/*/upstream/` are likewise excluded as reference content; their library index and provenance files remain checked. The gitignored local `nuget-seed/` package cache is also excluded from the line-limit check.
 - Update current-state/open-questions/project-facts only when evidence requires it; do not duplicate one-off chat summaries.
 
 ## Release

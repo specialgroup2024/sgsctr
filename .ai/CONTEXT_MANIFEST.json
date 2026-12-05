@@ -2,7 +2,7 @@
   "schema_version": 1,
   "purpose": "Navigation and content-integrity metadata; not an authority or approval register.",
   "generation": "python scripts/ai_context_index.py",
-  "tracked_markdown_count": 279,
+  "tracked_markdown_count": 331,
   "empty_markdown_count": 0,
   "entries": [
     {
@@ -344,8 +344,8 @@
     {
       "path": ".ai/README.md",
       "category": "ai-entry",
-      "git_blob_sha": "1a2227ff2044d6e876f9b8d879daf36b1b16cf2a",
-      "size_bytes": 5915,
+      "git_blob_sha": "0d0915b5f567b8336091156eec601866acd4f474",
+      "size_bytes": 6138,
       "content_state": "populated"
     },
     {
@@ -813,8 +813,8 @@
     {
       "path": ".ai/governance/ai-agent-source-authority.md",
       "category": "governance",
-      "git_blob_sha": "36a214f96ebd47fb2a4711911b179ca6ba93fb5d",
-      "size_bytes": 11485,
+      "git_blob_sha": "610d2cdb78a0c40ce9c92e0351f973fc1a786f20",
+      "size_bytes": 11622,
       "content_state": "populated"
     },
     {
@@ -932,15 +932,15 @@
     {
       "path": ".ai/governance/repository-policy-decisions.md",
       "category": "governance",
-      "git_blob_sha": "1841fad7be734cfaac56821755485ffed5c8ab9c",
-      "size_bytes": 4778,
+      "git_blob_sha": "c4552b00bdca4806f5c71ffacc338b9b0aa20c07",
+      "size_bytes": 5964,
       "content_state": "populated"
     },
     {
       "path": ".ai/governance/skill-governance.md",
       "category": "governance",
-      "git_blob_sha": "e8ccb32cfad71b60c9aca99d9f3954a1dbb89bcc",
-      "size_bytes": 3464,
+      "git_blob_sha": "7b20889afc1f5f03eb7304e7971a5630d8fad498",
+      "size_bytes": 3508,
       "content_state": "populated"
     },
     {
@@ -967,8 +967,8 @@
     {
       "path": ".ai/memory/change-log.md",
       "category": "memory",
-      "git_blob_sha": "f99f7e0d12cc6364d545cfcc50401473b4e0930c",
-      "size_bytes": 18485,
+      "git_blob_sha": "6344e9f5edf66f0a710bf4eb83882ee1b1867dd1",
+      "size_bytes": 19882,
       "content_state": "populated"
     },
     {
@@ -1228,6 +1228,370 @@
       "category": "skills",
       "git_blob_sha": "8be284fb4e777693deb3a2f84a268640a9314005",
       "size_bytes": 3387,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/PROVENANCE.md",
+      "category": "skills",
+      "git_blob_sha": "b76b4467c665a906b4a5af06d0b82085894c30e3",
+      "size_bytes": 5502,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/README.md",
+      "category": "skills",
+      "git_blob_sha": "ce2686b5a77329f68bca67ba7f2bb89756c2e14d",
+      "size_bytes": 7696,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/ask-matt/PHASE-BOUNDARIES.md",
+      "category": "skills",
+      "git_blob_sha": "fb58ef9febcfd558cdb4517e370f19034869ba26",
+      "size_bytes": 4249,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/ask-matt/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "8d6256be93d5ab480a61351c63ea23d3261dfd8a",
+      "size_bytes": 12621,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/code-review/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "6a5906e2d1592602aee7f72e4d36f9f52e5ad6d0",
+      "size_bytes": 6706,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/codebase-design/DEEPENING.md",
+      "category": "skills",
+      "git_blob_sha": "cd94075cfd754d147555c5d747a16431ed4c7dd8",
+      "size_bytes": 2553,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/codebase-design/DESIGN-IT-TWICE.md",
+      "category": "skills",
+      "git_blob_sha": "aebdc9f8c05b40d7832de38e2fd8380e1e5507ac",
+      "size_bytes": 2699,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/codebase-design/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "3f63c8146dd2604b419c929e9876b90c30d410e9",
+      "size_bytes": 6446,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/diagnosing-bugs/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "d039541ddd1c46e6ddbd662fe99d49b686fc5e12",
+      "size_bytes": 8664,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/domain-modeling/ADR-FORMAT.md",
+      "category": "skills",
+      "git_blob_sha": "274ca5e7f62aea2d3f08be4b10f2e7ebbd2295d6",
+      "size_bytes": 2981,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/domain-modeling/GLOSSARY-FORMAT.md",
+      "category": "skills",
+      "git_blob_sha": "09f5f79d9f625304e51ee93a1940167a582360c1",
+      "size_bytes": 2504,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/domain-modeling/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "310b16e0b7147a1f566921273829574c11e02b39",
+      "size_bytes": 3426,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/grill-with-docs/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "62b9efb6f991d1b229adee7506962f13ced0c499",
+      "size_bytes": 247,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/implement/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "0bdad7612a70fdf6f6dbd7be50eac9f6969a2318",
+      "size_bytes": 675,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/implement-spec/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "d7e58a82322099dc429be410d6558505f0d861d0",
+      "size_bytes": 2930,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/improve-codebase-architecture/HTML-REPORT.md",
+      "category": "skills",
+      "git_blob_sha": "e39e8255b8797cf8257d014fb6658fb533f3a399",
+      "size_bytes": 6641,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/improve-codebase-architecture/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "db3607813c0ed43f546253376f7389a091f39ca7",
+      "size_bytes": 5967,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/pr/CREDITS.md",
+      "category": "skills",
+      "git_blob_sha": "5314bda2fa6005e264c9b5c1de7c425e719dc91f",
+      "size_bytes": 604,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/pr/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "84dd4fb2f068e9f6282690235d20dd505b418119",
+      "size_bytes": 4169,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/prototype/LOGIC.md",
+      "category": "skills",
+      "git_blob_sha": "32be86a0a5d9928db84b3988e55f9debe476ab40",
+      "size_bytes": 6036,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/prototype/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "ef68f24204c3062ddf76c6450f7fa0713854f77d",
+      "size_bytes": 2603,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/prototype/UI.md",
+      "category": "skills",
+      "git_blob_sha": "3977951663490882c2632b40695d9f59a2fe2408",
+      "size_bytes": 6913,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/research/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "ffc9eb89849cc4cf74962ce93d786ffd17c6a5dc",
+      "size_bytes": 832,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/retro/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "9b22ff709f52cb435371bf75dfafca6fd4d1220d",
+      "size_bytes": 4379,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/setup-matt-pocock-skills/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "1b13013a206022b37cc2dffad104834c52792777",
+      "size_bytes": 7464,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/setup-matt-pocock-skills/domain.md",
+      "category": "skills",
+      "git_blob_sha": "4032de016c1e91119d33d477633e2b8f265f4195",
+      "size_bytes": 2042,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/setup-matt-pocock-skills/issue-tracker-github.md",
+      "category": "skills",
+      "git_blob_sha": "b23302054118ffad6000140da3980ad6c1e0c4d7",
+      "size_bytes": 5286,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md",
+      "category": "skills",
+      "git_blob_sha": "1aeb5d04fadd9b7240e3f70dff20a758a1c729ea",
+      "size_bytes": 3979,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/setup-matt-pocock-skills/issue-tracker-local.md",
+      "category": "skills",
+      "git_blob_sha": "0209a19af92c9c485cf3acc3d9e253171517ea17",
+      "size_bytes": 1810,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/setup-matt-pocock-skills/triage-labels.md",
+      "category": "skills",
+      "git_blob_sha": "5276464244857a3cc29890ff4a978a197b21f3fc",
+      "size_bytes": 1057,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/tdd/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "01eadaa34e7c9a63a67d6dc3cce1cc81b0e49985",
+      "size_bytes": 3629,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/tdd/mocking.md",
+      "category": "skills",
+      "git_blob_sha": "71cbfee674d93244ce81d1830b930ca9a69200bd",
+      "size_bytes": 1481,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/tdd/tests.md",
+      "category": "skills",
+      "git_blob_sha": "7ab86479f925a1f9e8ba680af33cb3b12e015381",
+      "size_bytes": 2214,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/to-spec/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "3f52599ae2a4347aee5a07432c2707518e691a7f",
+      "size_bytes": 3043,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/to-tickets/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "a31c1a46a74faf3c423578f8d5edd529f6be36d6",
+      "size_bytes": 5775,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/triage/AGENT-BRIEF.md",
+      "category": "skills",
+      "git_blob_sha": "1462fcd9e8cc21921158c296149dc05d9be39d20",
+      "size_bytes": 7942,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/triage/OUT-OF-SCOPE.md",
+      "category": "skills",
+      "git_blob_sha": "c9fba2f77ee0619975ec8488c0d4861a0c7e3151",
+      "size_bytes": 4667,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/triage/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "3fd5617e906cf9b71a6b17424791adb905fc248b",
+      "size_bytes": 6558,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/wayfinder/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "ae9a3a3884a978e7661e65bf3b08c30699659e27",
+      "size_bytes": 12256,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/wizard/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "c4294ad8298b9b95fc727496b1b802b1f7363fba",
+      "size_bytes": 4123,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/productivity/grill-me/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "3947ff9c4ad980d14fc07fccbf659d47c114e81d",
+      "size_bytes": 157,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/productivity/grilling/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "692b3210bcb2cfc964038c543634898fd20fe0ae",
+      "size_bytes": 1899,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/productivity/handoff/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "d71825f2bcfb10e2f60ef00866952c9d28213584",
+      "size_bytes": 1136,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/productivity/teach/GLOSSARY-FORMAT.md",
+      "category": "skills",
+      "git_blob_sha": "fdd7e366ad9760588b28981e42b3d3b561e56aca",
+      "size_bytes": 2122,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/productivity/teach/LEARNING-RECORD-FORMAT.md",
+      "category": "skills",
+      "git_blob_sha": "953c61422776b47612c3c945920358ad7b5daee7",
+      "size_bytes": 2747,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/productivity/teach/MISSION-FORMAT.md",
+      "category": "skills",
+      "git_blob_sha": "45250bb1bad70988bf381625931df64645e10246",
+      "size_bytes": 1540,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/productivity/teach/RESOURCES-FORMAT.md",
+      "category": "skills",
+      "git_blob_sha": "18b588c8b6f96a50ae2352f264928c643d2782e4",
+      "size_bytes": 1924,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/productivity/teach/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "493fa3bae0dada971c4dfb965790e56920b1dced",
+      "size_bytes": 9733,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/productivity/to-questionnaire/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "dadd0c00d6a350acaa15bb9ca1b96b20ead684ca",
+      "size_bytes": 2904,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/productivity/wait-what/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "9b15cd1a7dda0854ca093e29e3e0de57e241b2ac",
+      "size_bytes": 396,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/productivity/writing-for-agents/SKILL-MECHANICS.md",
+      "category": "skills",
+      "git_blob_sha": "9cdbdb22aadc438755392216e75ad9a14cc9832e",
+      "size_bytes": 2629,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/productivity/writing-for-agents/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "a37608daf6e835e767deecfb498facecaaba82ba",
+      "size_bytes": 10886,
       "content_state": "populated"
     },
     {
@@ -1737,15 +2101,15 @@
     {
       "path": "AGENT.md",
       "category": "repository-entry",
-      "git_blob_sha": "5431a094a7c969ad601ce75e93ee6e19222b536c",
-      "size_bytes": 4577,
+      "git_blob_sha": "7328089c75a334ba631f2bfdd7ae51e15c640795",
+      "size_bytes": 4576,
       "content_state": "populated"
     },
     {
       "path": "AGENTS.md",
       "category": "repository-entry",
-      "git_blob_sha": "61c133bf4c4e7a6e3460b65a499d1e234b8a3825",
-      "size_bytes": 3665,
+      "git_blob_sha": "bd518656deb22941db802c059d5d632bf37f7dd0",
+      "size_bytes": 3716,
       "content_state": "populated"
     },
     {
