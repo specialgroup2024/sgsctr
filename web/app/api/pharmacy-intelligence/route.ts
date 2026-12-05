@@ -1,12 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isSameOriginRequest } from "@/lib/request-origin";
 import { SESSION_COOKIE, apiBaseUrl, cookieOptions, readSession, refreshSession, seal, type UserSession } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
-function sameOrigin(request: NextRequest) {
-  const origin = request.headers.get("origin");
-  return origin === (process.env.WEB_BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
-}
 
 type AuthResult = { error: NextResponse } | { session: UserSession; valid: UserSession };
 
@@ -36,7 +33,7 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
-  if (!sameOrigin(request)) return NextResponse.json({ error: "Cross-origin request rejected." }, { status: 403 });
+  if (!isSameOriginRequest(request)) return NextResponse.json({ error: "Cross-origin request rejected." }, { status: 403 });
   const auth = await authorizedSession();
   if ("error" in auth) return auth.error;
   const body = await request.json().catch(() => null) as { action?: string; alertId?: string } | null;
