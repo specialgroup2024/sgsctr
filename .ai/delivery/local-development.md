@@ -16,7 +16,7 @@ For a fresh clone:
     git clone https://github.com/specialgroup2024/sgsctr.git
     cd sgsctr
     cp .env.example .env
-    # Edit .env: set unique local secrets and WEB_BASE_URL to the URL clients use.
+    # Edit .env: set unique local secrets; set COOKIE_SECURE=true when using HTTPS.
     docker compose up --build -d
 
 If the repository is already cloned:
@@ -29,19 +29,21 @@ If the repository is already cloned:
 
 ## Open the application
 
-- On the VM: `http://localhost:3000` only when WEB_BASE_URL is configured for localhost.
+- On the VM: `http://localhost:3000`.
 - From another LAN computer: `http://<VM-LAN-IP>:3000`.
-- Set `WEB_BASE_URL` in the VM's ignored `.env` to the exact LAN origin, for example
-  `http://192.168.88.72:3000`, including scheme and port. The Next.js BFF checks
-  this origin for sign-in, sign-out and write requests. A mismatch can load the
-  page but reject those requests with HTTP 403.
+- No `WEB_BASE_URL` setting is required. The Next.js BFF compares each supplied
+  browser Origin with the origin of the current request, so localhost, LAN IPs
+  and hostnames can all be used without per-address configuration. Missing,
+  malformed or genuinely cross-origin requests remain rejected with HTTP 403.
+- When using a reverse proxy, preserve the external Host and scheme when
+  forwarding to Next.js. Trust forwarding headers only from a controlled proxy.
+  For HTTPS, configure TLS and set `COOKIE_SECURE=true`.
 - Set `WEB_BIND_ADDRESS=127.0.0.1` to restrict the web UI to the VM, or
   `WEB_BIND_ADDRESS=0.0.0.0` to publish it on all VM interfaces.
-- Set `WEB_HOST_PORT` if host port 3000 is already occupied; update
-  `WEB_BASE_URL` to the corresponding port.
+- Set `WEB_HOST_PORT` if host port 3000 is already occupied.
 - If you want to browse the bare address `http://<VM-LAN-IP>` with no `:port`,
   first confirm host TCP port 80 is unused, then set `WEB_HOST_PORT=80` and
-  `WEB_BASE_URL=http://<VM-LAN-IP>` (no trailing slash). Allow TCP 80 only from
+  Allow TCP 80 only from
   the trusted LAN subnet. This is optional; the default remains port 3000.
 
 The web container listens on 0.0.0.0:3000 internally. Compose publishes only
