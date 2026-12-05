@@ -14,7 +14,8 @@ Status: development guidance based on repository configuration. Production topol
 - Keep PostgreSQL internal; its host development port remains loopback-only.
 - Publish only the Next.js web UI on the VM LAN interface when LAN testing is required; default host port is 3000 and can be restricted with WEB_BIND_ADDRESS=127.0.0.1.
 - Keep API, PostgreSQL and pgAdmin host ports loopback-only. Never expose pgAdmin or the database publicly.
-- LAN testing requires WEB_BASE_URL to match the exact browser origin and a host/hypervisor firewall rule limited to the trusted subnet. This development HTTP topology is not a production ingress pattern.
+- Browser writes validate Origin against the current request URL, so localhost, LAN IPs and hostnames do not require a fixed WEB_BASE_URL. Missing or genuinely cross-origin Origin values are rejected. A reverse proxy must preserve the external Host and scheme; trust forwarding headers only from a controlled proxy. For HTTPS, enable secure cookies with COOKIE_SECURE=true.
+- Network reachability remains controlled by DNS, routing, NAT/port forwarding and host/hypervisor firewalls. Restrict development access to trusted networks; this HTTP development topology is not a production ingress pattern.
 - Use synthetic data. Production/patient data requires explicit authorization and safeguards.
 - Keep secrets in untracked env files or secret manager; commit placeholder examples only.
 
