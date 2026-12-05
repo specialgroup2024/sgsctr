@@ -27,6 +27,8 @@ Build and maintain SGSCTR safely, incrementally and with evidence. Applies to lo
 10. Verify with exact commands and inspectable evidence. Report Not Run/Blocked/Failed accurately.
 11. Update curated memory only when evidence changes; preserve provenance and history.
 12. Treat futher_md/ as immutable legacy evidence. Assess builds/ and migration/ separately; neither overrides SGSCTR governance, architecture, approvals or current implementation evidence.
+13. For Future 25, distinguish each named build, the local newest-per-module reference set, the cross-build functional union and the unconfirmed deployed client. Never call any one of them the production baseline without owner/site confirmation.
+14. Treat screen/object tokens, extracted source fragments, schema snapshots, generated PostgreSQL drafts and reconstructed workflows as bounded evidence ([O]/[I]/[U]), not executable specifications or approval. Reconcile conflicting schema/build snapshots before target mapping.
 
 ## Reserved human decisions
 Never approve/invent legal entity structure, Egyptian legal/regulatory interpretation, tax/accounting policy, pharmacy/clinical/quality procedure, supplier qualification, credentials, valuation, business permissions, security residual-risk acceptance or production release. Obtain designated owner and qualified professional approvals in the central register.
