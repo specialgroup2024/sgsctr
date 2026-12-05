@@ -42,16 +42,14 @@ Append-only record of material repository/governance state changes. Detailed evi
 - Evidence snapshot: master commit `94236489089407e598cd68ead41ee7454c47c3e8`; source inspection found generic catalogue/family proposal, supplier and receipt drafts, stock movement ledger and stock-transfer request APIs. Movement/transfer approval remains draft-only and no posting/dispatch/receipt effect was evidenced in inspected routes.
 - Reconciliation: current-state addendum corrects the earlier 2026-11-16 snapshot where it said no ledger/transfer artifacts existed on master. Five provisional product-family labels do not equal the four selected modules.
 - Canonical matrix: [Pharmacy Group four-module boundary matrix](../domain/pharmacy-four-module-boundary-matrix.md); per-task deliberation: [role selection](../roles/phase0-pharmacy-four-module-boundary-matrix.md).
-- Open decisions Q58-Q65 record shared supplier, site/module ownership, inter-module transfers, taxonomy, management accounting, costing and permissions.
-- No application code, database schema, migrations, operational rules, stock posting, financial calculations or production configuration were changed. Local scripts, builds, tests and runtime checks were not run; repository evidence only.
+- Open decisions Q58-Q65 record shared supplier, site/module ownership, inter-module transfers, taxonomy, management accounting, costing and permissions. No application code, database schema, migrations, operational rules, stock posting, financial calculations or production configuration were changed. Local scripts, builds, tests and runtime checks were not run; repository evidence only.
 
 ## 2026-11-25 — Future 25 full legacy-to-Pharmacy reconciliation baseline
 
 - Source: owner-designated read-only `futher_md/` corpus (12 files); recovered SQL Anywhere DDL contains 321 tables, 475 FK clauses, 36 indexes and one view. The DDL is transaction-log recovery, not an authenticated live catalog export.
 - Added complete table-name/disposition register, 5,068-column inventory, complete FK register, 36-index and one-view inventories, 46-row first-pass source-to-target field mapping, and 17-family workflow/capability mapping under `.ai/delivery/future25-legacy-*`; main record preserves [O]/[I]/[U] confidence boundaries.
 - Compared source evidence with current `AppDbContext`, Pharmacy API, UI and tests. Confirmed partial catalogue, supplier-draft, receipt-draft, stock movement/transfer and regulatory foundations; full purchasing/PO, dispensing/claims, GL/costing, payroll and fixed-assets workflows are not evidenced as implemented.
-- Updated Pharmacy boundary matrix, Q66 status, AI context entrypoint and context manifest. Option B remains the selected four-module model; non-Pharmacy legacy families are not automatically in scope.
-- No application code, schema, migration, operational rule, financial posting, stock effect or production configuration changed. No local scripts, build, tests, database or VM checks were run; GitHub source inspection only.
+- Updated Pharmacy boundary matrix, Q66 status, AI context entrypoint and context manifest. Option B remains the selected four-module model; non-Pharmacy legacy families are not automatically in scope. No application code, schema, migration, operational rule, financial posting, stock effect or production configuration changed. No local scripts, build, tests, database or VM checks were run; GitHub source inspection only.
 - Branch: `feat/future25-full-pharmacy-reconciliation-2026-11-25`. PR pending. PR #105 governance/source-authority change is already merged to master.
 
 ## 2026-11-25 — Documentation line-limit scope aligned with immutable legacy evidence
@@ -150,8 +148,7 @@ Append-only record of material repository/governance state changes. Detailed evi
 - Added the library index to the existing `engineering_methods` profile; updated `.ai/README.md`, `.ai/governance/ai-agent-source-authority.md`, `.ai/governance/skill-governance.md`, `AGENTS.md` and policy decisions.
 - Upstream declares MIT in `README.md` and `.claude-plugin/plugin.json` but ships no standalone LICENSE file; the licence is recorded as declared without fabricating text or a rights holder.
 - The generic `.ai/skills/*/upstream/` line-limit and link exclusion already covered the new library; no checker or test change was required.
-- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (547 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed.
-- No application code, schema, migration, product rule or approval status changed.
+- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (547 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed. No application code, schema, migration, product rule or approval status changed.
 
 ## 2026-12-05 — Vendored Ponytail method library (no plugin, no hooks)
 
@@ -165,10 +162,8 @@ Append-only record of material repository/governance state changes. Detailed evi
 ## 2026-12-05 — Reverted vendored Andrej Karpathy library
 
 - Owner directed that commit `b0759ce` not be published. It was already on `origin/master`, so the change is reversed by a new forward commit instead of rewriting shared history.
-- Removed `.ai/skills/andrej-karpathy-skills/` and its `engineering_methods` entry; removed its references from `AGENTS.md`, `.ai/README.md`, `ai-agent-source-authority.md`, `skill-governance.md` and the policy-decision section. The original `b0759ce` change-log entry is retained as history.
-- `superpowers`, `mattpocock-skills` and `ponytail` remain vendored and unchanged.
-- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (565 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed.
-- No application code, schema, migration, product rule or approval status changed.
+- Removed `.ai/skills/andrej-karpathy-skills/` and its `engineering_methods` entry; removed its references from `AGENTS.md`, `.ai/README.md`, `ai-agent-source-authority.md`, `skill-governance.md` and the policy-decision section. The original `b0759ce` change-log entry is retained as history; `superpowers`, `mattpocock-skills` and `ponytail` remain vendored and unchanged.
+- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (565 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed. No application code, schema, migration, product rule or approval status changed.
 
 ## 2026-12-05 — Vendored Addy Osmani agent-skills library (no plugin)
 
@@ -193,3 +188,11 @@ Append-only record of material repository/governance state changes. Detailed evi
 - Recorded that `--auto-update` and the stale-graph hooks are inactive, that `.ua/`/`.understand-anything/` artifacts must not be committed, and that `understand-figma` (`FIGMA_TOKEN`, outbound `api.figma.com`) and `understand-dashboard` (local server plus printed token) need authorization and token hygiene.
 - Recorded that `understand-knowledge` may read `CLAUDE.md`/`AGENTS.md` as schema but must not rewrite the guide trio, and that `.understandignore` generation is a configuration change. The library index was added to `engineering_methods`, and `.ai/README.md`, source-authority, skill-governance, `AGENTS.md` and policy decisions were updated.
 - Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (703 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed. No application code, schema, migration, product rule or approval status changed.
+
+## 2026-12-05 — Vendored claude-mem library (no plugin, no capture)
+
+- Vendored `thedotmack/claude-mem` at commit `b1887292f0eb8026d74f7c23f32c1ca879291e70` (plugin v17.2.4, 1 commit after tag `v17.2.4`) under `.ai/skills/claude-mem/upstream/`: all 30 skills, 96 files, verbatim, plus `LICENSE` and `NOTICE`. Source, tag distance, retrieval date, file count, tree hash and per-skill checksums recorded in `PROVENANCE.md`.
+- Did not install: `hooks.json` starts a Bun `worker-service.cjs` on six lifecycle events, `.mcp.json` starts `mcp-search`, and the service stores observations under `~/.claude-mem`. No hook, MCP server, package, memory database or host configuration was added.
+- Recorded the privacy boundary: no observation capture; `agent-cost-report` reads `~/.claude/projects/**/*.jsonl` and can spend with `OPENROUTER_API_KEY`; `screenpipe` reads desktop screen/audio history; `cloud-sync` uploads prompts/observations to `cmem.ai` and writes a token to `~/.claude-mem/settings.json`; `wowerpoint` installs `notebooklm-py` and uploads to NotebookLM. Each needs explicit authorization.
+- Recorded that `release`, `build-and-release`, `version-bump` and `childhood` are upstream-maintainer workflows that never apply here, and that `babysit`, `oh-my-issues` and `standup` must not comment, label, redirect or merge on GitHub without authorization. The library index was added to `engineering_methods`, and `.ai/README.md`, source-authority, skill-governance, `AGENTS.md` and policy decisions were updated.
+- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (751 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed. No application code, schema, migration, product rule or approval status changed.

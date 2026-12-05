@@ -177,7 +177,8 @@
       "skills/ponytail/README.md",
       "skills/addyosmani-agent-skills/README.md",
       "skills/graphify/README.md",
-      "skills/understand-anything/README.md"
+      "skills/understand-anything/README.md",
+      "skills/claude-mem/README.md"
     ]
   },
   "selection": {

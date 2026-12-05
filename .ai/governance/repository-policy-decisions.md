@@ -81,3 +81,11 @@ This record distinguishes defects that can be fixed technically from choices tha
 - `understand-figma` makes outbound `api.figma.com` calls with `FIGMA_TOKEN`; `understand-dashboard` starts a local server that prints an access token. Both need authorization and token hygiene (never log or commit the token).
 - `understand-knowledge` reads `CLAUDE.md`/`AGENTS.md` as input schema only; it must not rewrite or fork this repository's `AGENT.md`, `AGENTS.md` or `.ai/` guides. `.understandignore` generation is a configuration change needing review.
 - The plugin manifest version lags the commit; the pin records the tag distance so a later update does not assume the tag equals the commit.
+
+## Vendored claude-mem library (2026-12-05)
+
+- The owner requested `https://github.com/thedotmack/claude-mem.git` (plugin `claude-mem` v17.2.4, commit `b188729`, 1 commit after tag `v17.2.4`). It is a persistent-memory service: `hooks.json` starts a Bun `worker-service.cjs` on six lifecycle events, `.mcp.json` starts an `mcp-search` server, observations live in a local SQLite/Chroma store under `~/.claude-mem`, and `cloud-sync` uploads observation narratives and full prompt text to `cmem.ai`.
+- Decision: vendor only `plugin/skills/` (30 skills, 96 files, verbatim) plus `LICENSE` and `NOTICE`. Hooks, MCP configuration, scripts, worker runtime, per-host manifests and the repository runtime are not vendored. No installer ran, no package was installed, no host configuration changed, and no memory database exists.
+- Recorded as inactive and unauthorized: observation capture, the worker service, `mcp-search`, `cloud-sync` (including the `~/.claude-mem/settings.json` token), `backup-setup`, and `mode-creator`.
+- Recorded the privacy boundary: `agent-cost-report` reads `~/.claude/projects/**/*.jsonl` and can spend with `OPENROUTER_API_KEY`; `screenpipe` reads recorded desktop screen/audio history; `wowerpoint` runs `uv tool install notebooklm-py` and uploads the source document to Google NotebookLM. Each needs explicit owner authorization.
+- Recorded that `release`, `build-and-release`, `version-bump` and `childhood` are upstream-maintainer workflows that never apply to SGSCTR, and that `babysit`, `oh-my-issues` and `standup` must not mutate GitHub issues, PRs or branches without authorization.
