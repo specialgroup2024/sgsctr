@@ -154,7 +154,7 @@ if [[ -n "${BOOTSTRAP_ADMIN_EMAIL:-}" && -n "${BOOTSTRAP_ADMIN_PASSWORD:-}" && "
 
   echo "Checking BFF sign-in, session and sign-out..."
   COOKIE_JAR="$(mktemp)"
-  ORIGIN="${WEB_BASE_URL:-http://localhost:3000}"
+  ORIGIN="${WEB_URL}"
   BFF_STATUS="$(curl --connect-timeout 3 --max-time 10 --silent --output /dev/null --write-out '%{http_code}' -c "$COOKIE_JAR" -H "Origin: ${ORIGIN}" --data-urlencode "email=${BOOTSTRAP_ADMIN_EMAIL}" --data-urlencode "password=${BOOTSTRAP_ADMIN_PASSWORD}" "${WEB_URL}/api/auth/login")"
   if [[ "$BFF_STATUS" != "303" ]]; then echo "ERROR: BFF login should redirect after successful sign-in, got ${BFF_STATUS}." >&2; rm -f "$COOKIE_JAR"; exit 1; fi
   BFF_SESSION_STATUS="$(curl --connect-timeout 3 --max-time 5 --silent --output /dev/null --write-out '%{http_code}' -b "$COOKIE_JAR" "${WEB_URL}/api/auth/session")"
@@ -168,6 +168,8 @@ if [[ -n "${BOOTSTRAP_ADMIN_EMAIL:-}" && -n "${BOOTSTRAP_ADMIN_PASSWORD:-}" && "
   BFF_SUPPLIER_PAYLOAD="$(jq -n --arg code "$BFF_SUPPLIER_CODE" '{code:$code,displayName:"CI BFF Supplier Draft",changeReason:"BFF integration acceptance test"}')"
   BFF_CSRF_STATUS="$(curl --connect-timeout 3 --max-time 10 --silent --output /dev/null --write-out '%{http_code}' -b "$COOKIE_JAR" -H 'Content-Type: application/json' -d "$BFF_SUPPLIER_PAYLOAD" "${WEB_URL}/api/pharmacy/suppliers")"
   if [[ "$BFF_CSRF_STATUS" != "403" ]]; then echo "ERROR: Supplier BFF must reject a POST without a same-origin Origin header, got ${BFF_CSRF_STATUS}." >&2; rm -f "$COOKIE_JAR"; exit 1; fi
+  BFF_CROSS_ORIGIN_STATUS="$(curl --connect-timeout 3 --max-time 10 --silent --output /dev/null --write-out '%{http_code}' -b "$COOKIE_JAR" -H 'Origin: https://attacker.example' -H 'Content-Type: application/json' -d "$BFF_SUPPLIER_PAYLOAD" "$WEB_URL/api/pharmacy/suppliers")"
+  if [[ "$BFF_CROSS_ORIGIN_STATUS" != "403" ]]; then echo "ERROR: Supplier BFF must reject an unrelated cross-origin Origin, got \${BFF_CROSS_ORIGIN_STATUS}." >&2; rm -f "$COOKIE_JAR"; exit 1; fi
   BFF_CREATE_FILE="$(mktemp)"
   BFF_CREATE_STATUS="$(curl --connect-timeout 3 --max-time 10 --silent --show-error --output "$BFF_CREATE_FILE" --write-out '%{http_code}' -b "$COOKIE_JAR" -H "Origin: ${ORIGIN}" -H 'Content-Type: application/json' -d "$BFF_SUPPLIER_PAYLOAD" "${WEB_URL}/api/pharmacy/suppliers")"
   BFF_CREATE_RESPONSE="$(cat "$BFF_CREATE_FILE")"
