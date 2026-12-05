@@ -2,7 +2,7 @@
   "schema_version": 1,
   "purpose": "Navigation and content-integrity metadata; not an authority or approval register.",
   "generation": "python scripts/ai_context_index.py",
-  "tracked_markdown_count": 493,
+  "tracked_markdown_count": 494,
   "empty_markdown_count": 0,
   "entries": [
     {
@@ -498,8 +498,8 @@
     {
       "path": ".ai/delivery/future25-legacy-pharmacy-reconciliation.md",
       "category": "delivery",
-      "git_blob_sha": "e47ebbedf0cbdb282aef56262aa9199fbbc081d8",
-      "size_bytes": 11244,
+      "git_blob_sha": "31bffb46204400848db2171620001cf9973fc88c",
+      "size_bytes": 12706,
       "content_state": "populated"
     },
     {
@@ -512,8 +512,8 @@
     {
       "path": ".ai/delivery/future25-ui-workflow-data-traceability.md",
       "category": "delivery",
-      "git_blob_sha": "baab5852707d1cf2ea6f4e986c1e41fdeecacc3c",
-      "size_bytes": 7200,
+      "git_blob_sha": "530ab608cc2bb8b88ef916bfaea975b76601a052",
+      "size_bytes": 9669,
       "content_state": "populated"
     },
     {
@@ -748,6 +748,13 @@
       "content_state": "populated"
     },
     {
+      "path": ".ai/domain/future25-builds-and-migration.md",
+      "category": "domain",
+      "git_blob_sha": "fc3ada56999313f11990b6afe6c126a6a02f6e0d",
+      "size_bytes": 6152,
+      "content_state": "populated"
+    },
+    {
       "path": ".ai/domain/legal-entity-register.md",
       "category": "domain",
       "git_blob_sha": "401bb4880181ea73b6bca84f40c581dece91eeb7",
@@ -771,8 +778,8 @@
     {
       "path": ".ai/domain/pharmacy-workflows.md",
       "category": "domain",
-      "git_blob_sha": "8636385021dd57ffa55486dfc4abd3577bad9661",
-      "size_bytes": 3509,
+      "git_blob_sha": "a307d77317614a77119ab87e40d8a20ed4b12b8a",
+      "size_bytes": 5923,
       "content_state": "populated"
     },
     {
@@ -1637,17 +1644,17 @@
       "content_state": "populated"
     },
     {
-      "path": ".ai/skills/claude-mem/upstream/build/SKILL.md",
-      "category": "skills",
-      "git_blob_sha": "4d58829df345ce7c285bcc2def973168ee7f427a",
-      "size_bytes": 287,
-      "content_state": "populated"
-    },
-    {
       "path": ".ai/skills/claude-mem/upstream/build-and-release/SKILL.md",
       "category": "skills",
       "git_blob_sha": "30cb34875bb33e773f6ec8663f04b5868841eb11",
       "size_bytes": 344,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/claude-mem/upstream/build/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "4d58829df345ce7c285bcc2def973168ee7f427a",
+      "size_bytes": 287,
       "content_state": "populated"
     },
     {
@@ -2036,17 +2043,17 @@
       "content_state": "populated"
     },
     {
-      "path": ".ai/skills/mattpocock-skills/upstream/engineering/implement/SKILL.md",
-      "category": "skills",
-      "git_blob_sha": "0bdad7612a70fdf6f6dbd7be50eac9f6969a2318",
-      "size_bytes": 675,
-      "content_state": "populated"
-    },
-    {
       "path": ".ai/skills/mattpocock-skills/upstream/engineering/implement-spec/SKILL.md",
       "category": "skills",
       "git_blob_sha": "d7e58a82322099dc429be410d6558505f0d861d0",
       "size_bytes": 2930,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/mattpocock-skills/upstream/engineering/implement/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "0bdad7612a70fdf6f6dbd7be50eac9f6969a2318",
+      "size_bytes": 675,
       "content_state": "populated"
     },
     {
@@ -2330,13 +2337,6 @@
       "content_state": "populated"
     },
     {
-      "path": ".ai/skills/ponytail/upstream/ponytail/SKILL.md",
-      "category": "skills",
-      "git_blob_sha": "d64edd32265ba21cbf5270158f04e97d96925f27",
-      "size_bytes": 3496,
-      "content_state": "populated"
-    },
-    {
       "path": ".ai/skills/ponytail/upstream/ponytail-audit/SKILL.md",
       "category": "skills",
       "git_blob_sha": "ff9a95480700600fe2664d2d0906a4d750b2da0b",
@@ -2369,6 +2369,13 @@
       "category": "skills",
       "git_blob_sha": "a50e3ac6ded6fccc9edae34ce37877bbce11e3fa",
       "size_bytes": 5143,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/ponytail/upstream/ponytail/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "d64edd32265ba21cbf5270158f04e97d96925f27",
+      "size_bytes": 3496,
       "content_state": "populated"
     },
     {
@@ -2876,6 +2883,62 @@
       "content_state": "populated"
     },
     {
+      "path": ".ai/skills/understand-anything/upstream/understand-chat/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "e12e917605ff1e78de5717acc6a9031a0e815ce3",
+      "size_bytes": 4772,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/understand-anything/upstream/understand-dashboard/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "3f6bf5da1faec4fcddbe80e3bb38e77c1956196a",
+      "size_bytes": 8099,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/understand-anything/upstream/understand-diff/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "13880f31b183f03cace421f0c6fb1d1a66f4be0e",
+      "size_bytes": 5781,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/understand-anything/upstream/understand-domain/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "0e07c14b2368aace24d98a1c6db1efa67cd45d4e",
+      "size_bytes": 10271,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/understand-anything/upstream/understand-explain/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "540481fa255fb83511cb634443ea5331ed80033b",
+      "size_bytes": 5040,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/understand-anything/upstream/understand-figma/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "4f375c71b43d91b4ab9c942a98fc63582501654b",
+      "size_bytes": 4137,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/understand-anything/upstream/understand-knowledge/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "6a667012490e4b06c40f9fe1335b2c4cdb2cbb37",
+      "size_bytes": 6191,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/understand-anything/upstream/understand-onboard/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "58c6e1e2341fa312df90193de316c6c5c12ad6a2",
+      "size_bytes": 5014,
+      "content_state": "populated"
+    },
+    {
       "path": ".ai/skills/understand-anything/upstream/understand/SKILL.md",
       "category": "skills",
       "git_blob_sha": "ed1a411db07fb864f4bb0cf69452b6f4a9362e4a",
@@ -3167,62 +3230,6 @@
       "category": "skills",
       "git_blob_sha": "ef02b5b7a09e2510fd6b2717460774bdbfbbace2",
       "size_bytes": 1695,
-      "content_state": "populated"
-    },
-    {
-      "path": ".ai/skills/understand-anything/upstream/understand-chat/SKILL.md",
-      "category": "skills",
-      "git_blob_sha": "e12e917605ff1e78de5717acc6a9031a0e815ce3",
-      "size_bytes": 4772,
-      "content_state": "populated"
-    },
-    {
-      "path": ".ai/skills/understand-anything/upstream/understand-dashboard/SKILL.md",
-      "category": "skills",
-      "git_blob_sha": "3f6bf5da1faec4fcddbe80e3bb38e77c1956196a",
-      "size_bytes": 8099,
-      "content_state": "populated"
-    },
-    {
-      "path": ".ai/skills/understand-anything/upstream/understand-diff/SKILL.md",
-      "category": "skills",
-      "git_blob_sha": "13880f31b183f03cace421f0c6fb1d1a66f4be0e",
-      "size_bytes": 5781,
-      "content_state": "populated"
-    },
-    {
-      "path": ".ai/skills/understand-anything/upstream/understand-domain/SKILL.md",
-      "category": "skills",
-      "git_blob_sha": "0e07c14b2368aace24d98a1c6db1efa67cd45d4e",
-      "size_bytes": 10271,
-      "content_state": "populated"
-    },
-    {
-      "path": ".ai/skills/understand-anything/upstream/understand-explain/SKILL.md",
-      "category": "skills",
-      "git_blob_sha": "540481fa255fb83511cb634443ea5331ed80033b",
-      "size_bytes": 5040,
-      "content_state": "populated"
-    },
-    {
-      "path": ".ai/skills/understand-anything/upstream/understand-figma/SKILL.md",
-      "category": "skills",
-      "git_blob_sha": "4f375c71b43d91b4ab9c942a98fc63582501654b",
-      "size_bytes": 4137,
-      "content_state": "populated"
-    },
-    {
-      "path": ".ai/skills/understand-anything/upstream/understand-knowledge/SKILL.md",
-      "category": "skills",
-      "git_blob_sha": "6a667012490e4b06c40f9fe1335b2c4cdb2cbb37",
-      "size_bytes": 6191,
-      "content_state": "populated"
-    },
-    {
-      "path": ".ai/skills/understand-anything/upstream/understand-onboard/SKILL.md",
-      "category": "skills",
-      "git_blob_sha": "58c6e1e2341fa312df90193de316c6c5c12ad6a2",
-      "size_bytes": 5014,
       "content_state": "populated"
     },
     {
