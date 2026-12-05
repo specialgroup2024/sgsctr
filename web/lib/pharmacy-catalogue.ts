@@ -1,17 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isSameOriginRequest } from "@/lib/request-origin";
 import { SESSION_COOKIE, apiBaseUrl, cookieOptions, readSession, refreshSession, seal } from "@/lib/auth";
 
-function sameOrigin(request: NextRequest) {
-  const origin = request.headers.get("origin");
-  return origin === (process.env.WEB_BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
-}
 
 export async function proxyCatalogue(
   request: NextRequest,
   apiPath: string,
   method: "GET" | "POST" | "PUT"
 ) {
-  if (method !== "GET" && !sameOrigin(request))
+  if (method !== "GET" && !isSameOriginRequest(request))
     return NextResponse.json({ error: "Cross-origin request rejected." }, { status: 403 });
 
   const session = await readSession();
