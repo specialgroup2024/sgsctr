@@ -92,6 +92,22 @@ class AiContextIntegrityTests(unittest.TestCase):
         self.assertIn("unresolved local target", result.stdout)
         self.assertIn("missing anchor", result.stdout)
 
+    def test_link_checker_skips_read_only_legacy_corpus_but_still_checks_project_docs(self):
+        legacy = self.root / "futher_md" / "legacy-index.md"
+        legacy.write_text("# Legacy\n\n[Broken legacy link](missing-legacy-target.md)\n", encoding="utf-8")
+        run(["git", "add", "."], self.root)
+        run(["git", "commit", "-qm", "legacy corpus"], self.root)
+        result = self.command("check_markdown_links.py")
+        self.assertIn("Markdown link check passed", result.stdout)
+        self.assertNotIn("futher_md", result.stdout)
+
+        guide = self.root / ".ai" / "guide.md"
+        guide.write_text(guide.read_text(encoding="utf-8") + "\n[Broken project link](missing-project-2.md)\n", encoding="utf-8")
+        run(["git", "add", "."], self.root)
+        run(["git", "commit", "-qm", "project link"], self.root)
+        result = self.command("check_markdown_links.py", expected=1)
+        self.assertIn(".ai/guide.md: unresolved local target", result.stdout)
+
     def test_line_limit_excludes_read_only_legacy_corpus_and_checks_project_docs(self):
         legacy = self.root / "futher_md" / "legacy-reference.md"
         legacy.write_text("# Legacy\n" + "source evidence\n" * 220, encoding="utf-8")

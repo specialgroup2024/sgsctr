@@ -16,20 +16,31 @@ ROOT = Path(__file__).resolve().parents[1]
 # Agent-host skill/tooling mirrors are vendored assets, not SGSCTR documentation.
 TOOLING_ROOT_PATHS = {"skills", "data"}
 PROJECT_DOT_ROOTS = {".ai", ".github"}
+# futher_md is the owner-designated read-only legacy evidence corpus (AGENTS.md:
+# do not edit, rename, delete or generate files inside it). Its internal links
+# reference artifacts that were not committed and cannot be corrected in-repo,
+# so they are excluded from repository link guarantees. This matches the
+# exclusion already applied by check_markdown_line_limit.py.
+LEGACY_EVIDENCE_ROOT = "futher_md"
 # Verbatim upstream method libraries vendored inside .ai are reference assets, not
 # maintained SGSCTR documentation; their internal links are not repository guarantees.
 VENDORED_UPSTREAM_PARENT = (".ai", "skills")
 
 
-def is_agent_tooling(path: Path) -> bool:
-    top = path.relative_to(ROOT).parts[0]
+def is_agent_tooling(relative: Path) -> bool:
+    top = relative.parts[0]
     if top in TOOLING_ROOT_PATHS:
         return True
     return top.startswith(".") and top not in PROJECT_DOT_ROOTS
 
 
-def is_vendored_upstream(path: Path) -> bool:
-    parts = path.relative_to(ROOT).parts
+def is_legacy_evidence(path: Path, root: Path) -> bool:
+    parts = path.relative_to(root).parts
+    return len(parts) > 1 and parts[0] == LEGACY_EVIDENCE_ROOT
+
+
+def is_vendored_upstream(path: Path, root: Path) -> bool:
+    parts = path.relative_to(root).parts
     return len(parts) >= 4 and parts[:2] == VENDORED_UPSTREAM_PARENT and parts[3] == "upstream"
 FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
 INLINE = re.compile(r"""!?(?:\[[^\]]*\])\(\s*(<[^>]*>|[^\s)]+)(?:\s+["'][^"']*["'])?\s*\)""")
@@ -38,10 +49,10 @@ HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$", re.MULTILINE)
 HTML_ID = re.compile(r"\bid=[\"']([^\"']+)[\"']")
 
 
-def tracked_files() -> list[Path]:
+def tracked_files(root: Path) -> list[Path]:
     result = subprocess.run(["git", "ls-files", "-z"],
-                            cwd=ROOT, check=True, capture_output=True)
-    return sorted(ROOT / item.decode("utf-8") for item in result.stdout.split(b"\0") if item)
+                            cwd=root, check=True, capture_output=True)
+    return sorted(root / item.decode("utf-8") for item in result.stdout.split(b"\0") if item)
 
 
 def strip_fences(text: str) -> str:
@@ -73,9 +84,13 @@ def anchors(text: str) -> set[str]:
 
 
 def main() -> int:
-    all_files = tracked_files()
+    root = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT
+    all_files = tracked_files(root)
     known = {p.resolve() for p in all_files}
-    files = [p for p in all_files if p.suffix.lower() == ".md" and not is_agent_tooling(p) and not is_vendored_upstream(p)]
+    files = [p for p in all_files if p.suffix.lower() == ".md"
+             and not is_agent_tooling(p.relative_to(root))
+             and not is_vendored_upstream(p, root)
+             and not is_legacy_evidence(p, root)]
     errors, checked, external = [], 0, 0
     content_cache = {p: p.read_text(encoding="utf-8") for p in files}
     anchor_cache = {p: anchors(strip_fences(t)) for p, t in content_cache.items()}
@@ -87,7 +102,7 @@ def main() -> int:
         for destination in destinations:
             if not destination or destination.startswith("#"):
                 if destination.startswith("#") and unquote(destination[1:]) not in anchor_cache[source]:
-                    errors.append(f"{source.relative_to(ROOT)}: missing anchor #{destination[1:]}")
+                    errors.append(f"{source.relative_to(root)}: missing anchor #{destination[1:]}")
                 checked += 1
                 continue
             parts = urlsplit(destination)
@@ -103,11 +118,11 @@ def main() -> int:
                 candidates = [target / "README.md", target / "index.md"]
                 target = next((p for p in candidates if p in known), target)
             if target not in known:
-                errors.append(f"{source.relative_to(ROOT)}: unresolved local target {destination}")
+                errors.append(f"{source.relative_to(root)}: unresolved local target {destination}")
                 checked += 1
                 continue
             if parts.fragment and target in anchor_cache and unquote(parts.fragment) not in anchor_cache[target]:
-                errors.append(f"{source.relative_to(ROOT)}: missing anchor {destination}")
+                errors.append(f"{source.relative_to(root)}: missing anchor {destination}")
             checked += 1
 
     if errors:
