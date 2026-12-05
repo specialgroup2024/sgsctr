@@ -144,3 +144,13 @@ Append-only record of material repository/governance state changes. Detailed evi
 - Generalized the line-limit and link-checker exclusion from the single `superpowers/upstream` path to any `.ai/skills/*/upstream/`, with two new mattpocock regression tests; project `.ai` documents remain enforced.
 - Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed; `test_ai_context_integrity.py` 10/10 passed.
 - No application code, schema, migration, product rule or approval status changed.
+
+## 2026-12-05 — Vendored Andrej Karpathy guidelines library (no plugin)
+
+- Vendored `multica-ai/andrej-karpathy-skills` at commit `2c606141936f1eeef17fa3043a72095b4765b9c2` (plugin v1.0.0) under `.ai/skills/andrej-karpathy-skills/upstream/`: 1 skill, 1 file, verbatim. Source, retrieval date, file count, tree hash and checksum recorded in `PROVENANCE.md`.
+- Did not install the plugin; exposing the guideline in every session would conflict with `.ai/governance/ai-agent-source-authority.md`. No OpenCode or Claude configuration was changed.
+- Added the library index to the existing `engineering_methods` profile; updated `.ai/README.md`, `.ai/governance/ai-agent-source-authority.md`, `.ai/governance/skill-governance.md`, `AGENTS.md` and policy decisions.
+- Upstream declares MIT in `README.md` and `.claude-plugin/plugin.json` but ships no standalone LICENSE file; the licence is recorded as declared without fabricating text or a rights holder.
+- The generic `.ai/skills/*/upstream/` line-limit and link exclusion already covered the new library; no checker or test change was required.
+- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (547 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed.
+- No application code, schema, migration, product rule or approval status changed.
