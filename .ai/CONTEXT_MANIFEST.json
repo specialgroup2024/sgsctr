@@ -967,15 +967,15 @@
     {
       "path": ".ai/memory/change-log.md",
       "category": "memory",
-      "git_blob_sha": "001b01838fce6a0066f89cc3746b4294cf24c667",
-      "size_bytes": 32528,
+      "git_blob_sha": "1d9197338088b4f59eb7137c4658fbd80860bcb5",
+      "size_bytes": 31651,
       "content_state": "populated"
     },
     {
       "path": ".ai/memory/current-state.md",
       "category": "memory",
-      "git_blob_sha": "160066669ba1169fe77f07274a80794c3424a6fc",
-      "size_bytes": 40854,
+      "git_blob_sha": "52e5be369ff6b717f10a4c273c589f6031154f7f",
+      "size_bytes": 36942,
       "content_state": "populated"
     },
     {
