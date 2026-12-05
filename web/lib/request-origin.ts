@@ -8,7 +8,9 @@ import type { NextRequest } from "next/server";
  * Origin must match the request URL origin; absent, opaque, malformed and
  * cross-origin values fail closed.
  *
+
  * The request URL origin includes scheme, hostname and effective port.
+
  * Reverse proxies must preserve the external Host and scheme when forwarding
  * requests to Next.js. Never trust arbitrary client-supplied forwarding headers.
  */

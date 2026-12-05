@@ -169,7 +169,11 @@ if [[ -n "${BOOTSTRAP_ADMIN_EMAIL:-}" && -n "${BOOTSTRAP_ADMIN_PASSWORD:-}" && "
   BFF_CSRF_STATUS="$(curl --connect-timeout 3 --max-time 10 --silent --output /dev/null --write-out '%{http_code}' -b "$COOKIE_JAR" -H 'Content-Type: application/json' -d "$BFF_SUPPLIER_PAYLOAD" "${WEB_URL}/api/pharmacy/suppliers")"
   if [[ "$BFF_CSRF_STATUS" != "403" ]]; then echo "ERROR: Supplier BFF must reject a POST without a same-origin Origin header, got ${BFF_CSRF_STATUS}." >&2; rm -f "$COOKIE_JAR"; exit 1; fi
   BFF_CROSS_ORIGIN_STATUS="$(curl --connect-timeout 3 --max-time 10 --silent --output /dev/null --write-out '%{http_code}' -b "$COOKIE_JAR" -H 'Origin: https://attacker.example' -H 'Content-Type: application/json' -d "$BFF_SUPPLIER_PAYLOAD" "$WEB_URL/api/pharmacy/suppliers")"
+
   if [[ "$BFF_CROSS_ORIGIN_STATUS" != "403" ]]; then echo "ERROR: Supplier BFF must reject an unrelated cross-origin Origin, got ${BFF_CROSS_ORIGIN_STATUS}." >&2; rm -f "$COOKIE_JAR"; exit 1; fi
+
+  if [[ "$BFF_CROSS_ORIGIN_STATUS" != "403" ]]; then echo "ERROR: Supplier BFF must reject an unrelated cross-origin Origin, got \${BFF_CROSS_ORIGIN_STATUS}." >&2; rm -f "$COOKIE_JAR"; exit 1; fi
+
   BFF_CREATE_FILE="$(mktemp)"
   BFF_CREATE_STATUS="$(curl --connect-timeout 3 --max-time 10 --silent --show-error --output "$BFF_CREATE_FILE" --write-out '%{http_code}' -b "$COOKIE_JAR" -H "Origin: ${ORIGIN}" -H 'Content-Type: application/json' -d "$BFF_SUPPLIER_PAYLOAD" "${WEB_URL}/api/pharmacy/suppliers")"
   BFF_CREATE_RESPONSE="$(cat "$BFF_CREATE_FILE")"
