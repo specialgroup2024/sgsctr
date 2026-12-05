@@ -1,5 +1,20 @@
 # Current state
 
+Last repository review: 2026-12-05 at master base commit `b560739855767cb7317fd10886a44ba3a9d846be`; Phase 0 execution branch: `fix/phase0-smoke-and-memory-reconciliation-2026-12-05`. This addendum supersedes earlier source-status statements only where it explicitly corrects them. The older dated records below remain historical evidence. GitHub source and Actions evidence were inspected; no owner VM or production runtime was accessed.
+
+## 2026-12-05 Phase 0 source and CI reconciliation
+
+- Context integrity: `.ai/CONTEXT_MANIFEST.json` records 493 populated Markdown entries; all manifest paths and recorded Git blob hashes matched the inspected master tree. The inspected references in `.ai/agent-context.json` and `.ai/governance/role-skill-routing.json` resolved against that tree. The prior concern about missing manifest paths is not reproduced at this commit.
+- Governance layers: root `AGENT.md` defines universal agent authority/safety; `AGENTS.md` defines repository execution mechanics; `.ai/` supplies project context, dynamic specialist routing, approval state and evidence. `CLAUDE.md` is a host bootstrap. These are complementary, not competing authorities.
+- Agent verification limit: task-specific selection template had not been filled; no independent multi-agent/host evaluation was evidenced. Vendored claude-mem content is inactive and must not be treated as an installed memory service, hooks or MCP server.
+- Current Pharmacy UI source includes nine inventory sections. Supplier assurance requests and receipt-draft observations have persisted API workflows. Supplier assurance requests are not decisions; purchasing/receiving eligibility remains blocked by policy/qualification approval. Receipt drafts and observations do not post stock.
+- Stock movement records are Draft by default; balance projection counts Posted movements. Transfer approval creates Draft movement rows only. No stock-posting command was found in the inspected movement routes.
+- The product, supplier, receipt, stock movement and transfer entities inspected do not carry an explicit Option B module ownership key. Four distinct operational module workspaces were not evidenced. Batches/expiry and reports sections remain presentation/workspace placeholders, not verified operational inventory capabilities.
+- CI at this commit: documentation workflow passed; .NET foundation workflow build passed and 172/172 tests passed, but the application workflow failed in its later smoke step. The failing assertion expected pharmacist demo content in the initial `/pharmacies/inventory` HTML although that content is rendered only after selecting the Approvals tab. This is a smoke-test navigation mismatch; it does not prove browser acceptance.
+- Approval state is unchanged. Pharmacist, Egyptian regulatory/legal, quality, accounting/costing, owner policy, security acceptance and production release gates remain pending as listed in the authoritative approval register.
+- No local build, new automated test, browser run, VM deployment, database inspection or professional review was performed as part of the Phase 0 source audit. The follow-up branch adds CI checks; their outcome must be read from the resulting workflow run before marking them passed.
+
+
 Last repository review: 2026-11-25 at master commit 94236489089407e598cd68ead41ee7454c47c3e8. This review rechecked current Pharmacy source and governance. Dated platform/runtime and PR acceptance observations below remain historical evidence; the 2026-11-25 Pharmacy source-reconciliation addendum supersedes earlier Pharmacy implementation-status statements where they conflict. Runtime state on the owner's VM was not independently reproduced.
 
 ## 2026-11-25 source-reconciliation addendum — Pharmacy Option B
