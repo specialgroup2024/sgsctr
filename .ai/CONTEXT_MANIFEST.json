@@ -386,8 +386,8 @@
     {
       "path": ".ai/architecture/deployment.md",
       "category": "architecture",
-      "git_blob_sha": "9543f2bff974281f3580d4b00a622f86d479ae61",
-      "size_bytes": 3005,
+      "git_blob_sha": "5c9083d51672bad5ae9e532d26c538ab58c402f2",
+      "size_bytes": 3401,
       "content_state": "populated"
     },
     {
@@ -533,8 +533,8 @@
     {
       "path": ".ai/delivery/local-development.md",
       "category": "delivery",
-      "git_blob_sha": "d190a35a4e026b5913ea76451af40671810c6a60",
-      "size_bytes": 8997,
+      "git_blob_sha": "0e0b5063cdfee8b39cebe77da1ea79d554c7b647",
+      "size_bytes": 9070,
       "content_state": "populated"
     },
     {
@@ -3256,8 +3256,8 @@
     {
       "path": "README.md",
       "category": "repository-entry",
-      "git_blob_sha": "fd44962a9ef720efe0b688cea0401098d07cd331",
-      "size_bytes": 9338,
+      "git_blob_sha": "f02df7a9e6ad7930a9f7285440dba7392df836d6",
+      "size_bytes": 9515,
       "content_state": "populated"
     },
     {
