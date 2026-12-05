@@ -117,7 +117,7 @@ jobs:
         env:
           BOOTSTRAP_ADMIN_EMAIL: admin@example.test
           BOOTSTRAP_ADMIN_PASSWORD: ci-only-Strong-Password-123!
-          WEB_BASE_URL: http://127.0.0.1:3000
+          WEB_BASE_URL: http://localhost:3000
         run: cd web && node pharmacy-inventory-smoke.mjs
       - name: Verify supplier assurance and receiving observation persistence
         env:
