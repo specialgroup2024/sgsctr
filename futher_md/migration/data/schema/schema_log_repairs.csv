@@ -1,0 +1,5 @@
+﻿"table_name","record_offset","log_record_length","pushed_out_tail_bytes","repaired_text","residual_control_bytes","method"
+"item_company_price","65296","841","20","ICP_REMARKS varchar(60) null","none","column name/type prefix readable; length inferred from the 20-byte shift (sibling ICP_* text columns use varchar(60))"
+"item_company","96727","2341","20","ITC_AVR_CUSTOM_PRICE numeric(15,5) null","none","column name confirmed by 496 DataWindow references (itc_avr_custom_price); numeric(15,5) survives intact after the hole"
+"employee","130222","2251","20","EM_ID_ISSUED_FROM varchar(20) null","none","column name confirmed by 80 DataWindow references; length inferred (sibling em_id_code_no is varchar(20))"
+"issue_transaction_items","195371","1547","20","previous_balance numeric(15,5) null default 0.0","none","type/nullability intact; default inferred from sibling next_balance ... default 0"

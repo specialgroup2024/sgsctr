@@ -1,0 +1,13 @@
+﻿{
+    "generated":  "2026-12-05T14:57:20",
+    "build_folders":  6,
+    "windows_union":  1223,
+    "windows_unified":  1211,
+    "windows_missing":  12,
+    "menus_union":  831,
+    "menus_unified":  813,
+    "menus_missing":  18,
+    "events_union":  110,
+    "events_unified":  105,
+    "events_missing":  5
+}

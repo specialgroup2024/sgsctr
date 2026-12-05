@@ -1,0 +1,10 @@
+﻿{
+    "tables":  315,
+    "columns":  4997,
+    "pk":  296,
+    "noPk":  19,
+    "fk":  473,
+    "defaultsIncluded":  118,
+    "defaultsSkipped":  16,
+    "identityDefaults":  14
+}

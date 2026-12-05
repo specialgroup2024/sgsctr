@@ -1,0 +1,10 @@
+﻿{
+    "checked_at":  "2026-12-05T10:49:43",
+    "foreign_keys":  473,
+    "tables":  315,
+    "columns":  4997,
+    "pk_tables":  296,
+    "unique_indexes":  16,
+    "fk_parent_sets_uncovered":  0,
+    "note":  "Compared FK referenced column sets with declared PKs and unique indexes, order-insensitive."
+}

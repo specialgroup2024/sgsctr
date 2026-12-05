@@ -1,0 +1,542 @@
+-- FK-safe load order derived from data/schema/schema_foreign_keys.csv.
+-- Load tables in ascending position; self-referencing FKs are checked after the table load.
+-- Acyclic tables first: 211 / 315.
+-- WARNING: 104 tables form FK cycles. A strict topological order does not exist.
+-- Load those with FK checks deferred, or insert then update the cyclic columns:
+--   SET session_replication_role = replica;   -- PostgreSQL, superuser only
+--   ... load ...
+--   SET session_replication_role = origin;
+-- Example cycles:
+--   company_vendors -> customer_comapny -> company_vendors
+--   company_chart_of_account -> work_station_company -> company_chart_of_account
+
+--   1. account_autogenerator_case
+--   2. account_chart_tree
+--   3. alico
+--   4. allowan_deduc_group
+--   5. apsent_dates
+--   6. b2b_settings
+--   7. bal_trace
+--   8. bank_account_types
+--   9. banks
+--  10. benefit
+--  11. branch_items
+--  12. branch_items_temp
+--  13. branches
+--  14. cause
+--  15. characteristic_def
+--  16. characteristic_def_table
+--  17. characteristic_rep_form_h
+--  18. choice_types
+--  19. claim_detail
+--  20. claim_header
+--  21. claim_print_followup
+--  22. class
+--  23. company_nature
+--  24. company_stores_serials
+--  25. company_trans_type3
+--  26. company_type
+--  27. cost_centers
+--  28. country
+--  29. credit_report
+--  30. currency
+--  31. chart_of_accounts
+--  32. company
+--  33. comp_holiday_rule_master
+--  34. comp_holiday_rule_detail
+--  35. company_account_chart_tree
+--  36. company_cost_centers
+--  37. company_salesman
+--  38. cur_detail_table
+--  39. currency_exchange
+--  40. cus_diseases
+--  41. datawindow_character
+--  42. demand_report_header
+--  43. diseases
+--  44. dw_specs
+--  45. choice_specs
+--  46. choice_dwo
+--  47. choice_modified_columns
+--  48. dw_column_specs
+--  49. column_dependencies
+--  50. education_sepc
+--  51. equation_in_parameters
+--  52. equation_setup
+--  53. equation_setup_journal
+--  54. fa_asset_serials
+--  55. fa_asset_setup
+--  56. fa_asset_trans_header
+--  57. fa_dep_journal_voucher_detail
+--  58. fiat_table
+--  59. financial_claim_setup
+--  60. foad
+--  61. food
+--  62. future_menus
+--  63. general_rule
+--  64. gl_balance_sheet_setup
+--  65. gl_balance_sheet_setup_detail
+--  66. gl_cost_center_summery
+--  67. gl_journal_voucher_header
+--  68. gl_label
+--  69. gl_papaer
+--  70. gl_notes_modifications
+--  71. gl_paper_collection_header
+--  72. gl_period
+--  73. hire_type
+--  74. holiday
+--  75. industry
+--  76. ins_off_table
+--  77. insurance_tax
+--  78. ip_settings
+--  79. isc_exp_from_transaction
+--  80. isc_from_transaction
+--  81. iss_header_print_followup
+--  82. issue_types
+--  83. item_category
+--  84. item_chek_qty
+--  85. item_color
+--  86. item_company_vendor_1
+--  87. item_cus_issue_hist
+--  88. item_errors_from_issue_and_ratr
+--  89. item_exp_errors_from_issue_and_ratr
+--  90. item_gender
+--  91. item_groups
+--  92. item_lacks
+--  93. item_lacks_local
+--  94. item_matched
+--  95. item_model
+--  96. item_nature
+--  97. item_new
+--  98. item_season
+--  99. item_size
+-- 100. item_type
+-- 101. item_unit
+-- 102. item_master
+-- 103. alternate_item
+-- 104. characteristic_rep_form_i
+-- 105. drug_interaction_item
+-- 106. food_drug_interaction
+-- 107. item_units_conversion
+-- 108. item_vendor_dowload
+-- 109. item_vendor_dowload_temp
+-- 110. job_title
+-- 111. language
+-- 112. licenses_modules
+-- 113. livels_codes
+-- 114. lupdate
+-- 115. manufactures
+-- 116. matrix_setup
+-- 117. medical_ins_tree
+-- 118. com_medical_ins
+-- 119. contract_master
+-- 120. contract_detail
+-- 121. menus_tabes
+-- 122. modules
+-- 123. company_modules
+-- 124. company_serials
+-- 125. module_language
+-- 126. module_lang_tran_type_1
+-- 127. module_lang_tran_type_2
+-- 128. nationality
+-- 129. newcodes
+-- 130. orders_quantity_table
+-- 131. organization_chart
+-- 132. company_cost_centers_org
+-- 133. organize_follow_up_transfers
+-- 134. organize_prepare_claim
+-- 135. pay_slip_setup
+-- 136. pay_slip_calc
+-- 137. payroll_jv_acc_header_setup
+-- 138. payroll_jv_acc_lines_setup
+-- 139. payslip_calc_month
+-- 140. payslip_sheet_setup
+-- 141. pbcatcol
+-- 142. pbcatedt
+-- 143. pbcatfmt
+-- 144. pbcatvld
+-- 145. prepare_claim
+-- 146. price_type
+-- 147. print_foter_txt
+-- 148. promotion
+-- 149. promotion_groub_detail
+-- 150. promotion_temp
+-- 151. purchase_order_send
+-- 152. quta
+-- 153. ratr_transaction_header_temp
+-- 154. ratr_transaction_items_temp
+-- 155. reference_for_transfer_between_branches
+-- 156. requisition_header
+-- 157. demand_report_req
+-- 158. salary_time_effect
+-- 159. salary_transaction_header
+-- 160. sales_tax_transaction
+-- 161. script_status
+-- 162. sectors
+-- 163. customer
+-- 164. customer_ext
+-- 165. security_template
+-- 166. security_users
+-- 167. current_settings
+-- 168. security_groupings
+-- 169. serials
+-- 170. shift_report
+-- 171. shifts
+-- 172. shortcut_setup
+-- 173. social_status
+-- 174. employee
+-- 175. allowances_accumulation_header
+-- 176. attendance_sheet
+-- 177. emp_all_ded_edit_value
+-- 178. emp_banks
+-- 179. emp_benefits
+-- 180. emp_holiday_balance
+-- 181. emp_holiday_ob
+-- 182. emp_medical_ins
+-- 183. emp_temp_table2
+-- 184. payslip_monthly
+-- 185. payslip_monthly_copy
+-- 186. payslip_report_temp_table
+-- 187. salary_transaction_detail
+-- 188. store_date_serial_ext
+-- 189. store_types
+-- 190. stores
+-- 191. system_messages
+-- 192. system_parameter
+-- 193. sysuserperm
+-- 194. t_db
+-- 195. table_specs
+-- 196. table_columns_specs
+-- 197. module_transactions
+-- 198. gl_cost_center_detail
+-- 199. time_designator_daily
+-- 200. time_sheet_transaction
+-- 201. trans_details
+-- 202. trans_items
+-- 203. unique_columns
+-- 204. update_item_balance
+-- 205. updated_items
+-- 206. vendor
+-- 207. vendor_b2b
+-- 208. work_station
+-- 209. working_calender
+-- 210. emp_working_calender
+-- 211. yearly_increase_header
+
+-- Cyclic group (load with constraints deferred, or insert then update the cyclic columns):
+--   allowan_deduction
+--   allowances_accumulation_detail
+--   balance_adjustment
+--   balance_issue
+--   balance_issue_rm
+--   balance_issue1
+--   balance_recieve
+--   balance_recieve1
+--   balance_ret_issue
+--   balance_ret_issue1
+--   balance_ret_rec
+--   balance_ret_rec1
+--   balance_transf_in
+--   balance_transf_out
+--   bank_account_transaction
+--   chart_open_bal
+--   com_job
+--   company_bank_accounts
+--   company_chart_of_account
+--   company_stores
+--   company_vendors
+--   cst_job_order_detail
+--   cst_job_order_header
+--   cur_facility_group_discount
+--   cur_facility_item_discount
+--   cur_facility_table
+--   cus_contract
+--   customer_comapny
+--   customer_complain_inquire
+--   customer_item_group_discount
+--   customer_open_bal
+--   demand_report_items
+--   demand_report_vendors
+--   emp_all_ded
+--   fa_asset_card
+--   fa_asset_class
+--   fa_asset_trans_detail
+--   gifts_and_bonus
+--   gl_balance_sheet_calc
+--   gl_bank_detail_summary
+--   gl_budget
+--   gl_integeration_accounts
+--   gl_journal_voucher_detail
+--   gl_jv_summery
+--   gl_paper_collection_detail
+--   gl_voucher_detail_dist
+--   group_customer_price
+--   issue_trans_header
+--   issue_trans_header_ext
+--   issue_trans_items_ext
+--   issue_transaction_items
+--   item_bouns_detail
+--   item_bouns_header
+--   item_company
+--   item_company_customer_price
+--   item_company_price
+--   item_company_store_price
+--   item_company_vendor
+--   item_company_vendor_price
+--   item_customer
+--   item_purchase_hist
+--   item_rfq
+--   item_store_comp_ven_followup
+--   item_store_company
+--   item_store_company_expiry
+--   item_store_open_bal
+--   item_store_open_bal_detail
+--   last_shift
+--   manual_in_out
+--   module_transactions_gl_account
+--   open_bal_item_company
+--   order_lines_table
+--   orders_header_tabel
+--   promotion_header
+--   promotion_items_detail
+--   purchase_order_header
+--   purchase_order_items
+--   purchase_order_store_items
+--   ratr_transaction_header
+--   ratr_transaction_header_cost
+--   ratr_transaction_header_po
+--   ratr_transaction_items
+--   repeated_transaction
+--   replacement_item
+--   request_for_quotation
+--   requisition_items
+--   sales_order_followup
+--   sales_order_header
+--   sales_order_items
+--   salesman
+--   security_info
+--   shifts_money
+--   store_date_serial
+--   system_balance
+--   user_company
+--   user_company_store
+--   vendor_open_bal
+--   vendor_quotation
+--   vendor_quotation_items
+--   work_station_company
+--   year_company_vendor
+--   year_customer_company
+--   year_item_store_company
+--   yearly_increase_detail
+
+-- Truncate in reverse load order (children first):
+--   TRUNCATE TABLE "yearly_increase_header";
+--   TRUNCATE TABLE "emp_working_calender";
+--   TRUNCATE TABLE "working_calender";
+--   TRUNCATE TABLE "work_station";
+--   TRUNCATE TABLE "vendor_b2b";
+--   TRUNCATE TABLE "vendor";
+--   TRUNCATE TABLE "updated_items";
+--   TRUNCATE TABLE "update_item_balance";
+--   TRUNCATE TABLE "unique_columns";
+--   TRUNCATE TABLE "trans_items";
+--   TRUNCATE TABLE "trans_details";
+--   TRUNCATE TABLE "time_sheet_transaction";
+--   TRUNCATE TABLE "time_designator_daily";
+--   TRUNCATE TABLE "gl_cost_center_detail";
+--   TRUNCATE TABLE "module_transactions";
+--   TRUNCATE TABLE "table_columns_specs";
+--   TRUNCATE TABLE "table_specs";
+--   TRUNCATE TABLE "t_db";
+--   TRUNCATE TABLE "sysuserperm";
+--   TRUNCATE TABLE "system_parameter";
+--   TRUNCATE TABLE "system_messages";
+--   TRUNCATE TABLE "stores";
+--   TRUNCATE TABLE "store_types";
+--   TRUNCATE TABLE "store_date_serial_ext";
+--   TRUNCATE TABLE "salary_transaction_detail";
+--   TRUNCATE TABLE "payslip_report_temp_table";
+--   TRUNCATE TABLE "payslip_monthly_copy";
+--   TRUNCATE TABLE "payslip_monthly";
+--   TRUNCATE TABLE "emp_temp_table2";
+--   TRUNCATE TABLE "emp_medical_ins";
+--   TRUNCATE TABLE "emp_holiday_ob";
+--   TRUNCATE TABLE "emp_holiday_balance";
+--   TRUNCATE TABLE "emp_benefits";
+--   TRUNCATE TABLE "emp_banks";
+--   TRUNCATE TABLE "emp_all_ded_edit_value";
+--   TRUNCATE TABLE "attendance_sheet";
+--   TRUNCATE TABLE "allowances_accumulation_header";
+--   TRUNCATE TABLE "employee";
+--   TRUNCATE TABLE "social_status";
+--   TRUNCATE TABLE "shortcut_setup";
+--   TRUNCATE TABLE "shifts";
+--   TRUNCATE TABLE "shift_report";
+--   TRUNCATE TABLE "serials";
+--   TRUNCATE TABLE "security_groupings";
+--   TRUNCATE TABLE "current_settings";
+--   TRUNCATE TABLE "security_users";
+--   TRUNCATE TABLE "security_template";
+--   TRUNCATE TABLE "customer_ext";
+--   TRUNCATE TABLE "customer";
+--   TRUNCATE TABLE "sectors";
+--   TRUNCATE TABLE "script_status";
+--   TRUNCATE TABLE "sales_tax_transaction";
+--   TRUNCATE TABLE "salary_transaction_header";
+--   TRUNCATE TABLE "salary_time_effect";
+--   TRUNCATE TABLE "demand_report_req";
+--   TRUNCATE TABLE "requisition_header";
+--   TRUNCATE TABLE "reference_for_transfer_between_branches";
+--   TRUNCATE TABLE "ratr_transaction_items_temp";
+--   TRUNCATE TABLE "ratr_transaction_header_temp";
+--   TRUNCATE TABLE "quta";
+--   TRUNCATE TABLE "purchase_order_send";
+--   TRUNCATE TABLE "promotion_temp";
+--   TRUNCATE TABLE "promotion_groub_detail";
+--   TRUNCATE TABLE "promotion";
+--   TRUNCATE TABLE "print_foter_txt";
+--   TRUNCATE TABLE "price_type";
+--   TRUNCATE TABLE "prepare_claim";
+--   TRUNCATE TABLE "pbcatvld";
+--   TRUNCATE TABLE "pbcatfmt";
+--   TRUNCATE TABLE "pbcatedt";
+--   TRUNCATE TABLE "pbcatcol";
+--   TRUNCATE TABLE "payslip_sheet_setup";
+--   TRUNCATE TABLE "payslip_calc_month";
+--   TRUNCATE TABLE "payroll_jv_acc_lines_setup";
+--   TRUNCATE TABLE "payroll_jv_acc_header_setup";
+--   TRUNCATE TABLE "pay_slip_calc";
+--   TRUNCATE TABLE "pay_slip_setup";
+--   TRUNCATE TABLE "organize_prepare_claim";
+--   TRUNCATE TABLE "organize_follow_up_transfers";
+--   TRUNCATE TABLE "company_cost_centers_org";
+--   TRUNCATE TABLE "organization_chart";
+--   TRUNCATE TABLE "orders_quantity_table";
+--   TRUNCATE TABLE "newcodes";
+--   TRUNCATE TABLE "nationality";
+--   TRUNCATE TABLE "module_lang_tran_type_2";
+--   TRUNCATE TABLE "module_lang_tran_type_1";
+--   TRUNCATE TABLE "module_language";
+--   TRUNCATE TABLE "company_serials";
+--   TRUNCATE TABLE "company_modules";
+--   TRUNCATE TABLE "modules";
+--   TRUNCATE TABLE "menus_tabes";
+--   TRUNCATE TABLE "contract_detail";
+--   TRUNCATE TABLE "contract_master";
+--   TRUNCATE TABLE "com_medical_ins";
+--   TRUNCATE TABLE "medical_ins_tree";
+--   TRUNCATE TABLE "matrix_setup";
+--   TRUNCATE TABLE "manufactures";
+--   TRUNCATE TABLE "lupdate";
+--   TRUNCATE TABLE "livels_codes";
+--   TRUNCATE TABLE "licenses_modules";
+--   TRUNCATE TABLE "language";
+--   TRUNCATE TABLE "job_title";
+--   TRUNCATE TABLE "item_vendor_dowload_temp";
+--   TRUNCATE TABLE "item_vendor_dowload";
+--   TRUNCATE TABLE "item_units_conversion";
+--   TRUNCATE TABLE "food_drug_interaction";
+--   TRUNCATE TABLE "drug_interaction_item";
+--   TRUNCATE TABLE "characteristic_rep_form_i";
+--   TRUNCATE TABLE "alternate_item";
+--   TRUNCATE TABLE "item_master";
+--   TRUNCATE TABLE "item_unit";
+--   TRUNCATE TABLE "item_type";
+--   TRUNCATE TABLE "item_size";
+--   TRUNCATE TABLE "item_season";
+--   TRUNCATE TABLE "item_new";
+--   TRUNCATE TABLE "item_nature";
+--   TRUNCATE TABLE "item_model";
+--   TRUNCATE TABLE "item_matched";
+--   TRUNCATE TABLE "item_lacks_local";
+--   TRUNCATE TABLE "item_lacks";
+--   TRUNCATE TABLE "item_groups";
+--   TRUNCATE TABLE "item_gender";
+--   TRUNCATE TABLE "item_exp_errors_from_issue_and_ratr";
+--   TRUNCATE TABLE "item_errors_from_issue_and_ratr";
+--   TRUNCATE TABLE "item_cus_issue_hist";
+--   TRUNCATE TABLE "item_company_vendor_1";
+--   TRUNCATE TABLE "item_color";
+--   TRUNCATE TABLE "item_chek_qty";
+--   TRUNCATE TABLE "item_category";
+--   TRUNCATE TABLE "issue_types";
+--   TRUNCATE TABLE "iss_header_print_followup";
+--   TRUNCATE TABLE "isc_from_transaction";
+--   TRUNCATE TABLE "isc_exp_from_transaction";
+--   TRUNCATE TABLE "ip_settings";
+--   TRUNCATE TABLE "insurance_tax";
+--   TRUNCATE TABLE "ins_off_table";
+--   TRUNCATE TABLE "industry";
+--   TRUNCATE TABLE "holiday";
+--   TRUNCATE TABLE "hire_type";
+--   TRUNCATE TABLE "gl_period";
+--   TRUNCATE TABLE "gl_paper_collection_header";
+--   TRUNCATE TABLE "gl_notes_modifications";
+--   TRUNCATE TABLE "gl_papaer";
+--   TRUNCATE TABLE "gl_label";
+--   TRUNCATE TABLE "gl_journal_voucher_header";
+--   TRUNCATE TABLE "gl_cost_center_summery";
+--   TRUNCATE TABLE "gl_balance_sheet_setup_detail";
+--   TRUNCATE TABLE "gl_balance_sheet_setup";
+--   TRUNCATE TABLE "general_rule";
+--   TRUNCATE TABLE "future_menus";
+--   TRUNCATE TABLE "food";
+--   TRUNCATE TABLE "foad";
+--   TRUNCATE TABLE "financial_claim_setup";
+--   TRUNCATE TABLE "fiat_table";
+--   TRUNCATE TABLE "fa_dep_journal_voucher_detail";
+--   TRUNCATE TABLE "fa_asset_trans_header";
+--   TRUNCATE TABLE "fa_asset_setup";
+--   TRUNCATE TABLE "fa_asset_serials";
+--   TRUNCATE TABLE "equation_setup_journal";
+--   TRUNCATE TABLE "equation_setup";
+--   TRUNCATE TABLE "equation_in_parameters";
+--   TRUNCATE TABLE "education_sepc";
+--   TRUNCATE TABLE "column_dependencies";
+--   TRUNCATE TABLE "dw_column_specs";
+--   TRUNCATE TABLE "choice_modified_columns";
+--   TRUNCATE TABLE "choice_dwo";
+--   TRUNCATE TABLE "choice_specs";
+--   TRUNCATE TABLE "dw_specs";
+--   TRUNCATE TABLE "diseases";
+--   TRUNCATE TABLE "demand_report_header";
+--   TRUNCATE TABLE "datawindow_character";
+--   TRUNCATE TABLE "cus_diseases";
+--   TRUNCATE TABLE "currency_exchange";
+--   TRUNCATE TABLE "cur_detail_table";
+--   TRUNCATE TABLE "company_salesman";
+--   TRUNCATE TABLE "company_cost_centers";
+--   TRUNCATE TABLE "company_account_chart_tree";
+--   TRUNCATE TABLE "comp_holiday_rule_detail";
+--   TRUNCATE TABLE "comp_holiday_rule_master";
+--   TRUNCATE TABLE "company";
+--   TRUNCATE TABLE "chart_of_accounts";
+--   TRUNCATE TABLE "currency";
+--   TRUNCATE TABLE "credit_report";
+--   TRUNCATE TABLE "country";
+--   TRUNCATE TABLE "cost_centers";
+--   TRUNCATE TABLE "company_type";
+--   TRUNCATE TABLE "company_trans_type3";
+--   TRUNCATE TABLE "company_stores_serials";
+--   TRUNCATE TABLE "company_nature";
+--   TRUNCATE TABLE "class";
+--   TRUNCATE TABLE "claim_print_followup";
+--   TRUNCATE TABLE "claim_header";
+--   TRUNCATE TABLE "claim_detail";
+--   TRUNCATE TABLE "choice_types";
+--   TRUNCATE TABLE "characteristic_rep_form_h";
+--   TRUNCATE TABLE "characteristic_def_table";
+--   TRUNCATE TABLE "characteristic_def";
+--   TRUNCATE TABLE "cause";
+--   TRUNCATE TABLE "branches";
+--   TRUNCATE TABLE "branch_items_temp";
+--   TRUNCATE TABLE "branch_items";
+--   TRUNCATE TABLE "benefit";
+--   TRUNCATE TABLE "banks";
+--   TRUNCATE TABLE "bank_account_types";
+--   TRUNCATE TABLE "bal_trace";
+--   TRUNCATE TABLE "b2b_settings";
+--   TRUNCATE TABLE "apsent_dates";
+--   TRUNCATE TABLE "allowan_deduc_group";
+--   TRUNCATE TABLE "alico";
+--   TRUNCATE TABLE "account_chart_tree";
+--   TRUNCATE TABLE "account_autogenerator_case";

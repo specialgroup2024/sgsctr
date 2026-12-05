@@ -1,0 +1,8 @@
+﻿"table_name","column_name","data_type"
+"cause","type","char"
+"item_matched","name","char"
+"item_new","time","timestamp"
+"security_info","window","varchar"
+"security_template","window","varchar"
+"trans_details","name","varchar"
+"updated_items","time","timestamp"

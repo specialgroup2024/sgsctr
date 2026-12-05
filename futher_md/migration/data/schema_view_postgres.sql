@@ -1,0 +1,12 @@
+-- The recovered schema contains exactly one view: promotion_view.
+-- Its SELECT definition is NOT present in the recovered DDL, so no CREATE VIEW
+-- statement can be generated. This is a recorded Unknown, not an omission.
+--
+-- To close it: on the live database run
+--   select view_def from sys.sysview where view_name = 'promotion_view';
+-- then replace this file with the real definition and translate it to PostgreSQL.
+--
+-- Consumers: search the screen/report catalogues and DataWindow SQL for
+--   SELECT * FROM promotion_view  /  "promotion_view"
+-- and confirm whether the application still uses it before migrating it.
+

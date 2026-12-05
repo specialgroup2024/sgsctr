@@ -1,0 +1,17 @@
+﻿{
+    "generated":  "2026-12-05T14:51:13",
+    "old_dir":  "D:\\mam\\migration\\data",
+    "new_dir":  "D:\\mam\\migration\\data\\unified",
+    "screens_old":  1172,
+    "screens_new":  1175,
+    "screens_added":  14,
+    "screens_removed":  11,
+    "menus_old":  738,
+    "menus_new":  737,
+    "menus_added":  12,
+    "menus_removed":  13,
+    "events_old":  1006,
+    "events_new":  1022,
+    "events_added":  33,
+    "events_removed":  17
+}
