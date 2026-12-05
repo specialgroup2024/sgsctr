@@ -34,7 +34,7 @@ Do not import SG_WAP skill identifiers, stack-specific instructions or domain ru
 Optional external engineering methods may be vendored verbatim under `.ai/skills/<library>/upstream/` when no compliant host install exists or where automatic instruction injection would conflict with `ai-agent-source-authority.md`.
 
 - Each library needs an index and a `PROVENANCE.md` recording source URL, pinned commit, version, retrieval date, license, file count and checksums.
-- The index is the only entry point and must be selected by a task profile. The current libraries are `.ai/skills/superpowers/`, `.ai/skills/mattpocock-skills/` and `.ai/skills/ponytail/`, all selected by the `engineering_methods` profile.
+- The index is the only entry point and must be selected by a task profile. The current libraries are `.ai/skills/superpowers/`, `.ai/skills/mattpocock-skills/`, `.ai/skills/ponytail/` and `.ai/skills/addyosmani-agent-skills/`, all selected by the `engineering_methods` profile.
 - Vendored content is subordinate to `AGENT.md`, `AGENTS.md` and `.ai/` governance: it cannot create business rules, approvals, permissions, data or release status, and it has no always-on bootstrap injection.
 - Replace `upstream/` only by re-vendoring; never hand-edit it, and keep checksums current.
 - `upstream/` is excluded from authored-document line and link checks as vendored reference content. The index, provenance file and every other `.ai/` document remain checked.

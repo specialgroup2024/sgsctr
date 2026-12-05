@@ -2,7 +2,7 @@
   "schema_version": 1,
   "purpose": "Navigation and content-integrity metadata; not an authority or approval register.",
   "generation": "python scripts/ai_context_index.py",
-  "tracked_markdown_count": 339,
+  "tracked_markdown_count": 393,
   "empty_markdown_count": 0,
   "entries": [
     {
@@ -344,8 +344,8 @@
     {
       "path": ".ai/README.md",
       "category": "ai-entry",
-      "git_blob_sha": "75ffcc0905bc7c72a4d502bcf4c9a9d9bcedbbeb",
-      "size_bytes": 6365,
+      "git_blob_sha": "26eb3377c42a5ec4812b17b6ccc5c66860583e64",
+      "size_bytes": 6609,
       "content_state": "populated"
     },
     {
@@ -813,8 +813,8 @@
     {
       "path": ".ai/governance/ai-agent-source-authority.md",
       "category": "governance",
-      "git_blob_sha": "949ee0ba3757b42dfc9079a96f94d5a72532db1d",
-      "size_bytes": 11639,
+      "git_blob_sha": "318a6e81c0b87f55e05938182f04dcfba165991d",
+      "size_bytes": 11676,
       "content_state": "populated"
     },
     {
@@ -932,15 +932,15 @@
     {
       "path": ".ai/governance/repository-policy-decisions.md",
       "category": "governance",
-      "git_blob_sha": "5d2cdf2d8e4cbce5fe455becaa27ed51a3a35247",
-      "size_bytes": 7211,
+      "git_blob_sha": "b26edfd89d41833d6693e802bfa2a09dad0da8c6",
+      "size_bytes": 8554,
       "content_state": "populated"
     },
     {
       "path": ".ai/governance/skill-governance.md",
       "category": "governance",
-      "git_blob_sha": "e589a043338e73ff173cb787c2b6e46412d9d079",
-      "size_bytes": 3531,
+      "git_blob_sha": "f1ff6358a41a8e1c675d4e7b7f8bc25a69df6432",
+      "size_bytes": 3570,
       "content_state": "populated"
     },
     {
@@ -967,8 +967,8 @@
     {
       "path": ".ai/memory/change-log.md",
       "category": "memory",
-      "git_blob_sha": "64967f8a667e3660f200d9d06853b19c2f41b668",
-      "size_bytes": 23811,
+      "git_blob_sha": "7c4b84b5ab1be34b4b576e8cfca28cd169d9c233",
+      "size_bytes": 25362,
       "content_state": "populated"
     },
     {
@@ -1207,6 +1207,384 @@
       "category": "skills",
       "git_blob_sha": "04a2b3539c1d6563b4d272e3b068baf9425c7891",
       "size_bytes": 1515,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/PROVENANCE.md",
+      "category": "skills",
+      "git_blob_sha": "355f8ab10af57027a3aea64793084420431ae1ed",
+      "size_bytes": 5577,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/README.md",
+      "category": "skills",
+      "git_blob_sha": "86bb6083b509839c18b9efd0200b693f9e52421a",
+      "size_bytes": 7749,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/accessibility-engineering/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "6ac467875c614a3354a4df1afa432ab02d4bc705",
+      "size_bytes": 7846,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/accessibility-engineering/references/shared/accessibility-checklist.md",
+      "category": "skills",
+      "git_blob_sha": "48f15da2526662bf14c3f0703c2920b5b0e40ce5",
+      "size_bytes": 5569,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/api-and-interface-design/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "ce58d72ed0ee6568400f36564c94becfaeede717",
+      "size_bytes": 14938,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/browser-testing-with-devtools/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "2603f1b55e40d007fdd5cd4be2c1356497abda65",
+      "size_bytes": 14684,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/ci-cd-and-automation/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "eab42601b1d0d780cdf3b998e11c48773b75a436",
+      "size_bytes": 11677,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/code-review-and-quality/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "24607e441094e345150cdf714bc86c11f928d987",
+      "size_bytes": 21762,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/code-review-and-quality/references/shared/agent-first-clis.md",
+      "category": "skills",
+      "git_blob_sha": "b10dcb010c66f22d8db94e13e5189ca460c2cee0",
+      "size_bytes": 4812,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/code-review-and-quality/references/shared/performance-checklist.md",
+      "category": "skills",
+      "git_blob_sha": "81f754909440211c3a925a770abccf2da6d1d0fc",
+      "size_bytes": 13292,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/code-review-and-quality/references/shared/security-checklist.md",
+      "category": "skills",
+      "git_blob_sha": "dbad3cc327ae035b64c762560ff779fae226ae48",
+      "size_bytes": 14993,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/code-simplification/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "c4f794aa3fc63ea041989b30be7a3887c79c53ed",
+      "size_bytes": 13719,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/constraint-driven-development/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "20cef20c0938923fe784c77c625f9f9256d665fe",
+      "size_bytes": 22205,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/constraint-driven-development/references/floor-guard.md",
+      "category": "skills",
+      "git_blob_sha": "431bd6e848ced077336801d1bd954f32447ef59b",
+      "size_bytes": 11508,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/context-engineering/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "7c8084e595107679326e5beed531f2cd3a1a8b84",
+      "size_bytes": 15734,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/context-engineering/references/shared/agent-first-clis.md",
+      "category": "skills",
+      "git_blob_sha": "b10dcb010c66f22d8db94e13e5189ca460c2cee0",
+      "size_bytes": 4812,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/debugging-and-error-recovery/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "cd94378e451f46a1a51469c82047b8e72d232247",
+      "size_bytes": 11317,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/debugging-and-error-recovery/references/shared/agent-first-clis.md",
+      "category": "skills",
+      "git_blob_sha": "b10dcb010c66f22d8db94e13e5189ca460c2cee0",
+      "size_bytes": 4812,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/deprecation-and-migration/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "8789d4e0eba0f65b35da842430b345d4c76877e9",
+      "size_bytes": 12839,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/documentation-and-adrs/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "8c144fa000889ac149fc79303cb0d4cb5faaf2c8",
+      "size_bytes": 13675,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/doubt-driven-development/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "482bb4253ad86e1abdc2a55ee759b7139aaf35da",
+      "size_bytes": 16755,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/doubt-driven-development/references/shared/orchestration-patterns.md",
+      "category": "skills",
+      "git_blob_sha": "09cddd31d52a95be1d9bca814547d184b9945e44",
+      "size_bytes": 18201,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/frontend-ui-engineering/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "cdb6a19a02b75761dc535a16b3b741fb4bd2d1fb",
+      "size_bytes": 12573,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/frontend-ui-engineering/references/shared/accessibility-checklist.md",
+      "category": "skills",
+      "git_blob_sha": "48f15da2526662bf14c3f0703c2920b5b0e40ce5",
+      "size_bytes": 5569,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/git-workflow-and-versioning/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "29032bb413f69037f13a3a0c1b0ecea2336be514",
+      "size_bytes": 14668,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/git-workflow-and-versioning/references/shared/agent-first-clis.md",
+      "category": "skills",
+      "git_blob_sha": "b10dcb010c66f22d8db94e13e5189ca460c2cee0",
+      "size_bytes": 4812,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/idea-refine/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "e2a2be0bead74b2916979bfddde38eff24a67ba6",
+      "size_bytes": 9404,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/idea-refine/examples.md",
+      "category": "skills",
+      "git_blob_sha": "a797d22c69cb248d718713633f42d4ee7a4d01d7",
+      "size_bytes": 20284,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/idea-refine/frameworks.md",
+      "category": "skills",
+      "git_blob_sha": "0e7fc8fe203bd6aabfba0f79cb6fa98c76d92e28",
+      "size_bytes": 5404,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/idea-refine/refinement-criteria.md",
+      "category": "skills",
+      "git_blob_sha": "53e79c725b7aa0a4a39389056bd71b1689aa8740",
+      "size_bytes": 5738,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/incremental-implementation/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "141010b667e6771779c1cc50a1b7d3b39ad300a3",
+      "size_bytes": 9630,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/incremental-implementation/references/shared/definition-of-done.md",
+      "category": "skills",
+      "git_blob_sha": "35e39f9e15f6dd0ff4725a6e5cbce7f2aa69064a",
+      "size_bytes": 3798,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/interview-me/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "200f9186ffa234708aa5deec1946c6dfcb7a7335",
+      "size_bytes": 15080,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/observability-and-instrumentation/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "7cfd593d226bf66bdd557a2f248e6f95780d618e",
+      "size_bytes": 13949,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/observability-and-instrumentation/references/shared/observability-checklist.md",
+      "category": "skills",
+      "git_blob_sha": "ad40d7aa3fca5d2091fa45be234c14aee22c3588",
+      "size_bytes": 5129,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/performance-optimization/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "f0f266ca3f07f012718876d7575adecedd10de44",
+      "size_bytes": 16904,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/performance-optimization/references/optimization-patterns.md",
+      "category": "skills",
+      "git_blob_sha": "253a88544de596b1506e37bfed9825909b3c2d4c",
+      "size_bytes": 9694,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/performance-optimization/references/shared/performance-checklist.md",
+      "category": "skills",
+      "git_blob_sha": "81f754909440211c3a925a770abccf2da6d1d0fc",
+      "size_bytes": 13292,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/planning-and-task-breakdown/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "a30ecd63ffb7009dc9b4187918fc8838c5697354",
+      "size_bytes": 10678,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/planning-and-task-breakdown/references/shared/definition-of-done.md",
+      "category": "skills",
+      "git_blob_sha": "35e39f9e15f6dd0ff4725a6e5cbce7f2aa69064a",
+      "size_bytes": 3798,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/security-and-hardening/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "03e427de05f2780d7b4618542be9ed1c03ea84a9",
+      "size_bytes": 17595,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/security-and-hardening/references/hardening-patterns.md",
+      "category": "skills",
+      "git_blob_sha": "9449688ca4887e76ac7d2e0bd076b0a01bc1dd26",
+      "size_bytes": 14097,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/security-and-hardening/references/shared/security-checklist.md",
+      "category": "skills",
+      "git_blob_sha": "dbad3cc327ae035b64c762560ff779fae226ae48",
+      "size_bytes": 14993,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/shipping-and-launch/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "8fbcaf25fe99f602fc7bab5590b0c2d88decefe4",
+      "size_bytes": 11721,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/shipping-and-launch/references/shared/accessibility-checklist.md",
+      "category": "skills",
+      "git_blob_sha": "48f15da2526662bf14c3f0703c2920b5b0e40ce5",
+      "size_bytes": 5569,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/shipping-and-launch/references/shared/definition-of-done.md",
+      "category": "skills",
+      "git_blob_sha": "35e39f9e15f6dd0ff4725a6e5cbce7f2aa69064a",
+      "size_bytes": 3798,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/shipping-and-launch/references/shared/performance-checklist.md",
+      "category": "skills",
+      "git_blob_sha": "81f754909440211c3a925a770abccf2da6d1d0fc",
+      "size_bytes": 13292,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/shipping-and-launch/references/shared/security-checklist.md",
+      "category": "skills",
+      "git_blob_sha": "dbad3cc327ae035b64c762560ff779fae226ae48",
+      "size_bytes": 14993,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/source-driven-development/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "6fa3f7080e1536ab68b5dbad8cdd4c38e8a96a1a",
+      "size_bytes": 10313,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/spec-driven-development/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "b96b9f757adcff8c71ab9da3bce638791763a8fa",
+      "size_bytes": 17003,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/test-driven-development/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "aa28050a4533a06fdd02e50102649705878e0b24",
+      "size_bytes": 16985,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/test-driven-development/references/shared/testing-patterns.md",
+      "category": "skills",
+      "git_blob_sha": "86abe519a60566535ec2b3092bf6a04a0f6722f7",
+      "size_bytes": 7543,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/using-agent-skills/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "30e644445003bb0a73cd38965ca8f11166333734",
+      "size_bytes": 10647,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/addyosmani-agent-skills/upstream/using-agent-skills/references/shared/definition-of-done.md",
+      "category": "skills",
+      "git_blob_sha": "35e39f9e15f6dd0ff4725a6e5cbce7f2aa69064a",
+      "size_bytes": 3798,
       "content_state": "populated"
     },
     {
@@ -2164,8 +2542,8 @@
     {
       "path": "AGENTS.md",
       "category": "repository-entry",
-      "git_blob_sha": "ac05ff166020fb612adc0878f7db48ef5e7dd0d1",
-      "size_bytes": 3787,
+      "git_blob_sha": "961253baa5ec8c271488dd459927314d569fc4a1",
+      "size_bytes": 3815,
       "content_state": "populated"
     },
     {

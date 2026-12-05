@@ -172,3 +172,13 @@ Append-only record of material repository/governance state changes. Detailed evi
 - `superpowers`, `mattpocock-skills` and `ponytail` remain vendored and unchanged.
 - Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (565 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed.
 - No application code, schema, migration, product rule or approval status changed.
+
+## 2026-12-05 — Vendored Addy Osmani agent-skills library (no plugin)
+
+- Vendored `addyosmani/agent-skills` at commit `57d90c8b288b6d87787e6451f24af6e095ef4488` (plugin v0.6.19) under `.ai/skills/addyosmani-agent-skills/upstream/`: all 26 skill directories, 55 files, verbatim. Source, retrieval date, file count, tree hash and per-skill checksums recorded in `PROVENANCE.md`.
+- Did not install the plugin; auto-exposing 26 skills plus commands and hooks would conflict with `.ai/governance/ai-agent-source-authority.md`. No OpenCode or Claude configuration was changed.
+- Vendored each skill's own `references/shared/` and `scripts/` copies; commands, hooks, personas, per-host mirrors, root `references/`, validator scripts, `evals/` and docs are not vendored.
+- Recorded that the pre-existing `.agents/skills/` mirror and `skills-lock.json` stay tooling-only at their older pin (`e997ac5`) and are not an authorized instruction source; the `.ai` copy is the governed reference.
+- Added the library index to the existing `engineering_methods` profile; updated `.ai/README.md`, `.ai/governance/ai-agent-source-authority.md`, `.ai/governance/skill-governance.md`, `AGENTS.md` and policy decisions.
+- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (618 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed.
+- No application code, schema, migration, product rule or approval status changed.

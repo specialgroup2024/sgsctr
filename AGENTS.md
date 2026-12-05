@@ -20,7 +20,7 @@ This file is intentionally limited to repository mechanics. Universal behavior/a
 - Authorize every API request server-side; default deny.
 - Make retries idempotent. Never edit an applied migration; add a forward correction.
 - Keep secrets and sensitive data out of Git/logs.
-- Optional engineering methods are vendored verbatim at `.ai/skills/*/upstream/` (currently `superpowers/`, `mattpocock-skills/` and `ponytail/`) with provenance; load them only via the `engineering_methods` profile, never as project policy. Ponytail hooks, commands and telemetry are not installed.
+- Optional engineering methods are vendored verbatim at `.ai/skills/*/upstream/` (currently `superpowers/`, `mattpocock-skills/`, `ponytail/` and `addyosmani-agent-skills/`) with provenance; load them only via the `engineering_methods` profile, never as project policy. Ponytail hooks, commands and telemetry are not installed.
 
 ## Verification
 - Add tests for changed behavior, failure paths, authorization and persistence.

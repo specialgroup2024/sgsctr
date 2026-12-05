@@ -56,3 +56,11 @@ This record distinguishes defects that can be fixed technically from choices tha
 - The library is selected by the same `engineering_methods` profile. "Ponytail mode", level switching, flag files and session persistence are explicitly inactive; the text is a method only.
 - "Smallest complete change" is subordinate to server-side authorization, input validation, security controls, audit logging, money precision, required error handling, tests and approval gates.
 - `ponytail-gain` is an upstream benchmark scoreboard, recorded as vendor marketing and not as SGSCTR evidence or measurement.
+
+## Vendored Addy Osmani agent-skills library (2026-12-05)
+
+- The owner requested `https://github.com/addyosmani/agent-skills.git` (plugin `agent-skills` v0.6.19). The plugin auto-exposes 26 skills and ships commands and hooks, which conflicts with `ai-agent-source-authority.md`.
+- Decision: vendor the 26 `skills/` directories verbatim under `.ai/skills/addyosmani-agent-skills/upstream/` (55 files, MIT, provenance and checksums). Each skill keeps its own `references/shared/` and `scripts/` copies. Commands, hooks, personas (`agents/`), per-host mirrors, root `references/`, `scripts/` validators, `evals/` and docs are not vendored.
+- The repository already mirrors these skills as host tooling under `.agents/skills/` pinned at `e997ac5`; that mirror is not an authorized instruction source and was not re-synced. The `.ai` copy is the governed method reference.
+- The upstream `using-agent-skills` router is not an always-on dispatcher; task-profile selection stays in `.ai/agent-context.json` and `role-skill-routing.json`.
+- `constraint-driven-development` needs owner approval before creating `CONSTRAINTS.md` or editing quality thresholds; `git-workflow-and-versioning`, `shipping-and-launch` and `ci-cd-and-automation` must not push, merge, deploy or change CI without authorization; vendored scripts are not executed by default.
