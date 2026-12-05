@@ -21,7 +21,6 @@ Generated [index](index.md) is navigation; [manifest](CONTEXT_MANIFEST.json) rec
 - [Skill governance](governance/skill-governance.md): reusable-method selection, structure and maintenance.
 - [Vendored Superpowers method library](skills/superpowers/README.md): optional, upstream-verbatim engineering methods; subordinate to governance and loaded only by the `engineering_methods` profile.
 - [Vendored Matt Pocock skills library](skills/mattpocock-skills/README.md): optional, upstream-verbatim engineering and productivity methods; subordinate to governance and loaded only by the `engineering_methods` profile.
-- [Vendored Andrej Karpathy guidelines library](skills/andrej-karpathy-skills/README.md): optional, upstream-verbatim coding-behavior guidelines; subordinate to governance and loaded only by the `engineering_methods` profile.
 - [Vendored Ponytail method library](skills/ponytail/README.md): optional, upstream-verbatim minimal-change and review methods; hooks, commands and telemetry are not installed; loaded only by the `engineering_methods` profile.
 - [Behavioral evaluations](evals/README.md): tests of actual agent behavior, not documentation presence alone.
 - [SG_WAP reconciliation](governance/source-reconciliation-sg-wap.md): evidence-backed compatibility matrix and explicit non-imports.

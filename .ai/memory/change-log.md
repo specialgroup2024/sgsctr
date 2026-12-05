@@ -164,3 +164,11 @@ Append-only record of material repository/governance state changes. Detailed evi
 - `ponytail-gain` recorded as an upstream benchmark scoreboard, not SGSCTR evidence.
 - Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (565 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed.
 - No application code, schema, migration, product rule or approval status changed.
+
+## 2026-12-05 — Reverted vendored Andrej Karpathy library
+
+- Owner directed that commit `b0759ce` not be published. It was already on `origin/master`, so the change is reversed by a new forward commit instead of rewriting shared history.
+- Removed `.ai/skills/andrej-karpathy-skills/` and its `engineering_methods` entry; removed its references from `AGENTS.md`, `.ai/README.md`, `ai-agent-source-authority.md`, `skill-governance.md` and the policy-decision section. The original `b0759ce` change-log entry is retained as history.
+- `superpowers`, `mattpocock-skills` and `ponytail` remain vendored and unchanged.
+- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (565 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed.
+- No application code, schema, migration, product rule or approval status changed.

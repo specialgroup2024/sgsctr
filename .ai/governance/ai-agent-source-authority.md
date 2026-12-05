@@ -17,9 +17,9 @@ AI agents working on the SGSCTR repository may **only** read and follow these th
 
 ### Vendored method libraries inside `.ai/`
 
-`.ai/skills/` holds SGSCTR-authored skills. Library directories under `.ai/skills/*/` (currently `superpowers/`, `mattpocock-skills/`, `andrej-karpathy-skills/` and `ponytail/`) additionally hold read-only, verbatim upstream method libraries (source, pinned commit, license and checksums in each `PROVENANCE.md`). They are authorized **method references only** through their `README.md` indexes, which must be selected by the `engineering_methods` task profile. SGSCTR governance always takes precedence, and a method cannot create or change business rules, permissions, approvals, data or release status.
+`.ai/skills/` holds SGSCTR-authored skills. Library directories under `.ai/skills/*/` (currently `superpowers/`, `mattpocock-skills/` and `ponytail/`) additionally hold read-only, verbatim upstream method libraries (source, pinned commit, license and checksums in each `PROVENANCE.md`). They are authorized **method references only** through their `README.md` indexes, which must be selected by the `engineering_methods` task profile. SGSCTR governance always takes precedence, and a method cannot create or change business rules, permissions, approvals, data or release status.
 
-Files under `.ai/skills/*/upstream/` are vendored reference text, not project-authored documentation. They are excluded from the authored-document line and link checks; each library index, provenance file and all other `.ai/` Markdown remain subject to both. The upstream always-on bootstrap rules (`using-superpowers`, the Matt Pocock and Karpathy plugin skill discovery, and Ponytail hooks, commands, mode state and telemetry) are intentionally inactive; there is no automatic injection.
+Files under `.ai/skills/*/upstream/` are vendored reference text, not project-authored documentation. They are excluded from the authored-document line and link checks; each library index, provenance file and all other `.ai/` Markdown remain subject to both. The upstream always-on bootstrap rules (`using-superpowers`, the Matt Pocock plugin skill discovery, and Ponytail hooks, commands, mode state and telemetry) are intentionally inactive; there is no automatic injection.
 
 
 ## Prohibited Sources

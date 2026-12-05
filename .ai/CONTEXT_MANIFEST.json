@@ -2,7 +2,7 @@
   "schema_version": 1,
   "purpose": "Navigation and content-integrity metadata; not an authority or approval register.",
   "generation": "python scripts/ai_context_index.py",
-  "tracked_markdown_count": 342,
+  "tracked_markdown_count": 339,
   "empty_markdown_count": 0,
   "entries": [
     {
@@ -344,8 +344,8 @@
     {
       "path": ".ai/README.md",
       "category": "ai-entry",
-      "git_blob_sha": "28c04e3f73076d7844cc208a57f9e28b839fc32b",
-      "size_bytes": 6591,
+      "git_blob_sha": "75ffcc0905bc7c72a4d502bcf4c9a9d9bcedbbeb",
+      "size_bytes": 6365,
       "content_state": "populated"
     },
     {
@@ -813,8 +813,8 @@
     {
       "path": ".ai/governance/ai-agent-source-authority.md",
       "category": "governance",
-      "git_blob_sha": "c270e6698d7cdaf30f3e478b67616030345f432c",
-      "size_bytes": 11679,
+      "git_blob_sha": "949ee0ba3757b42dfc9079a96f94d5a72532db1d",
+      "size_bytes": 11639,
       "content_state": "populated"
     },
     {
@@ -932,15 +932,15 @@
     {
       "path": ".ai/governance/repository-policy-decisions.md",
       "category": "governance",
-      "git_blob_sha": "20c383fa4a79558291ade841297edb59f8ae2c10",
-      "size_bytes": 8297,
+      "git_blob_sha": "5d2cdf2d8e4cbce5fe455becaa27ed51a3a35247",
+      "size_bytes": 7211,
       "content_state": "populated"
     },
     {
       "path": ".ai/governance/skill-governance.md",
       "category": "governance",
-      "git_blob_sha": "754a26069bb2be1b1a4df972a475c7ac001662d9",
-      "size_bytes": 3569,
+      "git_blob_sha": "e589a043338e73ff173cb787c2b6e46412d9d079",
+      "size_bytes": 3531,
       "content_state": "populated"
     },
     {
@@ -967,8 +967,8 @@
     {
       "path": ".ai/memory/change-log.md",
       "category": "memory",
-      "git_blob_sha": "b0efa2bc567f795079fd789e727f7b7230d10004",
-      "size_bytes": 22844,
+      "git_blob_sha": "64967f8a667e3660f200d9d06853b19c2f41b668",
+      "size_bytes": 23811,
       "content_state": "populated"
     },
     {
@@ -1207,27 +1207,6 @@
       "category": "skills",
       "git_blob_sha": "04a2b3539c1d6563b4d272e3b068baf9425c7891",
       "size_bytes": 1515,
-      "content_state": "populated"
-    },
-    {
-      "path": ".ai/skills/andrej-karpathy-skills/PROVENANCE.md",
-      "category": "skills",
-      "git_blob_sha": "0ad7f91a0c8bb1be05aa27c7d1fe5be25fc4876d",
-      "size_bytes": 3057,
-      "content_state": "populated"
-    },
-    {
-      "path": ".ai/skills/andrej-karpathy-skills/README.md",
-      "category": "skills",
-      "git_blob_sha": "5e3b2c6128be8e8d4c5bc4cb2a5bf1777192047f",
-      "size_bytes": 3604,
-      "content_state": "populated"
-    },
-    {
-      "path": ".ai/skills/andrej-karpathy-skills/upstream/karpathy-guidelines/SKILL.md",
-      "category": "skills",
-      "git_blob_sha": "6a62d0441753157ca6ca50479e490c2948033adb",
-      "size_bytes": 2518,
       "content_state": "populated"
     },
     {
@@ -2185,8 +2164,8 @@
     {
       "path": "AGENTS.md",
       "category": "repository-entry",
-      "git_blob_sha": "dab193f7b5f61be99ec78724df97936135023bb2",
-      "size_bytes": 3814,
+      "git_blob_sha": "ac05ff166020fb612adc0878f7db48ef5e7dd0d1",
+      "size_bytes": 3787,
       "content_state": "populated"
     },
     {

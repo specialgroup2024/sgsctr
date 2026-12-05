@@ -49,14 +49,6 @@ This record distinguishes defects that can be fixed technically from choices tha
 - Track-writing and tracker-configuring skills (`setup-matt-pocock-skills`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `pr`) remain non-operative until the owner authorizes the external side effect.
 - The `upstream/` exclusion in the line-limit and link checkers is generalized to any `.ai/skills/*/upstream/`; the library index, provenance file and every other `.ai/` document remain checked, with regression tests for both directions.
 
-## Vendored Andrej Karpathy guidelines library (2026-12-05)
-
-- The owner requested `https://github.com/multica-ai/andrej-karpathy-skills.git` (plugin `andrej-karpathy-skills` v1.0.0). Its host install exposes the guideline in every session, which conflicts with `ai-agent-source-authority.md`.
-- Decision: vendor the single plugin skill (`karpathy-guidelines`) verbatim under `.ai/skills/andrej-karpathy-skills/upstream/`, selected by the same `engineering_methods` profile. No OpenCode or Claude configuration was changed.
-- Upstream declares MIT in `README.md` and `.claude-plugin/plugin.json` but ships no standalone `LICENSE` file and no explicit copyright line. The licence is recorded as declared; no licence text or rights holder is fabricated.
-- The generic `.ai/skills/*/upstream/` exclusion already covers this library, so no checker change was needed.
-- "Simplicity First" and "Surgical Changes" are explicitly subordinate to server-side authorization, input validation, tests, money precision, audit logging and approval gates; the library cannot remove required controls.
-
 ## Vendored Ponytail method library (2026-12-05)
 
 - The owner requested `https://github.com/DietrichGebert/ponytail.git` (plugin `ponytail` v5.3.3). The plugin installs `pre_llm_call` / `pre_gateway_dispatch` hooks, slash commands, a session-persistent mode with level state, and optional telemetry (local CSV plus webhook). Those surfaces would inject behavior and write state outside the repository, conflicting with `ai-agent-source-authority.md` and the no-external-side-effect rule.
