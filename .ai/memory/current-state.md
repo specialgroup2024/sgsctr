@@ -1,17 +1,16 @@
 # Current state
 
-Last repository review: 2026-11-25 at master commit 94236489089407e598cd68ead41ee7454c47c3e8. This review rechecked current Pharmacy source and governance. Dated platform/runtime and PR acceptance observations below remain historical evidence; the 2026-11-25 Pharmacy source-reconciliation addendum supersedes earlier Pharmacy implementation-status statements where they conflict. Runtime state on the owner's VM was not independently reproduced.
+Last repository review: 2026-12-05 at master base commit `b560739855767cb7317fd10886a44ba3a9d846be`; Phase 0 execution branch: `fix/phase0-smoke-and-memory-reconciliation-2026-12-05`. This addendum supersedes earlier source-status statements only where it explicitly corrects them. The older dated records below remain historical evidence. GitHub source and Actions evidence were inspected; no owner VM or production runtime was accessed.
 
-## 2026-11-25 source-reconciliation addendum — Pharmacy Option B
+## 2026-12-05 Phase 0 source and CI reconciliation
 
-- Owner selected four independent Pharmacy operational modules: Regular Medications, Chemotherapy Drugs, Medical Supplies and Cosmetics (PHARM-OWN-002). Module-level management financial records/reporting and group consolidation are intended; legal entity, statutory books, database count and shared-service design are not decided by this selection.
-- Current master contains `StockMovement` and `StockTransferRequest` entities and migrations dated 2026-11-17. This corrects the earlier 2026-11-16 statement that no ledger/transfer artifacts were present on master.
-- The inspected stock-movement API creates Draft rows, lists movements and calculates balances from Posted rows; its mapped routes contain no posting command. The transfer API supports draft/request/approval/reject/cancel actions; approval creates paired Draft movement rows only. No dispatch/receipt lifecycle or stock-balance effect is implemented in those routes.
-- Receipt drafts are non-posting; the create response explicitly confirms no stock balance or movement is created. Supplier/onboarding records are draft/unverified/pending; they do not establish approved supplier qualification or purchase-order execution.
-- Product family assignment is proposal-only and constrained to five labels (RegularMedicine, Chemotherapy, MedicalDevice, MedicalSupply, Cosmetic), all pending professional review. This does not implement the owner's four operational modules; MedicalDevice vs MedicalSupply mapping is an open question.
-- Inspected product, supplier, receipt, stock movement and transfer records do not carry an explicit Pharmacy module ownership key. The inventory UI remains one Pharmacy Inventory workspace; four distinct module workspaces were not evidenced in the inspected tree.
-- Weighted-average costing, dispensing/sales, payer claims/remittance, patient balances, employee discount calculation and GL/financial posting were not evidenced as operationally implemented in the inspected source. Professional approval gates remain pending.
-- Full evidence and gaps: [Pharmacy Group four-module boundary matrix](../domain/pharmacy-four-module-boundary-matrix.md). GitHub source/tree inspection only; no local build, automated test, deployed database, VM runtime or professional review was performed for this reconciliation.
+- Audited master base `b560739855767cb7317fd10886a44ba3a9d846be`; 493 populated manifest entries, paths, blob hashes and inspected agent-context/role-routing references resolved. Root `AGENT.md`, `AGENTS.md`, `.ai/` and `CLAUDE.md` are complementary governance/host layers.
+- Task-specific role-selection was blank at audit time; no independent multi-agent/host evaluation was evidenced. Vendored claude-mem is inactive and is not an installed memory service, hook set or MCP server.
+- Pharmacy source has nine inventory sections, persisted supplier-assurance work requests and persisted receipt observations. These are not supplier decisions or stock posting. Supplier purchasing/receiving eligibility remains blocked; receipts and movements remain Draft/non-posting.
+- Inspected product, supplier, receipt, movement and transfer entities have no explicit Option B module ownership key. Four independently enforced module workspaces were not evidenced; Batches/expiry and Reports are not verified operational capabilities.
+- CI at base: documentation workflow passed; .NET build and 172/172 tests passed, but later application smoke failed because the curl check expected Approvals-tab demo content in initial HTML. The tab is conditional and requires browser navigation.
+- Approval register unchanged: pharmacist, Egyptian regulatory/legal, quality, accounting/costing, owner policy, security and release gates remain pending as applicable.
+- Source/Actions evidence only. No local build, browser run, VM/deployment/database verification or qualified professional review was performed. The follow-up branch adds CI checks; outcomes remain pending until inspected.
 
 ## 2026-11-25 Future 25 legacy reconciliation baseline
 

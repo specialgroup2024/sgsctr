@@ -967,15 +967,15 @@
     {
       "path": ".ai/memory/change-log.md",
       "category": "memory",
-      "git_blob_sha": "770c6168155efbcea158516a849e8df8d8c1b53b",
-      "size_bytes": 30499,
+      "git_blob_sha": "1d9197338088b4f59eb7137c4658fbd80860bcb5",
+      "size_bytes": 31651,
       "content_state": "populated"
     },
     {
       "path": ".ai/memory/current-state.md",
       "category": "memory",
-      "git_blob_sha": "0f9b3a53a925b8b4ff4d71095d3da74c7c857126",
-      "size_bytes": 37602,
+      "git_blob_sha": "52e5be369ff6b717f10a4c273c589f6031154f7f",
+      "size_bytes": 36942,
       "content_state": "populated"
     },
     {
@@ -1170,8 +1170,8 @@
     {
       "path": ".ai/roles/role-selection.md",
       "category": "roles",
-      "git_blob_sha": "14de931a069fe1edea14f31889f183f9f34f431a",
-      "size_bytes": 2793,
+      "git_blob_sha": "3f1fa4e58065694e4392762b8242727c2b44efe6",
+      "size_bytes": 6049,
       "content_state": "populated"
     },
     {
