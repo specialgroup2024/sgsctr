@@ -2,7 +2,7 @@
   "schema_version": 1,
   "purpose": "Navigation and content-integrity metadata; not an authority or approval register.",
   "generation": "python scripts/ai_context_index.py",
-  "tracked_markdown_count": 334,
+  "tracked_markdown_count": 342,
   "empty_markdown_count": 0,
   "entries": [
     {
@@ -344,8 +344,8 @@
     {
       "path": ".ai/README.md",
       "category": "ai-entry",
-      "git_blob_sha": "5d79369e97a339029212da16d1aa4c92dc6391b3",
-      "size_bytes": 6364,
+      "git_blob_sha": "28c04e3f73076d7844cc208a57f9e28b839fc32b",
+      "size_bytes": 6591,
       "content_state": "populated"
     },
     {
@@ -813,8 +813,8 @@
     {
       "path": ".ai/governance/ai-agent-source-authority.md",
       "category": "governance",
-      "git_blob_sha": "0db7af2f20dd8a03e60152afa9b4f7468ce65f15",
-      "size_bytes": 11614,
+      "git_blob_sha": "c270e6698d7cdaf30f3e478b67616030345f432c",
+      "size_bytes": 11679,
       "content_state": "populated"
     },
     {
@@ -932,15 +932,15 @@
     {
       "path": ".ai/governance/repository-policy-decisions.md",
       "category": "governance",
-      "git_blob_sha": "80a018dce2b5225f661f049fc4a885b01fa3af44",
-      "size_bytes": 7050,
+      "git_blob_sha": "20c383fa4a79558291ade841297edb59f8ae2c10",
+      "size_bytes": 8297,
       "content_state": "populated"
     },
     {
       "path": ".ai/governance/skill-governance.md",
       "category": "governance",
-      "git_blob_sha": "66057f59ff7a444b536f33d091337c8dd6a0e341",
-      "size_bytes": 3545,
+      "git_blob_sha": "754a26069bb2be1b1a4df972a475c7ac001662d9",
+      "size_bytes": 3569,
       "content_state": "populated"
     },
     {
@@ -967,8 +967,8 @@
     {
       "path": ".ai/memory/change-log.md",
       "category": "memory",
-      "git_blob_sha": "a6a35e9329f2a160dec53eb4f0e45720d12f0475",
-      "size_bytes": 21328,
+      "git_blob_sha": "b0efa2bc567f795079fd789e727f7b7230d10004",
+      "size_bytes": 22844,
       "content_state": "populated"
     },
     {
@@ -1623,6 +1623,62 @@
       "content_state": "populated"
     },
     {
+      "path": ".ai/skills/ponytail/PROVENANCE.md",
+      "category": "skills",
+      "git_blob_sha": "f438a9d75d6a89a1dd32a9e5ecdfc2c32ea50454",
+      "size_bytes": 3421,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/ponytail/README.md",
+      "category": "skills",
+      "git_blob_sha": "b7a69136cf0149fb91c2dc871b1843dfe26d10eb",
+      "size_bytes": 4798,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/ponytail/upstream/ponytail/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "d64edd32265ba21cbf5270158f04e97d96925f27",
+      "size_bytes": 3496,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/ponytail/upstream/ponytail-audit/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "ff9a95480700600fe2664d2d0906a4d750b2da0b",
+      "size_bytes": 5417,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/ponytail/upstream/ponytail-debt/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "3124f520a65d2a4fa75a2f5db6225c38ebdb8620",
+      "size_bytes": 1769,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/ponytail/upstream/ponytail-gain/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "1edff0e461fad6b671733ea6796aea9e417e266b",
+      "size_bytes": 2164,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/ponytail/upstream/ponytail-help/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "34fccb3ff542b3b8d4d131e6120a1812c9c4617a",
+      "size_bytes": 3188,
+      "content_state": "populated"
+    },
+    {
+      "path": ".ai/skills/ponytail/upstream/ponytail-review/SKILL.md",
+      "category": "skills",
+      "git_blob_sha": "a50e3ac6ded6fccc9edae34ce37877bbce11e3fa",
+      "size_bytes": 5143,
+      "content_state": "populated"
+    },
+    {
       "path": ".ai/skills/postgres-data/SKILL.md",
       "category": "skills",
       "git_blob_sha": "94ace3a54a7d0f409ba133135966f56dc758a2ff",
@@ -2129,8 +2185,8 @@
     {
       "path": "AGENTS.md",
       "category": "repository-entry",
-      "git_blob_sha": "e8e2d237b4074590d48280a776d35926a1d99a21",
-      "size_bytes": 3743,
+      "git_blob_sha": "dab193f7b5f61be99ec78724df97936135023bb2",
+      "size_bytes": 3814,
       "content_state": "populated"
     },
     {

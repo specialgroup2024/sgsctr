@@ -154,3 +154,13 @@ Append-only record of material repository/governance state changes. Detailed evi
 - The generic `.ai/skills/*/upstream/` line-limit and link exclusion already covered the new library; no checker or test change was required.
 - Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (547 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed.
 - No application code, schema, migration, product rule or approval status changed.
+
+## 2026-12-05 — Vendored Ponytail method library (no plugin, no hooks)
+
+- Vendored `DietrichGebert/ponytail` at commit `ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10` (plugin v5.3.3) under `.ai/skills/ponytail/upstream/`: the six plugin skills, 6 files, verbatim. Source, retrieval date, file count, tree hash and per-skill checksums recorded in `PROVENANCE.md`.
+- Did not install the plugin: its hooks, slash commands, persistent mode/level state and telemetry (local CSV plus optional webhook) would inject behavior and write state outside the repository. No OpenCode or Claude configuration was changed.
+- Recorded that "ponytail mode", levels, flag files and session persistence are inactive, and that "smallest complete change" is subordinate to authorization, validation, security, audit logging, money precision, required error handling, tests and approvals.
+- Added the library index to the existing `engineering_methods` profile; updated `.ai/README.md`, `.ai/governance/ai-agent-source-authority.md`, `.ai/governance/skill-governance.md`, `AGENTS.md` and policy decisions.
+- `ponytail-gain` recorded as an upstream benchmark scoreboard, not SGSCTR evidence.
+- Verification: `check_ai_governance.py` passed; `ai_context_index.py --check` passed after regeneration; `check_markdown_line_limit.py` passed; `check_markdown_links.py` passed (565 local links, 10 external not fetched); `test_ai_context_integrity.py` 10/10 passed.
+- No application code, schema, migration, product rule or approval status changed.

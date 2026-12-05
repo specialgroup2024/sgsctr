@@ -56,3 +56,11 @@ This record distinguishes defects that can be fixed technically from choices tha
 - Upstream declares MIT in `README.md` and `.claude-plugin/plugin.json` but ships no standalone `LICENSE` file and no explicit copyright line. The licence is recorded as declared; no licence text or rights holder is fabricated.
 - The generic `.ai/skills/*/upstream/` exclusion already covers this library, so no checker change was needed.
 - "Simplicity First" and "Surgical Changes" are explicitly subordinate to server-side authorization, input validation, tests, money precision, audit logging and approval gates; the library cannot remove required controls.
+
+## Vendored Ponytail method library (2026-12-05)
+
+- The owner requested `https://github.com/DietrichGebert/ponytail.git` (plugin `ponytail` v5.3.3). The plugin installs `pre_llm_call` / `pre_gateway_dispatch` hooks, slash commands, a session-persistent mode with level state, and optional telemetry (local CSV plus webhook). Those surfaces would inject behavior and write state outside the repository, conflicting with `ai-agent-source-authority.md` and the no-external-side-effect rule.
+- Decision: vendor only the six `skills/ponytail*` directories verbatim under `.ai/skills/ponytail/upstream/` with MIT licence, provenance and checksums. Hooks, commands, per-host mirrors, telemetry, scripts, benchmarks and docs are not vendored.
+- The library is selected by the same `engineering_methods` profile. "Ponytail mode", level switching, flag files and session persistence are explicitly inactive; the text is a method only.
+- "Smallest complete change" is subordinate to server-side authorization, input validation, security controls, audit logging, money precision, required error handling, tests and approval gates.
+- `ponytail-gain` is an upstream benchmark scoreboard, recorded as vendor marketing and not as SGSCTR evidence or measurement.
