@@ -36,6 +36,13 @@ This file is intentionally limited to repository mechanics. Universal behavior/a
 - Keep secrets and sensitive data out of Git/logs.
 - Optional engineering methods are vendored verbatim at .ai/skills/*/upstream/ with provenance; load them only via engineering_methods, never as project policy. Ponytail, Graphify, Understand Anything and claude-mem hooks, commands, servers, capture and telemetry are not installed.
 
+## Hidden repository configuration
+- Keep only hidden paths with a verified project, build, security, or active-agent purpose: `.ai/`, `.agents/`, `.continue/`, `.github/`, `.dockerignore`, `.env.example` and `.gitignore`.
+- `.ai/` is canonical SGSCTR context/governance; `.agents/skills/` is the tooling-only skill mirror; `.continue/skills/` is the retained Continue compatibility alias; `.github/` contains active GitHub automation and the Copilot bootstrap.
+- Keep required Docker/environment/git files even though they are hidden. Never delete hidden files solely because their names begin with a dot.
+- Do not add broad vendor-specific skill-symlink forests or empty host directories. Add a host adapter only when the platform is actually used, its supported instruction entry point is verified, and the adapter bootstraps canonical policy without duplicating it.
+- Before removing a hidden path, inspect its contents, references, build/runtime usage and governance role. Preserve unknown or potentially active configuration until its purpose is established.
+
 ## Verification
 - Add tests for changed behavior, failure paths, authorization and persistence.
 - Run applicable build, tests, format/lint, EF parity, migration, documentation and security checks.
