@@ -6,8 +6,17 @@ This file is intentionally limited to repository mechanics. Universal behavior/a
 - Confirm repository, branch, commit and working-tree state.
 - Read the machine-readable baseline, then select the task profile; do not load the entire documentation tree by default.
 - Inspect affected source, callers, tests, migrations, configuration and deployment files.
+- For legacy Pharmacy work, inspect relevant futher_md evidence, including builds/ and migration/ when present, and follow .ai/domain/future25-builds-and-migration.md.
 - Map affected modules, APIs, data, UI, security, tests, docs, rollback and approvals.
 - Preserve unrelated work; use focused branches and reviewable commits for multi-file changes.
+
+## Legacy evidence handling
+- futher_md/ is read-only. Do not edit, rename, delete or generate files inside it.
+- Inventory build folders by provenance, path, file hashes, timestamps, module/library identity and observed differences. A newer timestamp or larger file does not establish the deployed/production baseline.
+- Keep build-specific catalogues tied to the exact build manifest. Mark missing, inaccessible, divergent or unverified artifacts explicitly; do not merge evidence from different builds into one assumed application.
+- Treat futher_md/migration/ as draft decision-support. Its generated PostgreSQL DDL, ETL order, SQL scripts and runbook commands describe the legacy conversion investigation, not authorized SGSCTR migrations.
+- Before data migration, require an authorized source snapshot, data classification, target-specific field/key mapping, transformation review, reconciliation criteria, rehearsal, rollback and explicit release approval. The recovered transaction-log schema is not proof of a live catalog or extractable production data.
+- Never run legacy executables, connect to legacy production systems, attempt credential recovery, or transmit source data externally without explicit authorization and applicable security review.
 
 ## Implementation conventions
 - Backend: ASP.NET Core/C# and EF Core/Npgsql. Confirm pins in global.json, project files and Directory.Packages.props.
@@ -20,7 +29,7 @@ This file is intentionally limited to repository mechanics. Universal behavior/a
 - Authorize every API request server-side; default deny.
 - Make retries idempotent. Never edit an applied migration; add a forward correction.
 - Keep secrets and sensitive data out of Git/logs.
-- Optional engineering methods are vendored verbatim at `.ai/skills/*/upstream/` (currently `superpowers/`, `mattpocock-skills/`, `ponytail/`, `addyosmani-agent-skills/`, `graphify/`, `understand-anything/` and `claude-mem/`) with provenance; load them only via the `engineering_methods` profile, never as project policy. Ponytail, Graphify, Understand Anything and claude-mem hooks, commands, servers, capture and telemetry are not installed.
+- Optional engineering methods are vendored verbatim at .ai/skills/*/upstream/ with provenance; load them only via engineering_methods, never as project policy. Ponytail, Graphify, Understand Anything and claude-mem hooks, commands, servers, capture and telemetry are not installed.
 
 ## Verification
 - Add tests for changed behavior, failure paths, authorization and persistence.
@@ -32,7 +41,7 @@ This file is intentionally limited to repository mechanics. Universal behavior/a
   python scripts/ai_context_index.py
   python scripts/ai_context_index.py --check
 - Run Markdown line-limit and relative-link checks. Never claim a check passed unless executed.
-- Keep maintained project Markdown below 200 lines; target 180 or fewer. Split focused docs and link them. The owner-designated read-only legacy evidence corpus `futher_md/` and generated navigation file `.ai/index.md` are exempt: preserve legacy source files unchanged, and exclude these two paths from the authored-document line-limit check. The generated index remains subject to `python scripts/ai_context_index.py --check`. Agent-host skill/tooling mirror directories (dot-prefixed host folders such as `.agents/`, plus `skills/` and `data/`) are vendored tooling, not project documentation, and are excluded from the line-limit and local-link checks. The vendored verbatim upstream subtrees under `.ai/skills/*/upstream/` are likewise excluded as reference content; their library index and provenance files remain checked. The gitignored local `nuget-seed/` package cache is also excluded from the line-limit check.
+- Keep maintained project Markdown below 200 lines (target 180). The read-only futher_md/ corpus and generated .ai/index.md are exempt from the authored-document line limit; the generated index remains subject to its generator check. Vendored upstream method trees and host/tooling mirrors remain excluded according to the integrity checker.
 - Update current-state/open-questions/project-facts only when evidence requires it; do not duplicate one-off chat summaries.
 
 ## Release
