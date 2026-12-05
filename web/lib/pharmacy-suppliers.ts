@@ -1,13 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isSameOriginRequest } from "@/lib/request-origin";
 import { SESSION_COOKIE, apiBaseUrl, cookieOptions, readSession, refreshSession, seal } from "@/lib/auth";
 
-function sameOrigin(request: NextRequest) {
-  const origin = request.headers.get("origin");
-  return origin === (process.env.WEB_BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
-}
 
 export async function proxySupplier(request: NextRequest, apiPath: string, method: "GET" | "POST") {
-  if (method === "POST" && !sameOrigin(request))
+  if (method === "POST" && !isSameOriginRequest(request))
     return NextResponse.json({ error: "Cross-origin request rejected." }, { status: 403 });
   const session = await readSession();
   if (!session) return NextResponse.json({ error: "Authentication required." }, { status: 401 });
